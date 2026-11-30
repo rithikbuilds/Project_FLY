@@ -1,3 +1,4 @@
+
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -24,7 +25,11 @@ class QuoteConfig:
     payment_country: str = "India"
 
 
-USD_AMOUNTS = [
+# ==========================================================
+# CURRENCY CONFIGURATION
+# ==========================================================
+
+QUOTE_AMOUNTS = [
     5000,
     10000,
     15000,
@@ -33,19 +38,62 @@ USD_AMOUNTS = [
     30000,
 ]
 
+CURRENCY_ROUTES = {
+    "USD": {
+        "institution_country": "United States",
+        "institution": "Harvard University",
+    },
+    "GBP": {
+        "institution_country": "United Kingdom",
+        "institution": "Imperial College",
+    },
+    "CAD": {
+        "institution_country": "Canada",
+        "institution": "Algoma University",
+    },
+    "EUR": {
+        "institution_country": "Germany",
+        "institution": "Constructor University Bremen gGmbH",
+    },
+    "AUD": {
+        "institution_country": "Australia",
+        "institution": "Melbourne Business School",
+    },
+    "NZD": {
+        "institution_country": "New Zealand",
+        "institution": "University of Waikato",
+    },
+    "SGD": {
+        "institution_country": "Singapore",
+        "institution": "Curtin Singapore",
+    },
+}
 
-def usd_quote_config(amount):
+# Backward compatibility with the existing USD functions.
+USD_AMOUNTS = QUOTE_AMOUNTS
+
+
+def quote_config(currency, amount):
+    route = CURRENCY_ROUTES[currency]
+
     return QuoteConfig(
-        currency="USD",
-        institution_country="United States",
-        institution="Harvard University",
+        currency=currency,
+        institution_country=route["institution_country"],
+        institution=route["institution"],
         amount=amount,
     )
 
 
-# Keep this name for backward compatibility with the working V10 flow.
+def usd_quote_config(amount):
+    return quote_config("USD", amount)
+
+
 USD_5000 = usd_quote_config(5000)
 
+
+# ==========================================================
+# GENERAL HELPERS
+# ==========================================================
 
 def now_ist():
     return datetime.now(IST)
@@ -79,25 +127,36 @@ def save_debug(page, prefix="flywire_failure"):
 
 def dismiss_privacy_popup(page):
     """
-    Close Flywire/CookieYes privacy UI without opening the Opt Out dialog.
+    Close Flywire/CookieYes privacy UI without opening
+    the Opt Out dialog.
     """
     try:
-        modal_close = page.locator(".cky-modal.cky-modal-open .cky-btn-close")
+        modal_close = page.locator(
+            ".cky-modal.cky-modal-open .cky-btn-close"
+        )
+
         if modal_close.count() and modal_close.first.is_visible():
             modal_close.first.click(timeout=3000)
             page.wait_for_timeout(400)
             print("Privacy preferences modal closed.")
+
     except Exception:
         pass
 
     try:
-        banner_close = page.locator(".cky-consent-container .cky-banner-btn-close")
+        banner_close = page.locator(
+            ".cky-consent-container .cky-banner-btn-close"
+        )
+
         if banner_close.count() and banner_close.first.is_visible():
             banner_close.first.click(timeout=3000)
             page.wait_for_timeout(400)
             print("Privacy banner closed.")
+
     except Exception:
         pass
+
+
 def click_visible_exact_text(page, text, timeout=10000):
     """
     Click a visible exact text match.
@@ -147,16 +206,22 @@ def click_visible_exact_text(page, text, timeout=10000):
             if option.is_visible():
                 option.click(timeout=timeout)
                 return True
+
     except Exception:
         pass
 
     return False
 
 
+# ==========================================================
+# INSTITUTION COUNTRY
+# ==========================================================
+
 def choose_country(page, country):
     """
-    Use Flywire's visible Select2 country widget so its real selection event
-    fires and the institution selector gets enabled.
+    Use Flywire's visible Select2 country widget so its
+    real selection event fires and the institution selector
+    gets enabled.
     """
     print("Selecting institution country:", country)
 
@@ -172,12 +237,16 @@ def choose_country(page, country):
             "[aria-labelledby='select2-countryDropdown-container']"
         )
 
-    visible_control.first.wait_for(state="visible", timeout=15000)
+    visible_control.first.wait_for(
+        state="visible",
+        timeout=15000,
+    )
     visible_control.first.click()
 
     search = page.locator(
         ".select2-container--open input.select2-search__field"
     )
+
     search.wait_for(state="visible", timeout=10000)
     search.fill(country)
 
@@ -188,28 +257,33 @@ def choose_country(page, country):
     results = page.locator(
         ".select2-container--open .select2-results__option"
     )
+
     results.first.wait_for(state="visible", timeout=15000)
 
     matching = results.filter(has_text=country)
 
     if matching.count() == 0:
         available = []
+
         for i in range(min(results.count(), 10)):
             try:
                 text = results.nth(i).inner_text().strip()
+
                 if text:
                     available.append(text)
+
             except Exception:
                 pass
 
         raise RuntimeError(
             f'Country result "{country}" was not found. '
-            f'Visible Select2 results: {available}'
+            f"Visible Select2 results: {available}"
         )
 
     chosen = matching.first
 
     print("Country result found:", chosen.inner_text().strip())
+
     chosen.click(timeout=10000)
 
     page.wait_for_timeout(1000)
@@ -228,7 +302,7 @@ def choose_country(page, country):
 
     if country.lower() not in selected_country.lower():
         raise RuntimeError(
-            f'Country selection verification failed. '
+            "Country selection verification failed. "
             f'Expected "{country}", got "{selected_country}".'
         )
 
@@ -242,8 +316,12 @@ def choose_country(page, country):
             """,
             timeout=20000,
         )
+
     except Exception:
-        disabled = page.locator("#institutionDropdown").is_disabled()
+        disabled = page.locator(
+            "#institutionDropdown"
+        ).is_disabled()
+
         section_class = page.locator(
             "[data-testid='institution-section-dropdown']"
         ).get_attribute("class")
@@ -255,11 +333,17 @@ def choose_country(page, country):
         )
 
     print("Institution selector enabled.")
+
+
+# ==========================================================
+# INSTITUTION SELECTION
+# ==========================================================
+
 def choose_institution(page, institution):
     """
     The institution selector is Select2 with remotely loaded results.
-    Open its visible Select2 control, type into the temporary search input,
-    then select the matching institution.
+    Open its visible Select2 control, type into the temporary search
+    input, then select the matching institution.
     """
     print("Selecting institution:", institution)
 
@@ -276,7 +360,6 @@ def choose_institution(page, institution):
         timeout=20000,
     )
 
-    # Select2 creates a visible selection element next to the hidden select.
     visible_control = page.locator(
         "#institutionDropdown + .select2 .select2-selection"
     )
@@ -286,7 +369,11 @@ def choose_institution(page, institution):
             "[aria-labelledby='select2-institutionDropdown-container']"
         )
 
-    visible_control.first.wait_for(state="visible", timeout=15000)
+    visible_control.first.wait_for(
+        state="visible",
+        timeout=15000,
+    )
+
     visible_control.first.click()
 
     search = page.locator(
@@ -313,17 +400,20 @@ def choose_institution(page, institution):
 
     if matching.count() == 0:
         available = []
+
         for i in range(min(results.count(), 10)):
             try:
                 text = results.nth(i).inner_text().strip()
+
                 if text:
                     available.append(text)
+
             except Exception:
                 pass
 
         raise RuntimeError(
             f'Institution result "{institution}" was not found. '
-            f'Visible Select2 results: {available}'
+            f"Visible Select2 results: {available}"
         )
 
     chosen = matching.first
@@ -332,6 +422,7 @@ def choose_institution(page, institution):
     print("Institution result found:", chosen_text)
 
     chosen.click(timeout=15000)
+
     page.wait_for_timeout(1000)
 
     selected_text = ""
@@ -340,6 +431,7 @@ def choose_institution(page, institution):
         selected_text = page.locator(
             "#select2-institutionDropdown-container"
         ).inner_text().strip()
+
     except Exception:
         pass
 
@@ -349,9 +441,15 @@ def choose_institution(page, institution):
 
     if not selected_value:
         raise RuntimeError(
-            f'Flywire did not retain the institution selection for '
+            "Flywire did not retain the institution selection for "
             f'"{institution}".'
         )
+
+
+# ==========================================================
+# BUTTON HELPERS
+# ==========================================================
+
 def click_action(page, text, timeout=15000):
     """
     Click a normal Flywire button/card by visible label.
@@ -371,6 +469,7 @@ def click_action(page, text, timeout=15000):
             if button.is_visible():
                 button.click(timeout=timeout)
                 return
+
     except Exception:
         pass
 
@@ -386,12 +485,16 @@ def click_action(page, text, timeout=15000):
     )
 
 
+# ==========================================================
+# AMOUNT INPUT
+# ==========================================================
+
 def get_editable_inputs(page):
     """
     Only return fillable user-entry inputs.
 
-    This intentionally EXCLUDES the cookie/privacy checkbox that caused:
-        Input of type "checkbox" cannot be filled
+    This intentionally excludes checkboxes, radio buttons,
+    hidden inputs and submit buttons.
     """
     selector = (
         "input:not([type='checkbox'])"
@@ -411,6 +514,7 @@ def get_editable_inputs(page):
         try:
             if field.is_visible() and field.is_enabled():
                 result.append(field)
+
         except Exception:
             continue
 
@@ -441,6 +545,7 @@ def fill_destination_amount(page, amount):
                     field.fill(str(amount))
                     print("Destination amount entered.")
                     return
+
     except Exception:
         pass
 
@@ -464,6 +569,7 @@ def fill_destination_amount(page, amount):
                 field.fill(str(amount))
                 print("Destination amount entered.")
                 return
+
         except Exception:
             continue
 
@@ -486,7 +592,9 @@ def fill_destination_amount(page, amount):
 
             for _ in range(6):
                 inputs = parent.locator(
-                    "input:not([type='checkbox']):not([type='radio']):not([type='hidden'])"
+                    "input:not([type='checkbox'])"
+                    ":not([type='radio'])"
+                    ":not([type='hidden'])"
                 )
 
                 for j in range(inputs.count()):
@@ -498,6 +606,7 @@ def fill_destination_amount(page, amount):
                         return
 
                 parent = parent.locator("xpath=..")
+
     except Exception:
         pass
 
@@ -506,12 +615,16 @@ def fill_destination_amount(page, amount):
     )
 
 
+# ==========================================================
+# PAYMENT ORIGIN
+# ==========================================================
+
 def choose_payment_country(page, country):
     print("Selecting payment origin:", country)
 
-    # Try a placeholder/label that mentions country/region.
     candidates = []
 
+    # Try a placeholder/label that mentions country/region.
     try:
         loc = page.get_by_placeholder(
             re.compile(
@@ -519,10 +632,10 @@ def choose_payment_country(page, country):
                 re.I,
             )
         )
+
         for i in range(loc.count()):
-            candidates.append(
-                loc.nth(i)
-            )
+            candidates.append(loc.nth(i))
+
     except Exception:
         pass
 
@@ -533,10 +646,10 @@ def choose_payment_country(page, country):
                 re.I,
             )
         )
+
         for i in range(loc.count()):
-            candidates.append(
-                loc.nth(i)
-            )
+            candidates.append(loc.nth(i))
+
     except Exception:
         pass
 
@@ -551,13 +664,10 @@ def choose_payment_country(page, country):
 
             if tag == "select":
                 try:
-                    field.select_option(
-                        label=country,
-                    )
+                    field.select_option(label=country)
+
                 except Exception:
-                    field.select_option(
-                        value=country,
-                    )
+                    field.select_option(value=country)
 
                 print("Payment origin selected:", country)
                 return
@@ -565,6 +675,7 @@ def choose_payment_country(page, country):
             if tag == "input":
                 field.click()
                 field.fill(country)
+
                 page.wait_for_timeout(900)
 
                 if click_visible_exact_text(
@@ -615,10 +726,22 @@ def choose_payment_country(page, country):
     )
 
 
+# ==========================================================
+# INR QUOTE EXTRACTION
+# ==========================================================
+
 def parse_inr(text):
+    """
+    Extract an INR amount from formats such as:
+        ₹472,026.00
+        Rs472,026.00
+        Rs. 472,026.00
+        INR 472,026.00
+    """
     match = re.search(
-        r"₹\s*([\d,]+(?:\.\d{1,2})?)",
+        r"(?<![A-Za-z])(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)",
         text,
+        re.IGNORECASE,
     )
 
     if not match:
@@ -650,6 +773,7 @@ def extract_offline_quote(page):
             if candidate.is_visible():
                 payment_label = candidate
                 break
+
         except Exception:
             pass
 
@@ -658,29 +782,27 @@ def extract_offline_quote(page):
             "Offline bank transfer payment method was not found."
         )
 
+    currency_pattern = re.compile(
+        r"(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?",
+        re.IGNORECASE,
+    )
+
     node = payment_label
 
     for _ in range(10):
         try:
-            text = node.inner_text(
-                timeout=5000,
-            )
+            text = node.inner_text(timeout=5000)
 
-            if "₹" in text:
-                return parse_inr(
-                    text
-                )
+            if currency_pattern.search(text):
+                return parse_inr(text)
+
         except Exception:
             pass
 
-        node = node.locator(
-            "xpath=.."
-        )
+        node = node.locator("xpath=..")
 
     # Nearby body-text fallback.
-    body = page.locator(
-        "body"
-    ).inner_text()
+    body = page.locator("body").inner_text()
 
     position = body.lower().find(
         "offline bank transfer"
@@ -692,16 +814,18 @@ def extract_offline_quote(page):
             position + 1500
         ]
 
-        if "₹" in nearby:
-            return parse_inr(
-                nearby
-            )
+        if currency_pattern.search(nearby):
+            return parse_inr(nearby)
 
     raise RuntimeError(
         "Offline bank transfer was found, "
         "but its INR quote could not be extracted."
     )
 
+
+# ==========================================================
+# MAIN QUOTE COLLECTION
+# ==========================================================
 
 def collect_quote(
     config=USD_5000,
@@ -746,9 +870,8 @@ def collect_quote(
         )
 
         page = context.new_page()
-        page.set_default_timeout(
-            15000
-        )
+
+        page.set_default_timeout(15000)
 
         try:
 
@@ -760,9 +883,7 @@ def collect_quote(
                 timeout=90000,
             )
 
-            page.wait_for_timeout(
-                3000
-            )
+            page.wait_for_timeout(3000)
 
             page.get_by_text(
                 re.compile(
@@ -774,12 +895,10 @@ def collect_quote(
                 timeout=30000,
             )
 
-            dismiss_privacy_popup(
-                page
-            )
+            dismiss_privacy_popup(page)
 
             # ==================================================
-            # PAGE 1
+            # PAGE 1: COUNTRY AND INSTITUTION
             # ==================================================
 
             choose_country(
@@ -796,10 +915,11 @@ def collect_quote(
                 page.screenshot(
                     path=str(
                         DEBUG_DIR
-                        / "checkpoint_harvard_selected.png"
+                        / f"checkpoint_{config.currency}_selected.png"
                     ),
                     full_page=True,
                 )
+
             except Exception:
                 pass
 
@@ -812,12 +932,10 @@ def collect_quote(
                 "Continue",
             )
 
-            page.wait_for_timeout(
-                2500
-            )
+            page.wait_for_timeout(2500)
 
             # ==================================================
-            # PAGE 2
+            # PAGE 2: DESTINATION AMOUNT AND PAYMENT ORIGIN
             # ==================================================
 
             fill_destination_amount(
@@ -831,16 +949,15 @@ def collect_quote(
             )
 
             # Flywire re-renders the Next button after India is selected.
-            # Do not keep an ElementHandle across that re-render; locate the
-            # live button immediately before every click attempt.
+            # Locate the live button immediately before each click attempt.
             print("Clicking payment Next...")
 
             clicked_next = False
             last_next_error = None
 
             for attempt in range(1, 5):
+
                 try:
-                    # Give Flywire's origin-country request a moment to settle.
                     page.wait_for_timeout(1000)
 
                     btn = page.locator(
@@ -852,33 +969,33 @@ def collect_quote(
                         timeout=15000,
                     )
 
-                    # Playwright's locator click automatically waits for the
-                    # current live element to be enabled/actionable. Because
-                    # this is a Locator (not a saved ElementHandle), React may
-                    # replace the DOM node without breaking the retry.
-                    btn.click(
-                        timeout=30000,
-                    )
+                    btn.click(timeout=30000)
 
                     clicked_next = True
+
                     print(
                         f"Payment Next clicked (attempt {attempt})."
                     )
+
                     break
 
                 except Exception as exc:
+
                     last_next_error = exc
+
                     print(
-                        f"Payment Next attempt {attempt} did not complete; retrying..."
+                        f"Payment Next attempt {attempt} "
+                        "did not complete; retrying..."
                     )
 
             if not clicked_next:
                 raise RuntimeError(
-                    "Could not click Flywire payment Next after 4 attempts. "
+                    "Could not click Flywire payment Next "
+                    "after 4 attempts. "
                     f"Last error: {last_next_error}"
                 )
 
-            # Confirm navigation by waiting for the next page itself.
+            # Confirm navigation by waiting for the next page.
             page.get_by_text(
                 "What is the source of funds for this payment?",
                 exact=False,
@@ -893,20 +1010,17 @@ def collect_quote(
             # SOURCE OF FUNDS
             # ==================================================
 
-            print(
-                "Selecting Full Loan Financing..."
-            )
+            print("Selecting Full Loan Financing...")
 
-            # The debug HTML shows this is still the source-of-funds page.
-            # Target the exact desktop Full Loan Financing card and its
-            # Select button, then WAIT for the next page before Bank.
             source_card = page.locator(
                 '[data-testid="desktop-sourceOfFunds-education_loan"]'
             )
+
             source_card.wait_for(
                 state="visible",
                 timeout=15000,
             )
+
             source_card.get_by_role(
                 "button",
                 name="Select",
@@ -921,27 +1035,15 @@ def collect_quote(
                 timeout=20000,
             )
 
-            print(
-                "Full Loan Financing selected."
-            )
-            print(
-                "Loan provider page loaded."
-            )
+            print("Full Loan Financing selected.")
+            print("Loan provider page loaded.")
 
             # ==================================================
             # LOAN PROVIDER TYPE
             # ==================================================
 
-            print(
-                "Selecting Bank..."
-            )
+            print("Selecting Bank...")
 
-            # The Bank option is itself the clickable element.
-            # Debug HTML shows:
-            #   role="button"
-            #   aria-label="Bank"
-            #   data-testid="loanProviderCategory-banks"
-            # There is NO nested Select button on this screen.
             bank_card = page.locator(
                 '[data-testid="loanProviderCategory-banks"]'
             )
@@ -951,11 +1053,8 @@ def collect_quote(
                 timeout=15000,
             )
 
-            bank_card.click(
-                timeout=10000,
-            )
+            bank_card.click(timeout=10000)
 
-            # Wait until the SBI/non-SBI screen has actually loaded.
             page.get_by_text(
                 "I have taken a loan from SBI",
                 exact=False,
@@ -964,17 +1063,13 @@ def collect_quote(
                 timeout=20000,
             )
 
-            print(
-                "Bank selected."
-            )
+            print("Bank selected.")
 
             # ==================================================
             # SBI
             # ==================================================
 
-            print(
-                "Selecting SBI loan..."
-            )
+            print("Selecting SBI loan...")
 
             sbi_text = page.get_by_text(
                 "I have taken a loan from SBI",
@@ -986,24 +1081,22 @@ def collect_quote(
                 timeout=15000,
             )
 
-            # Select the SBI option/card.
             try:
-                sbi_text.click(
-                    timeout=5000
-                )
+                sbi_text.click(timeout=5000)
+
             except Exception:
+
                 sbi_card = sbi_text.locator(
                     "xpath=ancestor::*[.//button[normalize-space()='Continue']][1]"
                 )
+
                 sbi_card.get_by_role(
                     "button",
                     name="Continue",
                     exact=True,
                 ).click()
 
-            page.wait_for_timeout(
-                500
-            )
+            page.wait_for_timeout(500)
 
             # If Flywire uses a shared Continue button after selecting SBI,
             # press it only when visible and enabled.
@@ -1013,130 +1106,72 @@ def collect_quote(
                 exact=True,
             )
 
-            for i in range(
-                continue_buttons.count()
-            ):
+            for i in range(continue_buttons.count()):
+
                 btn = continue_buttons.nth(i)
+
                 try:
-                    if (
-                        btn.is_visible()
-                        and btn.is_enabled()
-                    ):
-                        btn.click(
-                            timeout=5000
-                        )
+                    if btn.is_visible() and btn.is_enabled():
+                        btn.click(timeout=5000)
                         break
+
                 except Exception:
                     pass
 
-            print(
-                "SBI loan provider selected."
-            )
+            print("SBI loan provider selected.")
 
-            page.wait_for_timeout(
-                2500
-            )
+            page.wait_for_timeout(2500)
 
             # ==================================================
-            # QUOTE
+            # QUOTE EXTRACTION
             # ==================================================
 
-            inr_quote = (
-                extract_offline_quote(
-                    page
-                )
-            )
+            inr_quote = extract_offline_quote(page)
 
             effective_rate = round(
-                inr_quote
-                / config.amount,
+                inr_quote / config.amount,
                 4,
             )
 
             record = {
-                "timestamp":
-                    timestamp.isoformat(),
-
-                "currency":
-                    config.currency,
-
-                "amount":
-                    config.amount,
-
-                "inr_quote":
-                    inr_quote,
-
-                "effective_rate":
-                    effective_rate,
-
-                "institution_country":
-                    config.institution_country,
-
-                "institution":
-                    config.institution,
-
-                "payment_country":
-                    config.payment_country,
-
-                "funding_type":
-                    "Full Loan Financing",
-
-                "loan_provider_type":
-                    "Bank",
-
-                "loan_provider":
-                    "SBI",
-
-                "payment_method":
-                    "Offline bank transfer",
-
-                "source_url":
-                    PAY_URL,
-
-                "status":
-                    "current",
+                "timestamp": timestamp.isoformat(),
+                "currency": config.currency,
+                "amount": config.amount,
+                "inr_quote": inr_quote,
+                "effective_rate": effective_rate,
+                "institution_country": config.institution_country,
+                "institution": config.institution,
+                "payment_country": config.payment_country,
+                "funding_type": "Full Loan Financing",
+                "loan_provider_type": "Bank",
+                "loan_provider": "SBI",
+                "payment_method": "Offline bank transfer",
+                "source_url": PAY_URL,
+                "status": "current",
             }
 
             print()
-            print(
-                "================================"
-            )
-            print(
-                "FLYWIRE QUOTE CAPTURED"
-            )
-            print(
-                "================================"
-            )
+            print("================================")
+            print("FLYWIRE QUOTE CAPTURED")
+            print("================================")
 
-            print(
-                "INR Quote:",
-                inr_quote,
-            )
-
-            print(
-                "Effective Rate:",
-                effective_rate,
-            )
-
-            print(
-                "Timestamp:",
-                timestamp.isoformat(),
-            )
+            print("Currency:", config.currency)
+            print("Amount:", config.amount)
+            print("INR Quote:", inr_quote)
+            print("Effective Rate:", effective_rate)
+            print("Timestamp:", timestamp.isoformat())
 
             return record
 
         except Exception as exc:
 
             print()
-            print(
-                "FLYWIRE AGENT FAILED:"
-            )
-            print(
-                str(exc)
-            )
+            print("FLYWIRE AGENT FAILED:")
+            print(str(exc))
 
             save_debug(
-                page
+                page,
+                prefix=f"flywire_{config.currency}_{config.amount}_failure",
             )
 
             raise
@@ -1147,9 +1182,11 @@ def collect_quote(
             browser.close()
 
 
-def collect_usd_5000(
-    headless=True,
-):
+# ==========================================================
+# BACKWARD-COMPATIBLE USD FUNCTIONS
+# ==========================================================
+
+def collect_usd_5000(headless=True):
     return collect_quote(
         USD_5000,
         headless=headless,
@@ -1163,10 +1200,9 @@ def collect_usd_denominations(
     """
     Capture Harvard / USD quotes for all configured denominations.
 
-    Each denomination intentionally starts a fresh Flywire browser session.
-    That is slower than reusing one session, but it preserves the proven V10
-    navigation path and keeps one failed quote from contaminating the next.
+    Each denomination starts a fresh Flywire browser session.
     """
+
     if amounts is None:
         amounts = USD_AMOUNTS
 
@@ -1176,9 +1212,14 @@ def collect_usd_denominations(
     print("================================")
     print("FLYWIRE USD MULTI-DENOMINATION RUN")
     print("================================")
-    print("Amounts:", ", ".join(f"USD {amount:,}" for amount in amounts))
+
+    print(
+        "Amounts:",
+        ", ".join(f"USD {amount:,}" for amount in amounts),
+    )
 
     for index, amount in enumerate(amounts, start=1):
+
         print()
         print("################################")
         print(
@@ -1205,5 +1246,96 @@ def collect_usd_denominations(
     return records
 
 
+# ==========================================================
+# ALL-CURRENCY COLLECTION
+# ==========================================================
+
+def collect_currency_denominations(
+    headless=True,
+    amounts=None,
+    currencies=None,
+):
+    """
+    Capture quotes across all configured currencies and denominations.
+
+    Each quote starts a fresh browser session. This preserves the existing
+    navigation flow and isolates browser state between quote attempts.
+
+    By default:
+        7 currencies x 6 denominations = 42 quotes.
+    """
+
+    if amounts is None:
+        amounts = QUOTE_AMOUNTS
+
+    if currencies is None:
+        currencies = list(CURRENCY_ROUTES.keys())
+
+    # Validate all requested currencies before starting the browser.
+    for currency in currencies:
+        if currency not in CURRENCY_ROUTES:
+            raise ValueError(
+                f"Unsupported currency: {currency}"
+            )
+
+    records = []
+
+    total = len(currencies) * len(amounts)
+    quote_number = 0
+
+    print()
+    print("================================")
+    print("FLYWIRE MULTI-CURRENCY RUN")
+    print("================================")
+
+    print("Currencies:", ", ".join(currencies))
+    print("Amounts:", ", ".join(str(amount) for amount in amounts))
+    print("Total expected quotes:", total)
+
+    for currency in currencies:
+
+        for amount in amounts:
+
+            quote_number += 1
+
+            print()
+            print("################################")
+            print(
+                f"QUOTE {quote_number}/{total}: "
+                f"{currency} {amount:,}"
+            )
+            print("################################")
+
+            config = quote_config(
+                currency,
+                amount,
+            )
+
+            record = collect_quote(
+                config,
+                headless=headless,
+            )
+
+            records.append(record)
+
+            print(
+                f"Captured {currency} {amount:,} -> "
+                f"INR {record['inr_quote']:,.2f} -> "
+                f"Rate {record['effective_rate']}"
+            )
+
+    print()
+    print("================================")
+    print("FLYWIRE MULTI-CURRENCY RUN COMPLETE")
+    print("================================")
+    print("Successfully captured:", len(records), "quotes")
+
+    return records
+
+
+# ==========================================================
+# SCRIPT ENTRY POINT
+# ==========================================================
+
 if __name__ == "__main__":
-    collect_usd_denominations()
+    collect_currency_denominations()
