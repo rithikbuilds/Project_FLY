@@ -1,4 +1,3 @@
-
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -29,15 +28,7 @@ class QuoteConfig:
     payment_country: str = "India"
 
 
-QUOTE_AMOUNTS = [
-    5000,
-    10000,
-    15000,
-    20000,
-    25000,
-    30000,
-]
-
+QUOTE_AMOUNTS = [5000, 10000, 15000, 20000, 25000, 30000]
 USD_AMOUNTS = QUOTE_AMOUNTS
 
 CURRENCY_ROUTES = {
@@ -120,6 +111,33 @@ def save_debug(page, prefix="flywire_failure"):
             page.content(),
             encoding="utf-8",
         )
+    except Exception:
+        pass
+
+    # Save text from every frame as well.
+    try:
+        frame_text = []
+
+        for index, frame in enumerate(page.frames):
+            try:
+                text = frame.locator("body").inner_text(timeout=5000)
+                frame_text.append(
+                    f"\n--- FRAME {index}: {frame.url} ---\n{text}"
+                )
+            except Exception as exc:
+                frame_text.append(
+                    f"\n--- FRAME {index}: {frame.url} ---\n"
+                    f"Could not read frame: {exc}"
+                )
+
+        frame_file = DEBUG_DIR / f"{prefix}_{stamp}_frames.txt"
+        frame_file.write_text(
+            "\n".join(frame_text),
+            encoding="utf-8",
+        )
+
+        print("Debug frame text:", frame_file)
+
     except Exception:
         pass
 
@@ -239,7 +257,6 @@ def choose_country(page, country):
     search.fill(country)
 
     print("Country search entered:", country)
-
     page.wait_for_timeout(700)
 
     results = page.locator(
@@ -366,7 +383,6 @@ def choose_institution(page, institution):
     search.fill(institution)
 
     print("Institution search entered:", institution)
-
     page.wait_for_timeout(1500)
 
     results = page.locator(
@@ -621,7 +637,6 @@ def choose_payment_country(page, country):
             if tag == "input":
                 field.click()
                 field.fill(country)
-
                 page.wait_for_timeout(900)
 
                 if click_visible_exact_text(page, country):
@@ -646,7 +661,6 @@ def choose_payment_country(page, country):
 
             field.click()
             field.fill(country)
-
             page.wait_for_timeout(900)
 
             if click_visible_exact_text(page, country):
@@ -665,19 +679,25 @@ def choose_payment_country(page, country):
 # INR QUOTE EXTRACTION
 # ==========================================================
 
-def parse_inr(text):
-    text = (
+INR_AMOUNT_PATTERN = re.compile(
+    r"(?:₹|Rs\.?\s*|INR\s*)"
+    r"([\d,]+(?:\.\d{1,2})?)",
+    re.IGNORECASE,
+)
+
+
+def normalise_text(text):
+    return (
         text.replace("\u00a0", " ")
         .replace("\u202f", " ")
         .replace("\u2009", " ")
     )
 
-    match = re.search(
-        r"(?:₹|Rs\.?\s*|INR\s*)"
-        r"([\d,]+(?:\.\d{1,2})?)",
-        text,
-        re.IGNORECASE,
-    )
+
+def parse_inr(text):
+    text = normalise_text(text)
+
+    match = INR_AMOUNT_PATTERN.search(text)
 
     if not match:
         raise RuntimeError(
@@ -693,71 +713,137 @@ def parse_inr(text):
 def extract_offline_quote(page):
     print("Looking for Offline bank transfer quote...")
 
-    # Read the complete visible page text.
-    body = page.locator("body").inner_text(timeout=15000)
+    # Flywire may display the payment method inside a third-party
+    # iframe. page.locator("body").inner_text() does not reliably
+    # include the text inside cross-origin frames.
+    #
+    # Therefore, inspect the main page and every available frame.
 
-    # Normalise special spaces.
-    body = (
-        body.replace("\u00a0", " ")
-        .replace("\u202f", " ")
-        .replace("\u2009", " ")
-    )
+    page.wait_for_timeout(2000)
 
-    print("Searching visible page text for INR quote...")
+    frame_texts = []
 
-    # Locate the Offline bank transfer section.
-    position = re.search(
-        r"Offline\s+bank\s+transfer",
-        body,
-        re.IGNORECASE,
-    )
+    for index, frame in enumerate(page.frames):
+        try:
+            frame_body = frame.locator("body")
 
-    if not position:
+            text = frame_body.inner_text(timeout=7000)
+            text = normalise_text(text)
+
+            if text.strip():
+                frame_texts.append(
+                    {
+                        "index": index,
+                        "url": frame.url,
+                        "text": text,
+                    }
+                )
+
+                print(
+                    f"Read frame {index}: "
+                    f"{frame.url[:150]}"
+                )
+
+        except Exception as exc:
+            print(
+                f"Could not read frame {index}: {exc}"
+            )
+
+    if not frame_texts:
         raise RuntimeError(
-            "Offline bank transfer label was not found in page text."
+            "Could not read visible text from the page or its frames."
         )
 
-    # The quote appears after the payment method label.
-    nearby = body[
-        position.end():
-        position.end() + 1200
-    ]
+    # First priority:
+    # Find the INR amount in the same frame as
+    # "Offline bank transfer".
+    for item in frame_texts:
+        text = item["text"]
 
-    print("Text after Offline bank transfer:")
-    print(repr(nearby[:500]))
-
-    # First search the nearby payment method section.
-    match = re.search(
-        r"(?:₹|Rs\.?\s*|INR\s*)"
-        r"([\d,]+(?:\.\d{1,2})?)",
-        nearby,
-        re.IGNORECASE,
-    )
-
-    # Fallback: search all visible page text.
-    if not match:
-        match = re.search(
-            r"(?:₹|Rs\.?\s*|INR\s*)"
-            r"([\d,]+(?:\.\d{1,2})?)",
-            body,
+        position = re.search(
+            r"Offline\s+bank\s+transfer",
+            text,
             re.IGNORECASE,
         )
 
-    if not match:
-        raise RuntimeError(
-            "INR quote was not found. "
-            "Check the printed visible page text in the GitHub Actions log."
+        if not position:
+            continue
+
+        nearby = text[
+            position.end():
+            position.end() + 2000
+        ]
+
+        print(
+            f"Offline bank transfer found in frame "
+            f"{item['index']}."
         )
 
-    quote = float(
-        match.group(1).replace(",", "")
+        print("Text after payment method:")
+        print(repr(nearby[:700]))
+
+        match = INR_AMOUNT_PATTERN.search(nearby)
+
+        if match:
+            quote = float(
+                match.group(1).replace(",", "")
+            )
+
+            print(
+                f"INR quote extracted from frame "
+                f"{item['index']}: {quote:,.2f}"
+            )
+
+            return quote
+
+    # Second priority:
+    # Sometimes the label and quote are rendered in separate
+    # frames. Search all frame text for an INR amount.
+    #
+    # Only accept this fallback when a frame contains the
+    # Offline bank transfer label somewhere in the combined
+    # page/frame content.
+
+    combined_text = "\n".join(
+        item["text"] for item in frame_texts
     )
 
-    print(
-        f"INR quote successfully extracted: {quote:,.2f}"
-    )
+    if re.search(
+        r"Offline\s+bank\s+transfer",
+        combined_text,
+        re.IGNORECASE,
+    ):
+        for item in frame_texts:
+            match = INR_AMOUNT_PATTERN.search(item["text"])
 
-    return quote
+            if match:
+                quote = float(
+                    match.group(1).replace(",", "")
+                )
+
+                print(
+                    f"INR quote extracted from frame "
+                    f"{item['index']} using fallback: "
+                    f"{quote:,.2f}"
+                )
+
+                return quote
+
+    # Final diagnostic output.
+    print("No INR quote found in any readable frame.")
+
+    for item in frame_texts:
+        print()
+        print(
+            f"----- FRAME {item['index']} "
+            f"VISIBLE TEXT -----"
+        )
+        print(item["text"][:2500])
+
+    raise RuntimeError(
+        "INR quote was not found in the main page or its iframes. "
+        "Check the saved frame text debug file."
+    )
 
 
 # ==========================================================
@@ -852,7 +938,6 @@ def collect_quote(config=USD_5000, headless=True):
             print("Country + institution completed successfully.")
 
             click_action(page, "Continue")
-
             page.wait_for_timeout(2500)
 
             # PAGE 2: AMOUNT AND PAYMENT ORIGIN
@@ -1022,7 +1107,7 @@ def collect_quote(config=USD_5000, headless=True):
 
             print("SBI loan provider selected.")
 
-            page.wait_for_timeout(2500)
+            page.wait_for_timeout(3000)
 
             # QUOTE EXTRACTION
 
@@ -1125,7 +1210,7 @@ def collect_currency_denominations(
     """
     Controller-compatible function.
 
-    Called as:
+    Called by the controller as:
         collect_currency_denominations(currency, headless=True)
 
     Collects all configured denominations for one currency.
