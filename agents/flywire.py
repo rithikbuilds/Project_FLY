@@ -16,6 +16,10 @@ DEBUG_DIR = ROOT_DIR / "data" / "flywire_debug"
 DEBUG_DIR.mkdir(parents=True, exist_ok=True)
 
 
+# ==========================================================
+# CONFIGURATION
+# ==========================================================
+
 @dataclass(frozen=True)
 class QuoteConfig:
     currency: str
@@ -25,10 +29,6 @@ class QuoteConfig:
     payment_country: str = "India"
 
 
-# ==========================================================
-# CURRENCY CONFIGURATION
-# ==========================================================
-
 QUOTE_AMOUNTS = [
     5000,
     10000,
@@ -37,6 +37,8 @@ QUOTE_AMOUNTS = [
     25000,
     30000,
 ]
+
+USD_AMOUNTS = QUOTE_AMOUNTS
 
 CURRENCY_ROUTES = {
     "USD": {
@@ -69,10 +71,11 @@ CURRENCY_ROUTES = {
     },
 }
 
-USD_AMOUNTS = QUOTE_AMOUNTS
-
 
 def quote_config(currency, amount):
+    if currency not in CURRENCY_ROUTES:
+        raise ValueError(f"Unsupported currency: {currency}")
+
     route = CURRENCY_ROUTES[currency]
 
     return QuoteConfig(
@@ -203,7 +206,7 @@ def click_visible_exact_text(page, text, timeout=10000):
 
 
 # ==========================================================
-# INSTITUTION COUNTRY
+# INSTITUTION COUNTRY SELECTION
 # ==========================================================
 
 def choose_country(page, country):
@@ -225,6 +228,7 @@ def choose_country(page, country):
         state="visible",
         timeout=15000,
     )
+
     visible_control.first.click()
 
     search = page.locator(
@@ -261,14 +265,14 @@ def choose_country(page, country):
 
         raise RuntimeError(
             f'Country result "{country}" was not found. '
-            f"Visible Select2 results: {available}"
+            f"Visible results: {available}"
         )
 
     chosen = matching.first
 
     print("Country result found:", chosen.inner_text().strip())
-    chosen.click(timeout=10000)
 
+    chosen.click(timeout=10000)
     page.wait_for_timeout(1000)
 
     selected_country = page.locator(
@@ -285,7 +289,7 @@ def choose_country(page, country):
 
     if country.lower() not in selected_country.lower():
         raise RuntimeError(
-            "Country selection verification failed. "
+            f'Country selection verification failed. '
             f'Expected "{country}", got "{selected_country}".'
         )
 
@@ -351,6 +355,7 @@ def choose_institution(page, institution):
         state="visible",
         timeout=15000,
     )
+
     visible_control.first.click()
 
     search = page.locator(
@@ -414,7 +419,7 @@ def choose_institution(page, institution):
 
     if not selected_value:
         raise RuntimeError(
-            "Flywire did not retain the institution selection for "
+            f'Flywire did not retain the institution selection for '
             f'"{institution}".'
         )
 
@@ -450,9 +455,7 @@ def click_action(page, text, timeout=15000):
     ):
         return
 
-    raise RuntimeError(
-        f'Could not click "{text}".'
-    )
+    raise RuntimeError(f'Could not click "{text}".')
 
 
 # ==========================================================
@@ -608,6 +611,7 @@ def choose_payment_country(page, country):
             if tag == "select":
                 try:
                     field.select_option(label=country)
+
                 except Exception:
                     field.select_option(value=country)
 
@@ -662,14 +666,24 @@ def choose_payment_country(page, country):
 # ==========================================================
 
 def parse_inr(text):
+    text = (
+        text.replace("\u00a0", " ")
+        .replace("\u202f", " ")
+        .replace("\u2009", " ")
+    )
+
     match = re.search(
-        r"(?<![A-Za-z])(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)",
+        r"(?:₹|Rs\.?\s*|INR\s*)"
+        r"([\d,]+(?:\.\d{1,2})?)",
         text,
         re.IGNORECASE,
     )
 
     if not match:
-        raise RuntimeError("Could not find INR quote.")
+        raise RuntimeError(
+            "Could not find INR quote in text: "
+            + repr(text[:500])
+        )
 
     return float(
         match.group(1).replace(",", "")
@@ -679,61 +693,71 @@ def parse_inr(text):
 def extract_offline_quote(page):
     print("Looking for Offline bank transfer quote...")
 
-    labels = page.get_by_text(
-        re.compile(r"Offline bank transfer", re.I)
+    # Read the complete visible page text.
+    body = page.locator("body").inner_text(timeout=15000)
+
+    # Normalise special spaces.
+    body = (
+        body.replace("\u00a0", " ")
+        .replace("\u202f", " ")
+        .replace("\u2009", " ")
     )
 
-    payment_label = None
+    print("Searching visible page text for INR quote...")
 
-    for i in range(labels.count()):
-        candidate = labels.nth(i)
-
-        try:
-            if candidate.is_visible():
-                payment_label = candidate
-                break
-
-        except Exception:
-            pass
-
-    if payment_label is None:
-        raise RuntimeError(
-            "Offline bank transfer payment method was not found."
-        )
-
-    currency_pattern = re.compile(
-        r"(?:₹|Rs\.?|INR)\s*[\d,]+(?:\.\d{1,2})?",
+    # Locate the Offline bank transfer section.
+    position = re.search(
+        r"Offline\s+bank\s+transfer",
+        body,
         re.IGNORECASE,
     )
 
-    node = payment_label
+    if not position:
+        raise RuntimeError(
+            "Offline bank transfer label was not found in page text."
+        )
 
-    for _ in range(10):
-        try:
-            text = node.inner_text(timeout=5000)
+    # The quote appears after the payment method label.
+    nearby = body[
+        position.end():
+        position.end() + 1200
+    ]
 
-            if currency_pattern.search(text):
-                return parse_inr(text)
+    print("Text after Offline bank transfer:")
+    print(repr(nearby[:500]))
 
-        except Exception:
-            pass
-
-        node = node.locator("xpath=..")
-
-    body = page.locator("body").inner_text()
-
-    position = body.lower().find("offline bank transfer")
-
-    if position >= 0:
-        nearby = body[position:position + 1500]
-
-        if currency_pattern.search(nearby):
-            return parse_inr(nearby)
-
-    raise RuntimeError(
-        "Offline bank transfer was found, "
-        "but its INR quote could not be extracted."
+    # First search the nearby payment method section.
+    match = re.search(
+        r"(?:₹|Rs\.?\s*|INR\s*)"
+        r"([\d,]+(?:\.\d{1,2})?)",
+        nearby,
+        re.IGNORECASE,
     )
+
+    # Fallback: search all visible page text.
+    if not match:
+        match = re.search(
+            r"(?:₹|Rs\.?\s*|INR\s*)"
+            r"([\d,]+(?:\.\d{1,2})?)",
+            body,
+            re.IGNORECASE,
+        )
+
+    if not match:
+        raise RuntimeError(
+            "INR quote was not found. "
+            "Check the printed visible page text in the GitHub Actions log."
+        )
+
+    quote = float(
+        match.group(1).replace(",", "")
+    )
+
+    print(
+        f"INR quote successfully extracted: {quote:,.2f}"
+    )
+
+    return quote
 
 
 # ==========================================================
@@ -1046,7 +1070,10 @@ def collect_quote(config=USD_5000, headless=True):
 
             save_debug(
                 page,
-                prefix=f"flywire_{config.currency}_{config.amount}_failure",
+                prefix=(
+                    f"flywire_{config.currency}_"
+                    f"{config.amount}_failure"
+                ),
             )
 
             raise
@@ -1087,7 +1114,7 @@ def collect_usd_denominations(headless=True, amounts=None):
 
 
 # ==========================================================
-# CONTROLLER-COMPATIBLE MULTI-CURRENCY FUNCTION
+# MULTI-CURRENCY CONTROLLER FUNCTION
 # ==========================================================
 
 def collect_currency_denominations(
@@ -1096,10 +1123,12 @@ def collect_currency_denominations(
     amounts=None,
 ):
     """
-    The controller calls:
+    Controller-compatible function.
+
+    Called as:
         collect_currency_denominations(currency, headless=True)
 
-    This function collects all denominations for ONE currency.
+    Collects all configured denominations for one currency.
     """
 
     if currency not in CURRENCY_ROUTES:
@@ -1119,11 +1148,20 @@ def collect_currency_denominations(
     print(f"FLYWIRE {currency} QUOTE RUN")
     print("================================")
 
-    print("Institution country:", route["institution_country"])
-    print("Institution:", route["institution"])
+    print(
+        "Institution country:",
+        route["institution_country"],
+    )
+
+    print(
+        "Institution:",
+        route["institution"],
+    )
+
     print("Amounts:", amounts)
 
     for index, amount in enumerate(amounts, start=1):
+
         print()
         print("################################")
         print(
@@ -1151,7 +1189,9 @@ def collect_currency_denominations(
         )
 
     print()
-    print(f"{currency} completed: {len(records)} quotes")
+    print(
+        f"{currency} completed: {len(records)} quotes"
+    )
 
     return records
 
