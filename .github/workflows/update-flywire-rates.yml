@@ -1,3 +1,4 @@
+
 name: Update Flywire Rates
 
 on:
@@ -38,6 +39,16 @@ jobs:
       - name: Fetch Flywire rates
         run: |
           python scripts/fetch_flywire_rates.py
+
+      # Always upload debug files, even when fetching fails.
+      - name: Upload Flywire debug files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flywire-debug-files
+          path: data/flywire_debug/
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Show latest Flywire rates
         run: |
