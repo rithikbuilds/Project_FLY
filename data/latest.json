@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-01T09:01:04.426621+05:30",
+  "updated_at": "2026-12-01T09:15:53.238880+05:30",
   "rate_type": "TT Selling / Outward Remittance",
   "market_reference": {
     "source": "Open Exchange Rates Reference",
     "source_url": "https://open.er-api.com/v6/latest/USD",
     "source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-    "fetched_at": "2026-12-01T09:01:04.425929+05:30",
+    "fetched_at": "2026-12-01T09:15:53.238311+05:30",
     "rates": {
       "USD": 92.3848,
       "CAD": 64.714,
@@ -18,6 +18,25 @@
     }
   },
   "rates": [
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "USD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 92.29,
+      "market_rate": 92.3848,
+      "markup_percent": -0.1026,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.351593+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
     {
       "date": "2026-11-30",
       "time": "16:31:16",
@@ -35,26 +54,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "USD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 92.71,
-      "market_rate": 92.3848,
-      "markup_percent": 0.352,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948041+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -73,11 +73,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -87,12 +87,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268815+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716812+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -111,7 +111,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -130,7 +130,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -149,7 +149,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -168,7 +168,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -187,7 +187,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -206,7 +206,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -225,7 +225,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "CAD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 64.97,
+      "market_rate": 64.714,
+      "markup_percent": 0.3956,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.351706+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -244,30 +263,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "CAD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 65.48,
-      "market_rate": 64.714,
-      "markup_percent": 1.1837,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948193+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -277,12 +277,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268876+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716864+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -301,7 +301,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -320,7 +320,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -339,7 +339,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -358,7 +358,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -377,7 +377,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -396,7 +396,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -415,7 +415,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "AUD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 61.55,
+      "market_rate": 61.1034,
+      "markup_percent": 0.7309,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.351798+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -434,26 +453,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "AUD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 62.04,
-      "market_rate": 61.1034,
-      "markup_percent": 1.5328,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948324+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -472,11 +472,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -486,12 +486,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268911+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716887+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -510,7 +510,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -529,7 +529,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -548,7 +548,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -567,7 +567,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -586,7 +586,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "GBP",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 120.69,
+      "market_rate": 120.4986,
+      "markup_percent": 0.1588,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.351886+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -605,7 +624,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -624,30 +643,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "GBP",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 121.83,
-      "market_rate": 120.4986,
-      "markup_percent": 1.1049,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948449+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -657,12 +657,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268938+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716907+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -681,7 +681,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -700,7 +700,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -719,7 +719,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -738,7 +738,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -757,7 +757,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -776,7 +776,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "EUR",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 100.78,
+      "market_rate": 100.608,
+      "markup_percent": 0.171,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.351972+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -795,26 +814,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "EUR",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 101.74,
-      "market_rate": 100.608,
-      "markup_percent": 1.1252,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948575+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -833,7 +833,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -852,11 +852,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -866,12 +866,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268963+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716922+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -890,7 +890,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -909,7 +909,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -928,7 +928,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -947,7 +947,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -966,7 +966,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -985,26 +985,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
-      "date": "2026-11-30",
-      "time": "16:31:14",
+      "date": "2026-12-01",
+      "time": "09:15:50",
       "bank": "Punjab National Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 72.18,
+      "bank_rate": 71.94,
       "market_rate": 71.5565,
-      "markup_percent": 0.8713,
+      "markup_percent": 0.5359,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948700+05:30",
-      "status": "stale",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.352057+05:30",
+      "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1023,11 +1023,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1037,12 +1037,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.268987+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716940+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1061,7 +1061,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1080,7 +1080,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1099,7 +1099,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1118,7 +1118,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1137,7 +1137,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1156,7 +1156,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1175,7 +1175,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "AED",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 25.27,
+      "market_rate": 25.1558,
+      "markup_percent": 0.454,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.352145+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1194,26 +1213,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "AED",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 25.38,
-      "market_rate": 25.1558,
-      "markup_percent": 0.8912,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948828+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1232,7 +1232,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1251,11 +1251,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1265,12 +1265,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.269009+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716955+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1289,7 +1289,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1308,7 +1308,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1327,7 +1327,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1346,7 +1346,26 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:15:50",
+      "bank": "Punjab National Bank",
+      "currency": "NZD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 50.44,
+      "market_rate": 50.1483,
+      "markup_percent": 0.5817,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-01",
+      "source_time": "09:00 AM",
+      "fetched_at": "2026-12-01T09:15:50.352231+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1365,26 +1384,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
-    },
-    {
-      "date": "2026-11-30",
-      "time": "16:31:14",
-      "bank": "Punjab National Bank",
-      "currency": "NZD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 50.69,
-      "market_rate": 50.1483,
-      "markup_percent": 1.0802,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-11-30",
-      "source_time": "04:00 PM",
-      "fetched_at": "2026-11-30T16:31:14.948963+05:30",
-      "status": "stale",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1403,11 +1403,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-12-01",
-      "time": "09:00:42",
+      "time": "09:15:33",
       "bank": "SBI",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1417,12 +1417,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-11-30",
       "source_time": "2:46 PM",
-      "fetched_at": "2026-12-01T09:00:42.269032+05:30",
+      "fetched_at": "2026-12-01T09:15:33.716969+05:30",
       "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1441,7 +1441,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1460,7 +1460,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1479,7 +1479,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-11-30",
@@ -1498,7 +1498,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1517,7 +1517,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Tue, 01 Dec 2026 00:02:31 +0000",
-      "market_fetched_at": "2026-12-01T09:01:04.425929+05:30"
+      "market_fetched_at": "2026-12-01T09:15:53.238311+05:30"
     }
   ]
 }
