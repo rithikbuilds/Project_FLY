@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-02T16:01:10.111992+05:30",
+  "updated_at": "2026-12-02T16:16:03.219077+05:30",
   "rate_type": "TT Selling / Outward Remittance",
   "market_reference": {
     "source": "Open Exchange Rates Reference",
     "source_url": "https://open.er-api.com/v6/latest/USD",
     "source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-    "fetched_at": "2026-12-02T16:01:10.111405+05:30",
+    "fetched_at": "2026-12-02T16:16:03.218534+05:30",
     "rates": {
       "USD": 92.5932,
       "CAD": 64.9216,
@@ -20,7 +20,7 @@
   "rates": [
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -30,16 +30,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.379794+05:30",
+      "fetched_at": "2026-12-02T16:16:01.854932+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -49,16 +49,35 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834424+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645315+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:16:00",
+      "bank": "Punjab National Bank",
+      "currency": "USD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 93.39,
+      "market_rate": 92.5932,
+      "markup_percent": 0.8605,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-02",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.282551+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -68,12 +87,12 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964432+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051424+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -88,34 +107,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525862+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
-      "bank": "Punjab National Bank",
-      "currency": "USD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 93.59,
-      "market_rate": 92.5932,
-      "markup_percent": 1.0765,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855389+05:30",
-      "status": "current",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
-    },
-    {
-      "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -125,16 +125,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.640283+05:30",
+      "fetched_at": "2026-12-02T16:15:52.952955+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -144,16 +144,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822444+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168383+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -163,16 +163,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.643542+05:30",
+      "fetched_at": "2026-12-02T16:16:02.729560+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -182,12 +182,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.167111+05:30",
+      "fetched_at": "2026-12-02T16:15:51.590098+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -206,11 +206,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -220,16 +220,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.379900+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855028+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -239,16 +239,16 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834451+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645343+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
+      "time": "16:16:00",
       "bank": "Punjab National Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -257,13 +257,13 @@
       "markup_percent": 1.2452,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855515+05:30",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.282679+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -278,15 +278,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525896+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -296,16 +296,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.643656+05:30",
+      "fetched_at": "2026-12-02T16:16:02.729676+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -315,16 +315,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964480+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051476+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -334,16 +334,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.641163+05:30",
+      "fetched_at": "2026-12-02T16:15:52.953825+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -353,16 +353,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822469+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168408+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -372,12 +372,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.167482+05:30",
+      "fetched_at": "2026-12-02T16:15:51.590491+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -396,11 +396,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -410,16 +410,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.379979+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855105+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -429,16 +429,16 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834465+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645356+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
+      "time": "16:16:00",
       "bank": "Punjab National Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -447,13 +447,13 @@
       "markup_percent": 1.3827,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855622+05:30",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.282785+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -468,15 +468,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525909+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -486,16 +486,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.642007+05:30",
+      "fetched_at": "2026-12-02T16:15:52.954665+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -505,16 +505,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964504+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051501+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -524,16 +524,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.643753+05:30",
+      "fetched_at": "2026-12-02T16:16:02.729773+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -543,16 +543,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822484+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168422+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -562,12 +562,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.167837+05:30",
+      "fetched_at": "2026-12-02T16:15:51.590843+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -586,11 +586,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -600,16 +600,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.380051+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855189+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -619,16 +619,16 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834477+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645367+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
+      "time": "16:16:00",
       "bank": "Punjab National Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -637,13 +637,13 @@
       "markup_percent": 0.8485,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855723+05:30",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.282889+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -658,15 +658,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525920+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -676,16 +676,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.642836+05:30",
+      "fetched_at": "2026-12-02T16:15:52.955508+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -695,16 +695,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964525+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051523+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -714,16 +714,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.643847+05:30",
+      "fetched_at": "2026-12-02T16:16:02.729865+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -733,16 +733,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822494+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168435+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
@@ -752,12 +752,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.168250+05:30",
+      "fetched_at": "2026-12-02T16:15:51.591250+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -776,11 +776,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -790,16 +790,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.380120+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855259+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -809,16 +809,16 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834488+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645378+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
+      "time": "16:16:00",
       "bank": "Punjab National Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -827,13 +827,13 @@
       "markup_percent": 0.8778,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855823+05:30",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.282987+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -848,15 +848,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525930+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -866,16 +866,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.643672+05:30",
+      "fetched_at": "2026-12-02T16:15:52.956333+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -885,16 +885,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964546+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051543+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -904,16 +904,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822504+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168446+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -923,16 +923,16 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.168571+05:30",
+      "fetched_at": "2026-12-02T16:15:51.591572+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
@@ -942,12 +942,12 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.643949+05:30",
+      "fetched_at": "2026-12-02T16:16:02.729955+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -966,11 +966,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -980,16 +980,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.380191+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855330+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -999,12 +999,31 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834498+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645389+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:16:00",
+      "bank": "Punjab National Bank",
+      "currency": "SGD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 72.54,
+      "market_rate": 71.6721,
+      "markup_percent": 1.2109,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-02",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.283087+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -1019,34 +1038,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525941+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
-      "bank": "Punjab National Bank",
-      "currency": "SGD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 72.72,
-      "market_rate": 71.6721,
-      "markup_percent": 1.4621,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.855938+05:30",
-      "status": "current",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
-    },
-    {
-      "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1056,16 +1056,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.644589+05:30",
+      "fetched_at": "2026-12-02T16:15:52.957237+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1075,16 +1075,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964565+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051564+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1094,16 +1094,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822514+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168458+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1113,16 +1113,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.644041+05:30",
+      "fetched_at": "2026-12-02T16:16:02.730045+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1132,12 +1132,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.168935+05:30",
+      "fetched_at": "2026-12-02T16:15:51.591929+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1156,11 +1156,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1170,16 +1170,16 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.380261+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855395+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:55",
+      "time": "16:15:49",
       "bank": "Canara Bank",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1189,12 +1189,31 @@
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:00:55.834508+05:30",
+      "fetched_at": "2026-12-02T16:15:49.645400+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:16:00",
+      "bank": "Punjab National Bank",
+      "currency": "AED",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 25.57,
+      "market_rate": 25.2126,
+      "markup_percent": 1.4175,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-02",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.283202+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -1209,34 +1228,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525952+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
-      "bank": "Punjab National Bank",
-      "currency": "AED",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 25.62,
-      "market_rate": 25.2126,
-      "markup_percent": 1.6159,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.856043+05:30",
-      "status": "current",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
-    },
-    {
-      "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1246,16 +1246,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.644131+05:30",
+      "fetched_at": "2026-12-02T16:16:02.730134+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1265,16 +1265,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.645414+05:30",
+      "fetched_at": "2026-12-02T16:15:52.958046+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1284,16 +1284,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964583+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051582+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1303,16 +1303,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822525+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168468+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1322,12 +1322,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.169302+05:30",
+      "fetched_at": "2026-12-02T16:15:51.592300+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1346,11 +1346,11 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:08",
+      "time": "16:16:01",
       "bank": "Union Bank of India",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1360,12 +1360,31 @@
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
       "source_date": "2026-12-02",
       "source_time": "09:14:38",
-      "fetched_at": "2026-12-02T16:01:08.380329+05:30",
+      "fetched_at": "2026-12-02T16:16:01.855463+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
+    },
+    {
+      "date": "2026-12-02",
+      "time": "16:16:00",
+      "bank": "Punjab National Bank",
+      "currency": "NZD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 50.96,
+      "market_rate": 50.209,
+      "markup_percent": 1.4957,
+      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
+      "source_date": "2026-12-02",
+      "source_time": "04:00PM",
+      "fetched_at": "2026-12-02T16:16:00.283302+05:30",
+      "status": "current",
+      "market_source": "Open Exchange Rates Reference",
+      "market_source_url": "https://open.er-api.com/v6/latest/USD",
+      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
@@ -1380,34 +1399,15 @@
       "source_date": "2026-12-02",
       "source_time": "12:50 PM",
       "fetched_at": "2026-12-02T16:01:00.525962+05:30",
-      "status": "current",
+      "status": "stale",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:06",
-      "bank": "Punjab National Bank",
-      "currency": "NZD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 51.1,
-      "market_rate": 50.209,
-      "markup_percent": 1.7746,
-      "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
-      "source_date": "2026-12-02",
-      "source_time": "02:00PM",
-      "fetched_at": "2026-12-02T16:01:06.856142+05:30",
-      "status": "current",
-      "market_source": "Open Exchange Rates Reference",
-      "market_source_url": "https://open.er-api.com/v6/latest/USD",
-      "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
-    },
-    {
-      "date": "2026-12-02",
-      "time": "16:01:09",
+      "time": "16:16:02",
       "bank": "Deutsche Bank India",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1417,16 +1417,16 @@
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-02",
       "source_time": null,
-      "fetched_at": "2026-12-02T16:01:09.644219+05:30",
+      "fetched_at": "2026-12-02T16:16:02.730236+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:03",
+      "time": "16:15:52",
       "bank": "IndusInd Bank",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1436,16 +1436,16 @@
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-02",
       "source_time": "09:48:03",
-      "fetched_at": "2026-12-02T16:01:03.646247+05:30",
+      "fetched_at": "2026-12-02T16:15:52.958867+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:45",
+      "time": "16:15:38",
       "bank": "SBI",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1455,16 +1455,16 @@
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-02",
       "source_time": "1:28 PM",
-      "fetched_at": "2026-12-02T16:00:45.964601+05:30",
+      "fetched_at": "2026-12-02T16:15:38.051601+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:00:50",
+      "time": "16:15:45",
       "bank": "Axis Bank",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1474,16 +1474,16 @@
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-02",
       "source_time": "09:35 AM",
-      "fetched_at": "2026-12-02T16:00:50.822534+05:30",
+      "fetched_at": "2026-12-02T16:15:45.168479+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-12-02",
-      "time": "16:01:02",
+      "time": "16:15:51",
       "bank": "HDFC Bank",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1493,12 +1493,12 @@
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2026-12-02",
       "source_time": "01:05:45 PM",
-      "fetched_at": "2026-12-02T16:01:02.169640+05:30",
+      "fetched_at": "2026-12-02T16:15:51.592638+05:30",
       "status": "current",
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     },
     {
       "date": "2026-10-13",
@@ -1517,7 +1517,7 @@
       "market_source": "Open Exchange Rates Reference",
       "market_source_url": "https://open.er-api.com/v6/latest/USD",
       "market_source_timestamp": "Wed, 02 Dec 2026 00:02:32 +0000",
-      "market_fetched_at": "2026-12-02T16:01:10.111405+05:30"
+      "market_fetched_at": "2026-12-02T16:16:03.218534+05:30"
     }
   ]
 }
