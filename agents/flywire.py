@@ -681,20 +681,48 @@ def choose_payment_country(page, country):
 
 INR_AMOUNT_PATTERN = re.compile(
     r"(?:₹|Rs\.?\s*|INR\s*)"
-    r"([\d,]+(?:\.\d{1,2})?)",
+    r"([\d][\d,]*(?:\.\d{1,2})?)",
+    re.IGNORECASE,
+)
+
+# Boundary markers that indicate the text window has moved on to a
+# different payment method / unrelated section. Used to stop the
+# scoped search (and the window it hands to parse_inr) from wandering
+# into a different payment method's amount.
+_NEXT_BOUNDARY_PATTERN = re.compile(
+    r"Select\b|Offline\s+bank\s+transfer|Wire\s+transfer|"
+    r"Debit\s+card|Credit\s+card|UPI|Net\s*banking",
     re.IGNORECASE,
 )
 
 
 def normalise_text(text):
-    return (
-        text.replace("\u00a0", " ")
-        .replace("\u202f", " ")
-        .replace("\u2009", " ")
-    )
+    # Collapse every variant of "invisible" Unicode whitespace that
+    # Flywire (or the browser's text rendering) can emit around a
+    # currency amount, so the regex only ever sees plain ASCII spaces.
+    for char in (
+        "\u00a0",  # non-breaking space
+        "\u202f",  # narrow non-breaking space
+        "\u2009",  # thin space
+        "\u2007",  # figure space
+        "\u2060",  # word joiner
+        "\ufeff",  # BOM / zero-width no-break space
+    ):
+        text = text.replace(char, " ")
+    return text
 
 
 def parse_inr(text):
+    """
+    Parse an INR amount out of an already-scoped snippet of text
+    (e.g. the text immediately following the Offline bank transfer
+    label). Never returns an empty value and never calls float("") --
+    any unparsable input raises a descriptive RuntimeError instead.
+    """
+
+    if text is None:
+        raise RuntimeError("Could not find INR quote in text: None")
+
     text = normalise_text(text)
 
     match = INR_AMOUNT_PATTERN.search(text)
@@ -705,9 +733,23 @@ def parse_inr(text):
             + repr(text[:500])
         )
 
-    return float(
-        match.group(1).replace(",", "")
-    )
+    raw_value = match.group(1).replace(",", "").strip()
+
+    if not raw_value:
+        raise RuntimeError(
+            "INR quote pattern matched but captured an empty value "
+            "in text: " + repr(text[:500])
+        )
+
+    value = float(raw_value)
+
+    if value <= 0:
+        raise RuntimeError(
+            f"Extracted INR quote was not positive: {value} "
+            "(text: " + repr(text[:500]) + ")"
+        )
+
+    return value
 
 
 def extract_offline_quote(page):
@@ -754,40 +796,59 @@ def extract_offline_quote(page):
             "Could not read visible text from the page or its frames."
         )
 
-    # First priority:
-    # Find the INR amount in the same frame as
-    # "Offline bank transfer".
+    # Find the INR amount belonging specifically to the Offline bank
+    # transfer card. "Offline bank transfer" can appear more than once
+    # in the page (e.g. a section heading as well as the actual card),
+    # so every occurrence in every frame is tried, not just the first.
+    #
+    # Each occurrence's search window is cut off at whichever comes
+    # first: the next payment-method boundary (another method name,
+    # or the "Select" button that terminates this card), or a hard
+    # 2000-character cap as a last-resort safety net. There is no
+    # unscoped fallback -- if no occurrence yields a parseable amount
+    # within its own scoped window, this raises rather than guessing
+    # at an unrelated number elsewhere on the page.
     for item in frame_texts:
         text = item["text"]
 
-        position = re.search(
+        for position in re.finditer(
             r"Offline\s+bank\s+transfer",
             text,
             re.IGNORECASE,
-        )
-
-        if not position:
-            continue
-
-        nearby = text[
-            position.end():
-            position.end() + 2000
-        ]
-
-        print(
-            f"Offline bank transfer found in frame "
-            f"{item['index']}."
-        )
-
-        print("Text after payment method:")
-        print(repr(nearby[:700]))
-
-        match = INR_AMOUNT_PATTERN.search(nearby)
-
-        if match:
-            quote = float(
-                match.group(1).replace(",", "")
+        ):
+            window_end = min(
+                position.end() + 2000,
+                len(text),
             )
+
+            boundary = _NEXT_BOUNDARY_PATTERN.search(
+                text,
+                position.end(),
+            )
+
+            if boundary:
+                window_end = min(window_end, boundary.end())
+
+            nearby = text[position.end():window_end]
+
+            print(
+                f"Offline bank transfer found in frame "
+                f"{item['index']} at offset {position.start()}."
+            )
+
+            print("Scoped text after payment method:")
+            print(repr(nearby[:700]))
+
+            try:
+                quote = parse_inr(nearby)
+
+            except RuntimeError as exc:
+                print(
+                    f"Could not parse an INR amount in this scoped "
+                    f"window (frame {item['index']}, "
+                    f"offset {position.start()}): {exc}"
+                )
+                continue
 
             print(
                 f"INR quote extracted from frame "
@@ -795,39 +856,6 @@ def extract_offline_quote(page):
             )
 
             return quote
-
-    # Second priority:
-    # Sometimes the label and quote are rendered in separate
-    # frames. Search all frame text for an INR amount.
-    #
-    # Only accept this fallback when a frame contains the
-    # Offline bank transfer label somewhere in the combined
-    # page/frame content.
-
-    combined_text = "\n".join(
-        item["text"] for item in frame_texts
-    )
-
-    if re.search(
-        r"Offline\s+bank\s+transfer",
-        combined_text,
-        re.IGNORECASE,
-    ):
-        for item in frame_texts:
-            match = INR_AMOUNT_PATTERN.search(item["text"])
-
-            if match:
-                quote = float(
-                    match.group(1).replace(",", "")
-                )
-
-                print(
-                    f"INR quote extracted from frame "
-                    f"{item['index']} using fallback: "
-                    f"{quote:,.2f}"
-                )
-
-                return quote
 
     # Final diagnostic output.
     print("No INR quote found in any readable frame.")
@@ -1245,6 +1273,8 @@ def collect_currency_denominations(
 
     print("Amounts:", amounts)
 
+    failures = []
+
     for index, amount in enumerate(amounts, start=1):
 
         print()
@@ -1260,10 +1290,31 @@ def collect_currency_denominations(
             amount,
         )
 
-        record = collect_quote(
-            config,
-            headless=headless,
-        )
+        try:
+            record = collect_quote(
+                config,
+                headless=headless,
+            )
+
+        except Exception as exc:
+            # A single bad denomination must not take down the
+            # whole currency run, and must never silently fabricate
+            # a result: the failure is recorded, the already-collected
+            # records for this currency are preserved, and collection
+            # continues with the next denomination.
+            print(
+                f"FAILED {currency} {amount:,}: {exc}"
+            )
+
+            failures.append(
+                {
+                    "currency": currency,
+                    "amount": amount,
+                    "error": str(exc),
+                }
+            )
+
+            continue
 
         records.append(record)
 
@@ -1275,8 +1326,15 @@ def collect_currency_denominations(
 
     print()
     print(
-        f"{currency} completed: {len(records)} quotes"
+        f"{currency} completed: {len(records)}/{len(amounts)} quotes "
+        f"({len(failures)} failed)"
     )
+
+    for failure in failures:
+        print(
+            f"  FAILED {failure['currency']} "
+            f"{failure['amount']:,}: {failure['error']}"
+        )
 
     return records
 

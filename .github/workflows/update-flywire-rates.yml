@@ -51,13 +51,21 @@ jobs:
           retention-days: 7
 
       - name: Show latest Flywire rates
+        if: always()
         run: |
           echo "================================"
           echo "LATEST FLYWIRE DATA"
           echo "================================"
           cat data/flywire_latest.json
 
+      # Runs even when the fetch step above exited non-zero (partial
+      # or total currency failure), so that any quotes successfully
+      # collected before the failure are still committed. The job as
+      # a whole still reports failed/red because the fetch step
+      # itself failed -- this step only prevents good partial data
+      # from being silently discarded.
       - name: Commit updated Flywire rates
+        if: always()
         run: |
           git config user.name "Flywire Rate Bot"
           git config user.email "actions@github.com"

@@ -95,6 +95,8 @@ def main():
     print("Total planned quotes:", total)
 
     completed = 0
+    failed_currencies = []  # currencies that raised before returning anything
+    partial_currencies = []  # currencies that returned fewer records than planned
 
     for index, currency in enumerate(currencies, start=1):
         route = CURRENCY_ROUTES[currency]
@@ -104,24 +106,77 @@ def main():
         print(f"{route['institution_country']} -> {route['institution']}")
         print("################################")
 
-        records = collect_currency_denominations(currency, headless=True)
+        try:
+            records = collect_currency_denominations(currency, headless=True)
 
-        # Save after each completed currency so earlier successful batches survive
-        # if a later institution/currency needs selector/name adjustment.
-        merge_latest(records)
-        append_history(records)
-        print_summary(currency, records)
+        except Exception as exc:
+            # A currency-level failure (e.g. the institution dropdown
+            # changed, or the site was unreachable) must not stop the
+            # remaining currencies from being attempted, and must not
+            # touch the data files with anything for this currency.
+            print(f"CURRENCY {currency} FAILED ENTIRELY: {exc}")
+            failed_currencies.append(currency)
+            continue
+
+        if records:
+            # Save only the successfully collected records. Save after
+            # each completed currency so earlier successful batches
+            # survive if a later currency fails.
+            merge_latest(records)
+            append_history(records)
+            print_summary(currency, records)
 
         completed += len(records)
-        print(f"Saved {completed}/{total} planned quotes.")
+
+        if len(records) < len(QUOTE_AMOUNTS):
+            partial_currencies.append(
+                (currency, len(records), len(QUOTE_AMOUNTS))
+            )
+
+        print(f"Saved {completed}/{total} planned quotes so far.")
+
+    failed_quote_count = total - completed
 
     print()
     print("================================")
-    print("FLYWIRE V3.4 COMPLETE")
+    print("FLYWIRE V3.4 RUN SUMMARY")
     print("================================")
-    print(f"{completed} quotes captured successfully.")
-    print("flywire_latest.json updated.")
-    print("flywire_history.csv updated.")
+
+    for currency in CURRENCY_ROUTES:
+        print(f"{currency}: {len(QUOTE_AMOUNTS)} quotes planned")
+
+    print()
+    print(f"Total planned: {total}")
+    print(f"Total successful: {completed}")
+    print(f"Total failed: {failed_quote_count}")
+
+    if failed_currencies:
+        print()
+        print(
+            "Currencies that failed entirely: "
+            + ", ".join(failed_currencies)
+        )
+
+    if partial_currencies:
+        print()
+        print("Currencies with partial results:")
+        for currency, got, planned in partial_currencies:
+            print(f"  {currency}: {got}/{planned} quotes")
+
+    print()
+    print("flywire_latest.json updated with all successful quotes.")
+    print("flywire_history.csv updated with all successful quotes.")
+
+    if failed_quote_count > 0:
+        print()
+        print(
+            f"EXITING NON-ZERO: {failed_quote_count} of {total} "
+            "planned quotes did not complete successfully."
+        )
+        sys.exit(1)
+
+    print()
+    print("All planned quotes captured successfully.")
 
 
 if __name__ == "__main__":
