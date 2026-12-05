@@ -70,7 +70,10 @@ jobs:
           git config user.name "Flywire Rate Bot"
           git config user.email "actions@github.com"
 
-          git add data/flywire_latest.json data/flywire_history.csv data/flywire_debug/
+          # Debug files are deliberately NOT committed: the upload-artifact
+          # step above already preserves them for download, and committing
+          # them on every failed run bloats the repository.
+          git add data/flywire_latest.json data/flywire_history.csv
 
           if git diff --cached --quiet; then
             echo "No Flywire data changes detected."
