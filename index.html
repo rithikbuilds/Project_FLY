@@ -2010,6 +2010,24 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #fvmLastRun{font-size:17px !important;line-height:1.25 !important}
 @media (max-width:1280px){.fvm-table{min-width:1010px !important}}
 .fvm-table .market-col{width:84px !important}.fvm-best-tag{font-size:10.5px !important;font-weight:700 !important;white-space:nowrap}
+
+/* ---- Overview ---- */
+.ov-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:18px;align-items:start}
+.ov-copy{align-self:end}.ov-copy .fx-download-current{height:42px}
+.ov-table th:nth-child(n+2),.ov-table td:nth-child(n+2){text-align:right}
+.ov-table th:nth-child(3),.ov-table td:nth-child(3){text-align:left}
+.ov-table th:nth-child(8),.ov-table td:nth-child(8){text-align:center;width:130px}
+.ov-table tbody tr{cursor:pointer}.ov-table tbody tr.ov-selected{background:#eef6ff !important}
+.ov-table tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ov-cur{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
+.ov-sub{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.ov-legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.ov-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ov-chart{position:relative;width:100%;height:280px}.ov-chart-small{height:170px}
+.ov-chart svg{width:100%;height:100%;display:block;overflow:visible}
+.ov-tip{position:absolute;pointer-events:none;background:#0f2a47;color:#fff;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:5}
+.ov-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px}
+@media (max-width:720px){.ov-controls{grid-template-columns:1fr}}
 </style>
 
 
@@ -2038,7 +2056,7 @@ Tools
 
 </div>
 
-<button class="side-nav" id="navFx" onclick="showTool('fx')"><span class="nav-icon">⇄</span><span class="nav-copy"><span class="nav-name">FX Rate Comparison</span><span class="nav-desc">Bank TT selling rates</span></span></button><button class="side-nav" id="navFvm" onclick="showTool('fvm')"><span class="nav-icon">VS</span><span class="nav-copy"><span class="nav-name">Flywire vs Market</span><span class="nav-desc">Flywire quotes vs banks</span></span></button><button class="side-nav active" id="navTcs" onclick="showTool('tcs')"><span class="nav-icon">₹</span><span class="nav-copy"><span class="nav-name">TCS Calculator</span><span class="nav-desc">Education payment TCS</span></span></button><div class="support pf-toolkit"><b>INTERNAL TOOLKIT</b><div>🟢 <span>System Status<br><strong>All systems operational</strong></span></div><div>↻ <span>Last Data Update<br><strong id="pfUpdated">—</strong></span></div><div>▣ <span>Total Banks<br><strong>10</strong></span></div><div>¤ <span>Total Currencies<br><strong>8</strong></span></div></div><div class="pf-version"><b>Project FLY</b><span>v2.0.0</span></div>
+<button class="side-nav" id="navOverview" onclick="showTool('overview')"><span class="nav-icon">◧</span><span class="nav-copy"><span class="nav-name">Overview</span><span class="nav-desc">Flywire vs banks at a glance</span></span></button><button class="side-nav" id="navFx" onclick="showTool('fx')"><span class="nav-icon">⇄</span><span class="nav-copy"><span class="nav-name">FX Rate Comparison</span><span class="nav-desc">Bank TT selling rates</span></span></button><button class="side-nav" id="navFvm" onclick="showTool('fvm')"><span class="nav-icon">VS</span><span class="nav-copy"><span class="nav-name">Flywire vs Market</span><span class="nav-desc">Flywire quotes vs banks</span></span></button><button class="side-nav active" id="navTcs" onclick="showTool('tcs')"><span class="nav-icon">₹</span><span class="nav-copy"><span class="nav-name">TCS Calculator</span><span class="nav-desc">Education payment TCS</span></span></button><div class="support pf-toolkit"><b>INTERNAL TOOLKIT</b><div>🟢 <span>System Status<br><strong>All systems operational</strong></span></div><div>↻ <span>Last Data Update<br><strong id="pfUpdated">—</strong></span></div><div>▣ <span>Total Banks<br><strong>10</strong></span></div><div>¤ <span>Total Currencies<br><strong>8</strong></span></div></div><div class="pf-version"><b>Project FLY</b><span>v2.0.0</span></div>
 
 
 </aside>
@@ -2895,6 +2913,97 @@ SBI TCS Estimation Tool
 <!-- ==============================
      FX RATE COMPARISON PAGE
 ============================== -->
+<section id="overviewPage" class="tool-page">
+
+<header class="header">
+    <div>
+        <h1>Overview</h1>
+        <div class="subtitle">How Flywire's SBI-loan rate compares with the cheapest bank today, and how that gap has moved over time.</div>
+    </div>
+    <div class="fx-live-pill" id="ovStatus">● Loading...</div>
+</header>
+
+<div class="fx-controls card">
+    <div class="ov-controls">
+        <div class="field"><label for="ovAmount">Amount to compare</label>
+            <select id="ovAmount" onchange="renderOverview()">
+                <option value="5000">5,000</option><option value="10000" selected>10,000</option><option value="15000">15,000</option>
+                <option value="20000">20,000</option><option value="25000">25,000</option><option value="30000">30,000</option>
+            </select>
+            <div class="hint">In each currency's own units, e.g. 10,000 USD or 10,000 GBP.</div></div>
+        <div class="field"><label for="ovRange">Trend period</label>
+            <select id="ovRange" onchange="renderOverview()">
+                <option value="30">Last 30 days</option><option value="60" selected>Last 60 days</option>
+                <option value="90">Last 90 days</option><option value="0">Everything we have</option>
+            </select>
+            <div class="hint">Daily figures. Days with no data are skipped.</div></div>
+        <div class="field ov-copy"><button class="secondary-button fx-download-current" id="ovCopyBtn" onclick="copyOverviewSummary()">⧉ Copy summary</button></div>
+    </div>
+</div>
+
+<div class="fx-stat-grid">
+    <div class="fx-stat-card fx-flywire-card">
+        <div class="fx-stat-label">Average gap vs cheapest bank</div>
+        <div class="fx-stat-value" id="ovAvgGap">—</div>
+        <div class="fx-stat-note" id="ovAvgNote">across all currencies</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Widest gap</div>
+        <div class="fx-stat-value" id="ovWidest">—</div>
+        <div class="fx-stat-note" id="ovWidestNote">—</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Extra cost on the amount (USD)</div>
+        <div class="fx-stat-value" id="ovExtraUsd">—</div>
+        <div class="fx-stat-note" id="ovExtraNote">Flywire vs cheapest bank</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Data health</div>
+        <div class="fx-stat-value" id="ovHealth" style="font-size:20px !important">—</div>
+        <div class="fx-stat-note" id="ovHealthNote">—</div>
+    </div>
+</div>
+
+<section class="card fx-table-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title">Today by currency</div>
+            <div class="hint">Select a row to see its trend below. Gap = how much more Flywire's rate is than the cheapest bank's.</div>
+        </div>
+    </div>
+    <div class="fx-table-wrap">
+        <table class="fx-table ov-table">
+            <thead><tr>
+                <th>Currency</th><th>Flywire rate</th><th>Cheapest bank</th><th>Gap</th>
+                <th>Extra cost on amount</th><th>Banks cheaper than Flywire</th><th>Gap vs 30 days ago</th><th>Trend</th>
+            </tr></thead>
+            <tbody id="ovTableBody"><tr><td colspan="8" class="fx-empty">Loading...</td></tr></tbody>
+        </table>
+    </div>
+    <div class="disclaimer fx-disclaimer">
+        <strong>Reading this:</strong> Flywire's figure is the live quote for the SBI education-loan route (offline bank transfer), and the bank figures are each bank's published TT selling rate. They are different products, so the gap is a guide to relative cost, not a like-for-like fee.
+        Trend figures use each day's average Flywire quote and that day's cheapest bank rate. Days when fewer than 70% of the banks reported are left out so they don't distort the trend.
+    </div>
+</section>
+
+<section class="card fx-history-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title" id="ovChartTitle">USD trend</div>
+            <div class="hint" id="ovChartHint">Flywire rate against the cheapest bank, day by day.</div>
+        </div>
+        <div class="field fx-field" style="min-width:200px;margin:0"><label for="ovChartCur">Currency</label>
+            <select id="ovChartCur" onchange="ovSelectCurrency(this.value)"></select></div>
+    </div>
+    <div class="ov-legend"><span><i style="background:#0a6fd6"></i>Flywire</span><span><i style="background:#0a8a4f"></i>Cheapest bank</span></div>
+    <div class="ov-chart" id="ovChartRates" role="img" aria-label="Flywire rate and cheapest bank rate over time"></div>
+    <div class="ov-legend" style="margin-top:18px"><span><i style="background:#a56a00"></i>Gap, % above cheapest bank</span></div>
+    <div class="ov-chart ov-chart-small" id="ovChartGap" role="img" aria-label="Gap between Flywire and cheapest bank over time"></div>
+</section>
+
+<footer class="footer"><span id="ovFooter"></span></footer>
+</section>
+
 <section id="fxPage" class="tool-page">
 
 <header class="header">
@@ -4418,23 +4527,31 @@ function showTool(tool, options = {}) {
     const tcsPage = document.getElementById("tcsPage");
     const fxPage = document.getElementById("fxPage");
     const fvmPage = document.getElementById("fvmPage");
+    const overviewPage = document.getElementById("overviewPage");
+    const navOverview = document.getElementById("navOverview");
 
     const navTcs = document.getElementById("navTcs");
     const navFx = document.getElementById("navFx");
     const navFvm = document.getElementById("navFvm");
 
-    const allowed = ["tcs", "fx", "fvm"];
+    const allowed = ["overview", "tcs", "fx", "fvm"];
     const selectedTool = allowed.includes(tool) ? tool : "tcs";
 
-    [tcsPage, fxPage, fvmPage].forEach(page => {
+    [tcsPage, fxPage, fvmPage, overviewPage].forEach(page => {
         if (page) page.classList.remove("active");
     });
 
-    [navTcs, navFx, navFvm].forEach(nav => {
+    [navTcs, navFx, navFvm, navOverview].forEach(nav => {
         if (nav) nav.classList.remove("active");
     });
 
-    if (selectedTool === "fx") {
+    if (selectedTool === "overview") {
+        overviewPage.classList.add("active");
+        navOverview.classList.add("active");
+        loadOverview();
+    }
+
+    else if (selectedTool === "fx") {
         fxPage.classList.add("active");
         navFx.classList.add("active");
 
@@ -4464,6 +4581,7 @@ function showTool(tool, options = {}) {
 
     if (!options.skipHash) {
         const nextHash =
+            selectedTool === "overview" ? "#overview" :
             selectedTool === "fx" ? "#fx" :
             selectedTool === "fvm" ? "#flywire-vs-market" :
             "#tcs";
@@ -5312,19 +5430,279 @@ function downloadFvmComparison() {
     );
 }
 
+
+/* =========================================
+   OVERVIEW (payments summary)
+========================================= */
+
+const OV_CUR = ["USD", "GBP", "CAD", "EUR", "AUD", "NZD", "SGD"];
+const OV_FLAG = { USD: "🇺🇸", GBP: "🇬🇧", CAD: "🇨🇦", EUR: "🇪🇺", AUD: "🇦🇺", NZD: "🇳🇿", SGD: "🇸🇬" };
+let ovState = null;       // { latest, flywire, bankDaily, fwDaily }
+let ovLoading = null;
+let ovSelected = "USD";
+let ovSummaryText = "";
+
+async function loadOverview() {
+    if (ovState) { renderOverview(); return; }
+    if (ovLoading) return;
+    const status = document.getElementById("ovStatus");
+    status.textContent = "● Loading...";
+    ovLoading = (async () => {
+        try {
+            const t = Date.now();
+            const get = (u, json) => fetch(`${u}?ts=${t}`, { cache: "no-store" }).then(r => {
+                if (!r.ok) throw new Error(u + " HTTP " + r.status);
+                return json ? r.json() : r.text();
+            });
+            const [latest, flywire, bankCsv, fwCsv] = await Promise.all([
+                get("data/latest.json", true), get("data/flywire_latest.json", true),
+                get("data/history.csv", false).catch(() => ""), get("data/flywire_history.csv", false).catch(() => "")
+            ]);
+
+            /* bank history: latest row per day/bank/currency, then the cheapest bank per day */
+            const perBank = {};
+            parseCsv(bankCsv).forEach(r => {
+                const rate = Number(r.bank_rate);
+                if (!Number.isFinite(rate) || rate <= 0 || !r.date) return;
+                const key = `${r.date}|${r.currency}|${r.bank}`;
+                const stamp = `${r.date} ${r.time || ""}`;
+                if (!perBank[key] || stamp >= perBank[key].stamp) perBank[key] = { stamp, rate, date: r.date, cur: r.currency };
+            });
+            const bankDaily = {};   // cur -> date -> best (lowest) rate
+            const bankCount = {};   // cur -> date -> number of banks reporting
+            Object.values(perBank).forEach(o => {
+                const m = bankDaily[o.cur] || (bankDaily[o.cur] = {});
+                const c = bankCount[o.cur] || (bankCount[o.cur] = {});
+                c[o.date] = (c[o.date] || 0) + 1;
+                if (m[o.date] === undefined || o.rate < m[o.date]) m[o.date] = o.rate;
+            });
+            /* A day with only a few banks would make "cheapest bank" look worse than it was.
+               Keep only days where at least 70% of the usual number of banks reported. */
+            Object.keys(bankDaily).forEach(cur => {
+                const maxN = Math.max(...Object.values(bankCount[cur]));
+                Object.keys(bankDaily[cur]).forEach(d => {
+                    if (bankCount[cur][d] < Math.ceil(maxN * 0.7)) delete bankDaily[cur][d];
+                });
+            });
+
+            /* Flywire history: daily average per currency and amount */
+            const acc = {};
+            parseCsv(fwCsv).forEach(r => {
+                const rate = Number(r.effective_rate);
+                const day = String(r.timestamp || "").slice(0, 10);
+                if (!Number.isFinite(rate) || rate <= 0 || !day) return;
+                const key = `${r.currency}|${r.amount}`;
+                const m = acc[key] || (acc[key] = {});
+                const a = m[day] || (m[day] = { sum: 0, n: 0 });
+                a.sum += rate; a.n += 1;
+            });
+            const fwDaily = {};
+            Object.keys(acc).forEach(k => {
+                fwDaily[k] = {};
+                Object.keys(acc[k]).forEach(d => fwDaily[k][d] = acc[k][d].sum / acc[k][d].n);
+            });
+
+            ovState = { latest, flywire, bankDaily, fwDaily };
+            const lu = document.getElementById("fxLastUpdated");
+            if (lu && lu.textContent.trim() === "—") lu.textContent = formatFxDateTime(latest.updated_at);
+            status.textContent = "● Data loaded";
+            status.style.color = "var(--green)";
+            const sel = document.getElementById("ovChartCur");
+            sel.innerHTML = OV_CUR.map(c => `<option value="${c}">${OV_FLAG[c]} ${c}</option>`).join("");
+            renderOverview();
+        } catch (e) {
+            console.error(e);
+            status.textContent = "● Data unavailable";
+            status.style.color = "var(--red)";
+            document.getElementById("ovTableBody").innerHTML = '<tr><td colspan="8" class="fx-empty">Could not load the rate files. Refresh the page; if it persists, check the data workflows.</td></tr>';
+        } finally { ovLoading = null; }
+    })();
+}
+
+function ovSeries(cur, amount, rangeDays) {
+    const bank = ovState.bankDaily[cur] || {};
+    const fw = ovState.fwDaily[`${cur}|${amount}`] || {};
+    let dates = Object.keys(fw).filter(d => bank[d] !== undefined).sort();
+    if (rangeDays > 0 && dates.length) {
+        const last = new Date(dates[dates.length - 1] + "T00:00:00");
+        const cutoff = new Date(last.getTime() - rangeDays * 864e5).toISOString().slice(0, 10);
+        dates = dates.filter(d => d >= cutoff);
+    }
+    return dates.map(d => ({ date: d, fw: fw[d], best: bank[d], gap: (fw[d] / bank[d] - 1) * 100 }));
+}
+
+function ovAgo(series, days) {
+    if (!series.length) return null;
+    const last = series[series.length - 1];
+    const cutoff = new Date(new Date(last.date + "T00:00:00").getTime() - days * 864e5).toISOString().slice(0, 10);
+    const hit = series.find(p => p.date >= cutoff);
+    return hit && hit !== last ? hit : null;
+}
+
+function ovSparkline(values, w = 110, h = 30) {
+    if (values.length < 2) return '<span class="hint">—</span>';
+    const min = Math.min(...values), max = Math.max(...values), span = (max - min) || 1;
+    const pts = values.map((v, i) => `${(i / (values.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (v - min) / span * (h - 6)).toFixed(1)}`).join(" ");
+    const [lx, ly] = pts.split(" ").pop().split(",");
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#0a6fd6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="2.6" fill="#0a6fd6"/></svg>`;
+}
+
+function ovSelectCurrency(cur) {
+    ovSelected = cur;
+    renderOverview();
+}
+
+function ovPct(v, d = 2) { return Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${fxNumber(v, d)}%` : "—"; }
+
+function renderOverview() {
+    if (!ovState) return;
+    const amount = Number(document.getElementById("ovAmount").value);
+    const range = Number(document.getElementById("ovRange").value);
+    const { latest, flywire } = ovState;
+    const isCurrent = r => pfDisplayStatus(r) === "Current";
+
+    const rows = OV_CUR.map(cur => {
+        const q = flywire.quotes?.[cur]?.[String(amount)];
+        const fw = q ? Number(q.effective_rate) : NaN;
+        const all = (latest.rates || []).filter(r => r.currency === cur && Number.isFinite(Number(r.bank_rate)));
+        const fresh = all.filter(isCurrent);
+        const pool = fresh.length ? fresh : all;
+        pool.sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
+        const best = pool[0];
+        const bestRate = best ? Number(best.bank_rate) : NaN;
+        const gapPct = (Number.isFinite(fw) && Number.isFinite(bestRate)) ? (fw / bestRate - 1) * 100 : NaN;
+        const extra = (Number.isFinite(fw) && Number.isFinite(bestRate)) ? amount * (fw - bestRate) : NaN;
+        const cheaper = Number.isFinite(fw) ? pool.filter(r => Number(r.bank_rate) < fw).length : null;
+        const series = ovSeries(cur, amount, range);
+        const past = ovAgo(ovSeries(cur, amount, 0), 30);
+        const change = past && Number.isFinite(gapPct) ? gapPct - past.gap : NaN;
+        return { cur, fw, best, bestRate, gapPct, extra, cheaper, total: pool.length, series, change, q };
+    });
+
+    const withGap = rows.filter(r => Number.isFinite(r.gapPct));
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    /* headline cards */
+    if (withGap.length) {
+        const avg = withGap.reduce((a, r) => a + r.gapPct, 0) / withGap.length;
+        const widest = withGap.reduce((a, r) => r.gapPct > a.gapPct ? r : a);
+        const narrow = withGap.reduce((a, r) => r.gapPct < a.gapPct ? r : a);
+        set("ovAvgGap", ovPct(avg));
+        set("ovAvgNote", `across ${withGap.length} currencies; narrowest is ${narrow.cur} (${ovPct(narrow.gapPct)})`);
+        set("ovWidest", `${widest.cur} ${ovPct(widest.gapPct)}`);
+        set("ovWidestNote", `${fxINR(widest.extra)} extra on ${amount.toLocaleString("en-IN")} ${widest.cur}`);
+    } else { ["ovAvgGap", "ovWidest"].forEach(id => set(id, "—")); }
+    const usd = rows.find(r => r.cur === "USD");
+    set("ovExtraUsd", usd && Number.isFinite(usd.extra) ? fxINR(usd.extra) : "—");
+    set("ovExtraNote", `on ${amount.toLocaleString("en-IN")} USD, Flywire vs ${usd?.best ? usd.best.bank : "cheapest bank"}`);
+
+    const freshCount = (latest.rates || []).filter(isCurrent).length;
+    const totalCount = (latest.rates || []).length;
+    const fwTimes = OV_CUR.map(c => new Date(flywire.quotes?.[c]?.[String(amount)]?.timestamp || 0).getTime()).filter(t => t > 0);
+    const oldest = fwTimes.length ? Math.min(...fwTimes) : null;
+    const ageH = oldest ? (Date.now() - oldest) / 36e5 : null;
+    const fwOk = ageH !== null && ageH <= 3;
+    set("ovHealth", `${fwOk ? "Up to date" : ageH === null ? "No Flywire data" : "Needs a look"}`);
+    document.getElementById("ovHealth").style.color = fwOk && freshCount === totalCount ? "var(--green)" : "#a05a00";
+    set("ovHealthNote", `Flywire quotes ${ageH === null ? "missing" : ageH < 1 ? "under an hour old" : Math.round(ageH) + " hours old"} · bank rates ${freshCount}/${totalCount} from today`);
+
+    /* table */
+    document.getElementById("ovTableBody").innerHTML = rows.map(r => {
+        const gapCls = !Number.isFinite(r.gapPct) ? "" : r.gapPct <= 1 ? "fx-diff-good" : r.gapPct <= 2.5 ? "fx-diff-mid" : "fx-diff-bad";
+        const chgCls = !Number.isFinite(r.change) ? "" : r.change < -0.05 ? "fx-diff-good" : r.change > 0.05 ? "fx-diff-bad" : "";
+        const chg = Number.isFinite(r.change) ? `${r.change > 0 ? "+" : ""}${fxNumber(r.change, 2)} pts` : "—";
+        return `<tr tabindex="0" data-cur="${r.cur}" class="${r.cur === ovSelected ? "ov-selected" : ""}" onclick="ovSelectCurrency('${r.cur}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ovSelectCurrency('${r.cur}')}">
+            <td><span class="ov-cur">${OV_FLAG[r.cur]} ${r.cur}</span></td>
+            <td><span class="fx-rate">${Number.isFinite(r.fw) ? "₹" + fxNumber(r.fw, 4) : "—"}</span></td>
+            <td>${r.best ? `<span class="fx-bank-name">${r.best.bank}</span><span class="ov-sub">₹${fxNumber(r.bestRate, 4)}</span>` : "—"}</td>
+            <td class="${gapCls}">${ovPct(r.gapPct)}</td>
+            <td>${Number.isFinite(r.extra) ? fxINR(r.extra) : "—"}</td>
+            <td>${r.cheaper === null ? "—" : `${r.cheaper} of ${r.total}`}</td>
+            <td class="${chgCls}">${chg}</td>
+            <td>${ovSparkline(r.series.map(p => p.gap))}</td>
+        </tr>`;
+    }).join("");
+
+    /* summary text for sharing */
+    const lines = [`Flywire vs cheapest bank, ${amount.toLocaleString("en-IN")} per currency (${formatFxDateTime(latest.updated_at)})`];
+    rows.forEach(r => { if (Number.isFinite(r.gapPct)) lines.push(`${r.cur}: Flywire ₹${fxNumber(r.fw, 4)} vs ${r.best.bank} ₹${fxNumber(r.bestRate, 4)} → ${ovPct(r.gapPct)}, ${fxINR(r.extra)} extra`); });
+    if (withGap.length) lines.push(`Average gap: ${ovPct(withGap.reduce((a, r) => a + r.gapPct, 0) / withGap.length)}`);
+    ovSummaryText = lines.join("\n");
+
+    /* detail charts */
+    const sel = document.getElementById("ovChartCur");
+    if (sel) sel.value = ovSelected;
+    const cur = rows.find(r => r.cur === ovSelected) || rows[0];
+    set("ovChartTitle", `${cur.cur} trend, ${amount.toLocaleString("en-IN")} ${cur.cur}`);
+    set("ovChartHint", cur.series.length ? `${cur.series.length} days of data, ${cur.series[0].date} to ${cur.series[cur.series.length - 1].date}.` : "No overlapping Flywire and bank data for this period.");
+    ovLineChart("ovChartRates", cur.series, [
+        { key: "fw", name: "Flywire", color: "#0a6fd6" },
+        { key: "best", name: "Cheapest bank", color: "#0a8a4f" }
+    ], v => "₹" + fxNumber(v, 2));
+    ovLineChart("ovChartGap", cur.series, [{ key: "gap", name: "Gap", color: "#a56a00" }], v => ovPct(v));
+    const foot = document.getElementById("ovFooter");
+    if (foot) foot.textContent = "Updated " + formatFxDateTime(latest.updated_at);
+}
+
+async function copyOverviewSummary() {
+    const btn = document.getElementById("ovCopyBtn");
+    if (!ovSummaryText) return;
+    try { await navigator.clipboard.writeText(ovSummaryText); btn.textContent = "✓ Copied"; }
+    catch (e) { window.prompt("Copy this summary:", ovSummaryText); }
+    setTimeout(() => { btn.textContent = "⧉ Copy summary"; }, 1800);
+}
+
+/* Small dependency-free SVG line chart with hover read-out. */
+function ovLineChart(id, series, lines, fmt) {
+    const host = document.getElementById(id);
+    if (!host) return;
+    if (series.length < 2) { host.innerHTML = '<div class="ov-empty">Not enough days of data to draw a trend yet.</div>'; return; }
+    const W = 1000, H = host.clientHeight || 260, L = 64, R = 14, T = 12, B = 28;
+    const vals = series.flatMap(p => lines.map(l => p[l.key]));
+    let min = Math.min(...vals), max = Math.max(...vals);
+    const pad = (max - min) * 0.12 || Math.abs(max) * 0.02 || 1;
+    min -= pad; max += pad;
+    const x = i => L + i / (series.length - 1) * (W - L - R);
+    const y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+    const ticks = [0, 1, 2, 3].map(i => min + (max - min) * i / 3);
+    const dateLbl = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    const idxs = [0, Math.floor((series.length - 1) / 2), series.length - 1];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    ticks.forEach(t => svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#e8eef4" stroke-width="1"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5f7389">${fmt(t)}</text>`);
+    if (min < 0 && max > 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#b8c7d6" stroke-dasharray="4 4"/>`;
+    idxs.forEach((i, k) => svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === 2 ? "end" : "middle"}" font-size="12" fill="#5f7389">${dateLbl(series[i].date)}</text>`);
+    lines.forEach(l => svg += `<polyline fill="none" stroke="${l.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${series.map((p, i) => `${x(i).toFixed(1)},${y(p[l.key]).toFixed(1)}`).join(" ")}"/>`);
+    svg += `<line id="${id}Cur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#8aa0b6" stroke-width="1" style="display:none"/></svg><div class="ov-tip" id="${id}Tip"></div>`;
+    host.innerHTML = svg;
+    const tip = document.getElementById(id + "Tip"), cursor = document.getElementById(id + "Cur"), el = host.querySelector("svg");
+    host.onmousemove = ev => {
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width * W;
+        const i = Math.max(0, Math.min(series.length - 1, Math.round((px - L) / (W - L - R) * (series.length - 1))));
+        const p = series[i];
+        cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.style.display = "";
+        tip.innerHTML = `<b>${dateLbl(p.date)}</b><br>` + lines.map(l => `${l.name}: ${fmt(p[l.key])}`).join("<br>");
+        tip.style.display = "block";
+        tip.style.left = (x(i) / W * r.width) + "px";
+        tip.style.top = (y(p[lines[0].key]) / H * r.height) + "px";
+    };
+    host.onmouseleave = () => { tip.style.display = "none"; cursor.style.display = "none"; };
+}
+
 function getInitialTool() {
     const hash = String(window.location.hash || "").toLowerCase();
 
+    if (hash === "#overview") return "overview";
     if (hash === "#fx") return "fx";
     if (hash === "#flywire-vs-market" || hash === "#fvm") return "fvm";
     if (hash === "#tcs") return "tcs";
 
     try {
         const saved = localStorage.getItem("projectFlyActiveTool");
-        if (saved === "fx" || saved === "fvm" || saved === "tcs") return saved;
+        if (saved === "overview" || saved === "fx" || saved === "fvm" || saved === "tcs") return saved;
     } catch (error) {}
 
-    return "tcs";
+    return "overview";
 }
 
 window.addEventListener("DOMContentLoaded", function () {
@@ -5347,6 +5725,7 @@ window.addEventListener("DOMContentLoaded", function () {
 window.addEventListener("hashchange", function () {
     const hash = String(window.location.hash || "").toLowerCase();
 
+    if (hash === "#overview") showTool("overview", { skipHash: true });
     if (hash === "#fx") showTool("fx", { skipHash: true });
     if (hash === "#flywire-vs-market" || hash === "#fvm") showTool("fvm", { skipHash: true });
     if (hash === "#tcs") showTool("tcs", { skipHash: true });
