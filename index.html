@@ -2028,6 +2028,55 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ov-tip{position:absolute;pointer-events:none;background:#0f2a47;color:#fff;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:5}
 .ov-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px}
 @media (max-width:720px){.ov-controls{grid-template-columns:1fr}}
+
+.fx-market-card{background:linear-gradient(180deg,#f8f5ff,#fff) !important;border-color:#dcd0f5 !important}
+.fx-market-card .fx-stat-value{color:#5b3fb0 !important}
+.fx-table .mk-row{background:#faf8ff !important}
+.fx-table .mk-row td{border-bottom:1px solid #e4dbf7 !important}
+.pf-blogo.mk{background:#ece5fb;color:#5b3fb0}
+.fx-tag-grey{background:#ece5fb !important;color:#5b3fb0 !important}
+/* FX table: columns are Rank, Bank, Rate, vs Market, vs Best, Cost, Extra, Updated, Status */
+.fx-table th:nth-child(n+3):nth-child(-n+7),.fx-table td:nth-child(n+3):nth-child(-n+7){text-align:right}
+#fxPage .fx-table-card .fx-table th:nth-child(8),#fxPage .fx-table-card .fx-table td:nth-child(8){text-align:left}
+
+/* explicit column alignment: current comparison (9 cols) and history (8 cols) */
+#fxPage .fx-table-card .fx-table th,#fxPage .fx-table-card .fx-table td{text-align:left}
+#fxPage .fx-table-card .fx-table th:nth-child(n+3):nth-child(-n+7),#fxPage .fx-table-card .fx-table td:nth-child(n+3):nth-child(-n+7){text-align:right}
+#fxPage .fx-table-card .fx-table th:nth-child(1),#fxPage .fx-table-card .fx-table td:nth-child(1){text-align:center;width:64px}
+#fxPage .fx-table-card .fx-table th:nth-child(9),#fxPage .fx-table-card .fx-table td:nth-child(9){text-align:center}
+#fxPage .fx-history-card .fx-table th,#fxPage .fx-history-card .fx-table td{text-align:left}
+#fxPage .fx-history-card .fx-table th:nth-child(n+4):nth-child(-n+6),#fxPage .fx-history-card .fx-table td:nth-child(n+4):nth-child(-n+6){text-align:right}
+#fxPage .fx-history-card .fx-table th:nth-child(8),#fxPage .fx-history-card .fx-table td:nth-child(8){text-align:center}
+
+/* ---------- FX table fit ---------- */
+#fxPage .fx-table-card .fx-table{min-width:0 !important;width:100%}
+#fxPage .fx-table-card .fx-table th,#fxPage .fx-table-card .fx-table td{padding:12px 10px !important}
+#fxPage .fx-table-card .fx-table th:nth-child(1){width:56px}
+#fxPage .fx-table-card .fx-table td:nth-child(8){font-size:12.5px;color:var(--muted)}
+#fxPage .fx-table-card .fx-table-wrap{overflow-x:auto}
+@media (max-width:1280px){#fxPage .fx-table-card .fx-table{min-width:1000px !important}}
+
+/* ---------- one vertical rhythm on every page ---------- */
+.tool-page > .header{padding:0 !important;margin:0 0 24px !important}
+.tool-page > .header + *{margin-top:0 !important}
+.tool-page > .header h1{margin:0 0 6px !important}
+.fx-controls,.fvm-controls{margin:0 0 16px !important}
+.fx-stat-grid,.fvm-stats,.fvm-summary-grid{margin:0 0 16px !important}
+.fx-table-card,.fx-history-card,.fvm-table-card{margin:0 0 16px !important}
+.fx-alert{margin:0 0 16px !important}
+/* stat cards: equal height in a row, note pinned to the bottom */
+.fx-stat-grid,.fvm-stats{align-items:stretch}
+.fx-stat-card,.fvm-stat{display:flex;flex-direction:column;justify-content:flex-start;height:100%}
+.fx-stat-note,.fvm-stat-note{margin-top:auto !important;padding-top:8px}
+/* form rows */
+.pf-grid,.ov-controls{align-items:start !important}
+.pf-grid label,.ov-controls label,.fvm-control-grid label{min-height:18px;display:block}
+.fvm-control-grid{align-items:end !important}
+.ov-controls .ov-copy{align-self:start;padding-top:25px}
+/* TCS: equal-height cards, same gap as elsewhere */
+#tcsPage .grid{gap:16px !important;align-items:stretch}
+#tcsPage .field .input-wrap{width:100%}
+.footer{margin-top:8px !important}
 </style>
 
 
@@ -2370,17 +2419,7 @@ Margin / Own Funds Component
 </label>
 
 
-<input
-
-    id="margin"
-
-    type="text"
-
-    value="₹0"
-
-    readonly
-
->
+<div class="input-wrap"><input id="margin" type="text" value="0" readonly><span>₹</span></div>
 
 
 <div class="hint">
@@ -3010,7 +3049,7 @@ SBI TCS Estimation Tool
     <div>
         <h1>FX Rate Comparison</h1>
         <div class="subtitle">
-            Compare today's bank TT selling rates for outward remittance against Flywire's live SBI-loan quote, and see what each option costs for your amount.
+            Compare the market rate, Flywire's live SBI-loan quote and each bank's TT selling rate, and see what every option costs for your amount.
         </div>
     </div>
     <div class="fx-live-pill" id="fxStatus">● Loading rates...</div>
@@ -3018,28 +3057,28 @@ SBI TCS Estimation Tool
 
 <div class="fx-controls card"><div class="pf-grid"><div class="field"><label>Currency</label><select id="fxCurrency" onchange="renderFxComparison()"><option value="USD">🇺🇸 USD — US Dollar</option><option value="CAD">🇨🇦 CAD — Canadian Dollar</option><option value="AUD">🇦🇺 AUD — Australian Dollar</option><option value="GBP">🇬🇧 GBP — British Pound</option><option value="EUR">🇪🇺 EUR — Euro</option><option value="SGD">🇸🇬 SGD — Singapore Dollar</option><option value="AED">🇦🇪 AED — UAE Dirham</option><option value="NZD">🇳🇿 NZD — New Zealand Dollar</option></select><div class="fx-presets"><button onclick="setFxAmount(5000)">5,000</button><button onclick="setFxAmount(10000)">10,000</button><button onclick="setFxAmount(15000)">15,000</button><button onclick="setFxAmount(20000)">20,000</button><button onclick="setFxAmount(25000)">25,000</button></div></div><div class="field"><label>Foreign Currency Amount</label><div class="input-wrap"><input id="fxAmount" type="text" inputmode="numeric" value="0" autocomplete="off"><span id="fxAmountCode">USD</span></div><div class="hint">Enter the amount to be remitted in the selected foreign currency.</div></div><div class="field"><label>Amount in INR (Indicative)</label><div class="pf-inr" id="pfInr">₹0.00</div><div class="hint">Indicative INR amount based on best bank rate.</div></div></div><div id="fxLastUpdated" class="pf-hide">—</div></div>
 <div class="fx-stat-grid">
-    <div class="fx-stat-card best-card">
-        <div class="fx-stat-label">Best Bank Rate</div>
-        <div class="fx-stat-value" id="fxBestRate">—</div>
-        <div class="fx-stat-note" id="fxBestBank">—</div>
+    <div class="fx-stat-card fx-market-card">
+        <div class="fx-stat-label">Market rate (mid)</div>
+        <div class="fx-stat-value" id="fxMarketRate">—</div>
+        <div class="fx-stat-note" id="fxMarketSource">—</div>
     </div>
 
     <div class="fx-stat-card fx-flywire-card">
-        <div class="fx-stat-label">Flywire Quote (SBI loan route)</div>
+        <div class="fx-stat-label">Flywire quote (SBI loan route)</div>
         <div class="fx-stat-value" id="fxFlywireRate">—</div>
         <div class="fx-stat-note" id="fxFlywireNote">—</div>
     </div>
 
-    <div class="fx-stat-card">
-        <div class="fx-stat-label">Saving: Best vs Costliest Bank</div>
-        <div class="fx-stat-value" id="fxPotentialSaving">—</div>
-        <div class="fx-stat-note" id="fxSpreadNote">on the amount entered</div>
+    <div class="fx-stat-card best-card">
+        <div class="fx-stat-label">Best bank rate</div>
+        <div class="fx-stat-value" id="fxBestRate">—</div>
+        <div class="fx-stat-note" id="fxBestBank">—</div>
     </div>
 
     <div class="fx-stat-card">
-        <div class="fx-stat-label">Data Freshness</div>
-        <div class="fx-stat-value" id="fxFreshness">—</div>
-        <div class="fx-stat-note" id="fxFreshNote">—</div>
+        <div class="fx-stat-label">Saving: best vs costliest bank</div>
+        <div class="fx-stat-value" id="fxPotentialSaving">—</div>
+        <div class="fx-stat-note" id="fxSpreadNote">on the amount entered</div>
     </div>
 </div>
 
@@ -3049,7 +3088,7 @@ SBI TCS Estimation Tool
     <div class="fx-table-head">
         <div>
             <div class="section-title fx-section-title">Current Bank Comparison</div>
-            <div class="hint">Ranked cheapest to costliest for the selected currency. Lower rate = fewer rupees to pay.</div>
+            <div class="hint">Market rate and Flywire on top as reference points, then banks ranked cheapest to costliest. Lower rate = fewer rupees to pay.</div>
         </div>
         <div class="fx-btn-row">
             <button class="secondary-button fx-download-current" onclick="copyFxSummary()" id="fxCopyBtn">⧉ Copy Summary</button>
@@ -3063,7 +3102,8 @@ SBI TCS Estimation Tool
                 <tr>
                     <th>Rank</th>
                     <th>Bank</th>
-                    <th>TT Sell Rate</th>
+                    <th>Rate</th>
+                    <th>vs Market</th>
                     <th>vs Best Bank</th>
                     <th>INR Cost</th>
                     <th>Extra vs Best Bank</th>
@@ -3072,14 +3112,13 @@ SBI TCS Estimation Tool
                 </tr>
             </thead>
             <tbody id="fxTableBody">
-                <tr><td colspan="8" class="fx-empty">Loading current bank rates...</td></tr>
+                <tr><td colspan="9" class="fx-empty">Loading current bank rates...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div class="disclaimer fx-disclaimer">
-        <strong>Reference:</strong> Bank rates are the outward remittance / TT selling rates each bank publishes. The Flywire row is the live INR quote on pay.flywire.com (SBI education-loan, offline bank transfer) for the nearest tracked amount. Final rates, charges and taxes may differ at transaction time.
-        <div id="fxMarketNote" class="fx-market-note"></div>
+        <strong>Reference:</strong> Bank rates are the outward remittance / TT selling rates each bank publishes. The market rate is the mid-market rate (what the currencies trade at between banks), shown for comparison; no bank or provider offers it to customers. The Flywire row is the live INR quote on pay.flywire.com (SBI education-loan, offline bank transfer) for the nearest tracked amount. Final rates, charges and taxes may differ at transaction time.
     </div>
 </section>
 
@@ -3572,7 +3611,7 @@ function calculateTCS() {
 
             margin
 
-        );
+        ).replace(/^₹\s*/, "");
 
 
 
@@ -4608,7 +4647,7 @@ function fxNumber(value, decimals = 2) {
 function fxINR(value) {
     const n = Number(value);
     if (!Number.isFinite(n)) return "—";
-    return "₹" + Math.round(n).toLocaleString("en-IN");
+    return (n < 0 && Math.round(n) !== 0 ? "−" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
 }
 
 function getFxAmount() {
@@ -4681,7 +4720,7 @@ async function loadFxRates() {
         console.error(error);
         status.textContent = "● Rate data unavailable";
         status.style.color = "var(--red)";
-        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="8" class="fx-empty">Could not load data/latest.json. Run the FX workflow and refresh this page.</td></tr>';
+        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="9" class="fx-empty">Could not load data/latest.json. Run the FX workflow and refresh this page.</td></tr>';
     }
 }
 
@@ -4725,8 +4764,17 @@ function fxDiffHtml(rate, best) {
     const d = rate - best;
     const pct = best ? (d / best) * 100 : 0;
     if (Math.abs(d) < 0.00005) return '<span class="fx-diff-good">Best</span>';
+    const sign = d > 0 ? "+" : "−";
     const cls = pct <= 0.5 ? "fx-diff-good" : pct <= 1.5 ? "fx-diff-mid" : "fx-diff-bad";
-    return `<span class="${cls}">+₹${fxNumber(d, 4)} (+${fxNumber(pct, 2)}%)</span>`;
+    return `<span class="${cls}">${sign}₹${fxNumber(Math.abs(d), 4)} (${sign}${fxNumber(Math.abs(pct), 2)}%)</span>`;
+}
+
+/* Compact date/time for table cells, e.g. "07 Dec, 1:38 pm". */
+function fxShortTime(value) {
+    if (!value) return "—";
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return String(value);
+    return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
 }
 
 let fxLastSummary = "";
@@ -4760,31 +4808,38 @@ function renderFxComparison() {
     const amount = getFxAmount();
     document.getElementById("fxAmountCode").textContent = currency;
 
-    const all = (fxLatestData.rates || []).filter(r => r.currency === currency && Number.isFinite(Number(r.bank_rate)));
     const isCurrent = r => pfDisplayStatus(r) === "Current";
-    const records = all.sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
+    const records = (fxLatestData.rates || [])
+        .filter(r => r.currency === currency && Number.isFinite(Number(r.bank_rate)))
+        .sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
 
-    /* market reference: demoted to a footnote, not part of the comparison */
-    const marketRate = Number(fxLatestData.market_reference?.rates?.[currency]);
-    const mNote = document.getElementById("fxMarketNote");
+    const market = Number(fxLatestData.market_reference?.rates?.[currency]);
+    const hasMarket = Number.isFinite(market) && market > 0;
+    const info = marketRefInfo(fxLatestData);
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const vsMarket = rate => hasMarket ? (rate / market - 1) * 100 : NaN;
+    const vsMarketHtml = rate => {
+        const v = vsMarket(rate);
+        if (!Number.isFinite(v)) return "—";
+        const cls = v <= 0.5 ? "fx-diff-good" : v <= 1.5 ? "fx-diff-mid" : "fx-diff-bad";
+        return `<span class="${cls}">${ovPct(v)}</span>`;
+    };
+
+    /* market card */
+    set("fxMarketRate", hasMarket ? "₹" + fxNumber(market, 4) : "—");
+    const mNote = document.getElementById("fxMarketSource");
     if (mNote) {
-        const info = marketRefInfo(fxLatestData);
-        mNote.textContent = Number.isFinite(marketRate)
-            ? `Mid-market reference for ${currency}: ₹${fxNumber(marketRate, 4)} (${info.text}). For context only; not a rate any bank offers.`
-            : "";
+        mNote.textContent = hasMarket ? info.text : "Market rate unavailable";
         mNote.style.color = info.warn ? "#a05a00" : "";
         mNote.style.fontWeight = info.warn ? "650" : "";
     }
 
     const alertBox = document.getElementById("fxAlert");
-    const ids = ["fxBestRate", "fxBestBank", "fxFlywireRate", "fxFlywireNote", "fxPotentialSaving", "fxSpreadNote", "fxFreshness", "fxFreshNote"];
-    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-
     if (!records.length) {
-        ids.forEach(id => set(id, "—"));
+        ["fxFlywireRate", "fxFlywireNote", "fxBestRate", "fxPotentialSaving"].forEach(id => set(id, "—"));
         set("fxBestBank", "No bank rate available");
         alertBox.style.display = "none";
-        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="8" class="fx-empty">No bank rates are available for this currency.</td></tr>';
+        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="9" class="fx-empty">No bank rates are available for this currency.</td></tr>';
         return;
     }
 
@@ -4798,69 +4853,78 @@ function renderFxComparison() {
     if (pinr) pinr.textContent = amount > 0 ? fxINR(amount * bestRate) : "₹0.00";
 
     set("fxBestRate", "₹" + fxNumber(bestRate, 4));
-    set("fxBestBank", best.bank + (fresh.length ? "" : " (stale)"));
-
-    const spread = amount * (Number(costliest.bank_rate) - bestRate);
-    set("fxPotentialSaving", amount > 0 ? fxINR(spread) : "Enter amount");
+    set("fxBestBank", `${best.bank}${fresh.length ? "" : " (stale)"}${hasMarket ? " · " + ovPct(vsMarket(bestRate)) + " vs market" : ""}`);
+    set("fxPotentialSaving", amount > 0 ? fxINR(amount * (Number(costliest.bank_rate) - bestRate)) : "Enter amount");
     set("fxSpreadNote", amount > 0 ? `${best.bank} vs ${costliest.bank}` : "on the amount entered");
 
-    set("fxFreshness", `${fresh.length}/${records.length} banks`);
     const staleBanks = records.filter(r => !isCurrent(r)).map(r => r.bank);
-    set("fxFreshNote", staleBanks.length ? "Stale: " + staleBanks.join(", ") : "all updated today");
-
     if (staleBanks.length) {
         alertBox.style.display = "block";
         alertBox.textContent = `⚠ ${staleBanks.length} bank rate(s) are not from today (${staleBanks.join(", ")}). They are greyed out and excluded from "Best".`;
-    } else {
-        alertBox.style.display = "none";
-    }
+    } else { alertBox.style.display = "none"; }
 
-    /* Flywire quote */
+    /* Flywire */
     const fw = fxFlywireFor(currency, amount);
     if (fw) {
         set("fxFlywireRate", "₹" + fxNumber(fw.rate, 4));
-        const vs = ((fw.rate - bestRate) / bestRate) * 100;
-        set("fxFlywireNote", `${vs >= 0 ? "+" : ""}${fxNumber(vs, 2)}% vs best bank · quote for ${fw.usedAmount.toLocaleString("en-IN")} ${currency}`);
+        set("fxFlywireNote", `${hasMarket ? ovPct(vsMarket(fw.rate)) + " vs market · " : ""}${ovPct((fw.rate / bestRate - 1) * 100)} vs best bank`);
     } else {
         set("fxFlywireRate", "—");
         set("fxFlywireNote", currency === "AED" ? "Flywire quote not tracked for AED" : "No Flywire quote available");
     }
+
+    /* rows */
+    const money = (rate, withExtra) => amount > 0 ? fxINR(amount * rate) : "₹0";
+    const marketRow = hasMarket ? `
+        <tr class="mk-row">
+            <td><span class="fx-rank">◎</span></td>
+            <td><div class="pf-bankcell"><i class="pf-blogo mk">M</i><span class="fx-bank-name">Market rate<span class="fx-tag fx-tag-grey">reference</span></span></div></td>
+            <td><span class="fx-rate">₹${fxNumber(market, 4)}</span></td>
+            <td>—</td>
+            <td>${fxDiffHtml(market, bestRate)}</td>
+            <td>${money(market)}</td>
+            <td>${amount > 0 ? fxINR(amount * (market - bestRate)) : "—"}</td>
+            <td>${fxLatestData.market_reference?.source_timestamp ? fxShortTime(fxLatestData.market_reference.source_timestamp) : "—"}</td>
+            <td><span class="${info.warn ? "fx-status-stale" : "fx-status-current"}">${info.warn ? "Delayed" : "Live"}</span></td>
+        </tr>` : "";
 
     const fwRow = fw ? `
         <tr class="fw-row">
             <td><span class="fx-rank">★</span></td>
             <td><div class="pf-bankcell"><i class="pf-blogo sbi">F</i><span class="fx-bank-name">Flywire<span class="fx-tag">live quote</span></span></div></td>
             <td><span class="fx-rate">₹${fxNumber(fw.rate, 4)}</span></td>
+            <td>${vsMarketHtml(fw.rate)}</td>
             <td>${fxDiffHtml(fw.rate, bestRate)}</td>
-            <td>${amount > 0 ? fxINR(amount * fw.rate) : "₹0"}</td>
+            <td>${money(fw.rate)}</td>
             <td>${amount > 0 ? fxINR(amount * (fw.rate - bestRate)) : "—"}</td>
-            <td>${fw.timestamp ? formatFxDateTime(fw.timestamp) : "—"}${fw.exact ? "" : " · for " + fw.usedAmount.toLocaleString("en-IN")}</td>
+            <td>${fw.timestamp ? fxShortTime(fw.timestamp) : "—"}${fw.exact ? "" : " (for " + fw.usedAmount.toLocaleString("en-IN") + ")"}</td>
             <td><span class="${fw.status === "current" ? "fx-status-current" : "fx-status-stale"}">${fw.status === "current" ? "Current" : "Stale"}</span></td>
         </tr>` : "";
 
     const bankRows = records.map((record, index) => {
         const bankRate = Number(record.bank_rate);
         const cur = isCurrent(record);
-        const isBest = record === best;
         return `
-            <tr class="${isBest ? "best-row" : ""} ${cur ? "" : "stale-row"}">
+            <tr class="${record === best ? "best-row" : ""} ${cur ? "" : "stale-row"}">
                 <td><span class="fx-rank">${index + 1}</span></td>
                 <td><div class="pf-bankcell">${pfLogo(record.bank)}<span class="fx-bank-name">${record.bank}</span></div></td>
                 <td><span class="fx-rate">₹${fxNumber(bankRate, 4)}</span></td>
+                <td>${vsMarketHtml(bankRate)}</td>
                 <td>${fxDiffHtml(bankRate, bestRate)}</td>
-                <td>${amount > 0 ? fxINR(amount * bankRate) : "₹0"}</td>
+                <td>${money(bankRate)}</td>
                 <td>${amount > 0 ? fxINR(amount * (bankRate - bestRate)) : "—"}</td>
                 <td>${bankSourceUpdated(record)}</td>
                 <td><span class="${cur ? "fx-status-current" : "fx-status-stale"}">${cur ? "Current" : "Stale"}</span></td>
             </tr>`;
     }).join("");
 
-    document.getElementById("fxTableBody").innerHTML = fwRow + bankRows;
+    document.getElementById("fxTableBody").innerHTML = marketRow + fwRow + bankRows;
 
     /* text for Slack / email */
     const lines = [`FX comparison: ${amount > 0 ? amount.toLocaleString("en-IN") + " " : ""}${currency} (as of ${formatFxDateTime(fxLatestData.updated_at)})`];
-    lines.push(`Best bank: ${best.bank} @ ₹${fxNumber(bestRate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * bestRate)}` : ""));
-    if (fw) lines.push(`Flywire: ₹${fxNumber(fw.rate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * fw.rate)}` : "") + ` (${fw.rate >= bestRate ? "+" : ""}${fxNumber(((fw.rate - bestRate) / bestRate) * 100, 2)}% vs best bank)`);
+    if (hasMarket) lines.push(`Market rate: ₹${fxNumber(market, 4)}`);
+    if (fw) lines.push(`Flywire: ₹${fxNumber(fw.rate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * fw.rate)}` : "") + (hasMarket ? ` (${ovPct(vsMarket(fw.rate))} vs market` : " (") + `${hasMarket ? ", " : ""}${ovPct((fw.rate / bestRate - 1) * 100)} vs best bank)`);
+    lines.push(`Best bank: ${best.bank} @ ₹${fxNumber(bestRate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * bestRate)}` : "") + (hasMarket ? ` (${ovPct(vsMarket(bestRate))} vs market)` : ""));
     lines.push("Ranking (cheapest first): " + pool.map(r => `${r.bank} ₹${fxNumber(r.bank_rate, 4)}`).join(" > "));
     if (staleBanks.length) lines.push("Stale (excluded): " + staleBanks.join(", "));
     fxLastSummary = lines.join("\n");
@@ -4909,20 +4973,23 @@ function downloadCurrentFxComparison() {
         .filter(r => r.currency === currency)
         .sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
 
+    const market = Number(fxLatestData.market_reference?.rates?.[currency]);
+    const hasMarket = Number.isFinite(market) && market > 0;
+    const best = Number(records.find(r => pfDisplayStatus(r) === "Current")?.bank_rate ?? records[0]?.bank_rate);
+    const pct = rate => hasMarket ? ((rate / market - 1) * 100).toFixed(4) : "";
     const rows = [[
-        "Rank", "Bank", "Currency", "Foreign Amount", "TT Sell Rate", "Market Reference (context only)",
-        "Markup % vs Market", "INR Cost", "Extra vs Best Bank", "Source Date", "Source Time", "Status"
+        "Rank", "Name", "Currency", "Foreign Amount", "Rate", "Markup % vs Market",
+        "Extra % vs Best Bank", "INR Cost", "Extra vs Best Bank (INR)", "Source Date", "Source Time", "Status"
     ]];
+    if (hasMarket) rows.push(["Reference", "Market rate", currency, amount, market, "", ((market / best - 1) * 100).toFixed(4), amount * market, amount * (market - best), "", fxLatestData.market_reference.source_timestamp || "", "reference"]);
+    const fw = fxFlywireFor(currency, amount);
+    if (fw) rows.push(["Flywire", "Flywire (SBI loan route)", currency, amount, fw.rate, pct(fw.rate), ((fw.rate / best - 1) * 100).toFixed(4), amount * fw.rate, amount * (fw.rate - best), "", fw.timestamp || "", fw.status || ""]);
 
     records.forEach((r, i) => {
         const bankRate = Number(r.bank_rate);
-        const marketRate = Number(r.market_rate);
         rows.push([
-            i + 1, r.bank, currency, amount, bankRate,
-            Number.isFinite(marketRate) ? marketRate : "",
-            r.markup_percent ?? "",
-            amount * bankRate,
-            amount * (bankRate - Number(records[0].bank_rate)),
+            i + 1, r.bank, currency, amount, bankRate, pct(bankRate),
+            ((bankRate / best - 1) * 100).toFixed(4), amount * bankRate, amount * (bankRate - best),
             r.source_date || "", r.source_time || "", r.status || ""
         ]);
     });
@@ -5202,9 +5269,8 @@ function fvmCell(rate, market, isFlywire, isBest) {
     return `
         <td class="${classes}">
             <span class="fvm-rate-main">${fvmFormatRate(rate)}</span>
-            ${isBest
-                ? '<span class="fvm-best-tag">Best</span>'
-                : fvmMarkupHtml(rate, market)}
+            ${fvmMarkupHtml(rate, market)}
+            ${isBest ? '<span class="fvm-best-tag">Best</span>' : ""}
         </td>
     `;
 }
@@ -5732,6 +5798,17 @@ window.addEventListener("hashchange", function () {
 });
 
 window.addEventListener("DOMContentLoaded",()=>{const a=document.getElementById("fxAmount");if(a)a.value="10,000";const s=document.getElementById("fxLastUpdated"),t=document.getElementById("pfUpdated");if(s&&t){const f=()=>t.textContent=s.textContent||"—";new MutationObserver(f).observe(s,{childList:true,subtree:true});f();}});
+
+/* Fill the sidebar "Last Data Update" on every page, not only after the FX page loads. */
+window.addEventListener("DOMContentLoaded", () => {
+    fetch("data/latest.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+            const el = document.getElementById("fxLastUpdated");
+            if (d && d.updated_at && el && el.textContent.trim() === "—") el.textContent = formatFxDateTime(d.updated_at);
+        })
+        .catch(() => {});
+});
 </script>
 
 
