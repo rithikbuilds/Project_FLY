@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="pf-locked">
 
 <head>
 
@@ -11,6 +11,7 @@
 
 <title>Project FLY</title>
 <meta name="theme-color" content="#0b1b2e">
+<meta name="robots" content="noindex, nofollow">
 
 <style>
 
@@ -2236,6 +2237,21 @@ label{color:var(--ink) !important;font-weight:600 !important}
 .fx-presets button{padding:6px 11px !important;font-size:12px !important;white-space:nowrap}
 .pf-grid .field:first-child{min-width:0}
 .fvm-best-tag{background:var(--good-soft) !important;color:var(--good) !important;border:1px solid #bfe5cf;font-weight:650 !important}
+
+/* ---------- access gate ---------- */
+html.pf-locked .app{display:none !important}
+html:not(.pf-locked) #pfGate{display:none}
+#pfGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#0b1b2e}
+#pfGate .gate-card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:34px 30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#pfGate .gate-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#2b7bff,#0b5bd3);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(11,91,211,.4);margin-bottom:18px}
+#pfGate h1{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-.03em;color:#0b1f33}
+#pfGate p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#64768b}
+#pfGate input{width:100%;height:46px;border:1px solid #d6dde7;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:#0b1f33;outline:none}
+#pfGate input:focus{border-color:#0b5bd3;box-shadow:0 0 0 4px rgba(11,91,211,.2)}
+#pfGate button{width:100%;height:46px;margin-top:12px;border:0;border-radius:10px;background:#0b5bd3;color:#fff;font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+#pfGate button:hover{background:#0a4aab}
+#pfGate button:disabled{opacity:.6;cursor:not-allowed}
+#pfGate .gate-error{min-height:20px;margin-top:10px;font-size:13px;color:#cf3427}
 </style>
 
 
@@ -2244,6 +2260,19 @@ label{color:var(--ink) !important;font-weight:600 !important}
 
 <body>
 
+
+<div id="pfGate" role="dialog" aria-modal="true" aria-labelledby="pfGateTitle">
+    <form class="gate-card" id="pfGateForm" autocomplete="off">
+        <div class="gate-mark">PF</div>
+        <h1 id="pfGateTitle">Project FLY</h1>
+        <p>This is a private team tool. Enter your name to continue.</p>
+        <label for="pfGateName" style="position:absolute;left:-9999px">Your name</label>
+        <input id="pfGateName" type="text" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+        <button type="submit" id="pfGateBtn">Continue</button>
+        <div class="gate-error" id="pfGateError" role="alert" aria-live="polite"></div>
+        <noscript><div class="gate-error">JavaScript is required to open this page.</div></noscript>
+    </form>
+</div>
 
 <div class="app">
 
@@ -5968,6 +5997,66 @@ window.addEventListener("DOMContentLoaded", () => {
         })
         .catch(() => {});
 });
+
+/* =========================================
+   ACCESS GATE
+   Names are stored only as salted SHA-256 hashes. Nothing is remembered:
+   the name is asked on every page load.
+   NOTE: this is a courtesy lock for a static page. It does not hide the
+   data files, which stay reachable at their direct URLs.
+========================================= */
+(function () {
+    const SALT = "project-fly::";
+    const ALLOWED = ["88e2632abf2aa52155937ac380e86cc92f4690f237e36509f0e31a8f0dc51cf7", "56885b33ad4c19a99e0a98bab009935adb43774966d8f2b35f7a0642d23498e6", "e13e4aa66bae8b429a748843579f3bf117fcb096fe337a7dbff06920e178a84d", "cc69c34b9ef209659dd5aae17fe1d0cb62a701796f173f92155273e9ab6d37e8", "99d63511788b43b9f81480001be22b1e92dc41e26654a86c24f640baa0a19106", "5cd163e2bfa663f3bc60e68ec0c0520eb4fb870ec97b141e08199b94a5494380"];
+    const form = document.getElementById("pfGateForm");
+    const input = document.getElementById("pfGateName");
+    const btn = document.getElementById("pfGateBtn");
+    const err = document.getElementById("pfGateError");
+    let misses = 0;
+
+    const normalise = v => String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+
+    async function sha256(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function unlock() {
+        document.documentElement.classList.remove("pf-locked");
+        input.value = "";
+        /* the app was hidden while it first rendered: draw it again now it is visible */
+        try { showTool(getInitialTool(), { skipHash: false }); } catch (e) {}
+        window.dispatchEvent(new Event("resize"));
+    }
+
+    form.addEventListener("submit", async ev => {
+        ev.preventDefault();
+        err.textContent = "";
+        const name = normalise(input.value);
+        if (!name) { err.textContent = "Enter your name to continue."; return; }
+        if (!(window.crypto && crypto.subtle)) {
+            err.textContent = "This page must be opened over https to check names.";
+            return;
+        }
+        btn.disabled = true;
+        const ok = ALLOWED.includes(await sha256(SALT + name));
+        if (ok) { unlock(); btn.disabled = false; return; }
+        misses += 1;
+        err.textContent = "That name isn't on the list.";
+        input.select();
+        if (misses >= 5) {
+            let wait = 30;
+            err.textContent = `Too many tries. Try again in ${wait}s.`;
+            const t = setInterval(() => {
+                wait -= 1;
+                if (wait <= 0) { clearInterval(t); misses = 0; btn.disabled = false; err.textContent = ""; }
+                else err.textContent = `Too many tries. Try again in ${wait}s.`;
+            }, 1000);
+        } else { btn.disabled = false; }
+    });
+
+    input.focus();
+})();
 </script>
 
 
