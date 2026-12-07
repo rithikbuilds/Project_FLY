@@ -85,6 +85,17 @@ for raw, expected in format_cases:
     except Exception as exc:
         check(f"parse_inr({raw!r}) == {expected}", False, f"raised {exc}")
 
+# REGRESSION: the live Flywire page renders the rupee as U+20A8 (RUPEE SIGN),
+# not U+20B9 -- this is the exact text captured from a failed Actions run
+# and is what made every quote fail with "INR quote was not found".
+live_page_text = (
+    "Select your preferred payment method\n\nOffline bank transfer\n\n"
+    "Manually transfer via NEFT/RTGS\n\n\u20a8475,627.00\n\nSelect\n\n"
+    "Note: GST and TCS (if applicable) will be quoted by Authorised Dealers"
+)
+check("parse_inr reads U+20A8 rupee sign", parse_inr("\u20a8475,627.00") == 475627.00)
+check("parse_inr reads U+20A8 with a space", parse_inr("\u20a8 475,627.00") == 475627.00)
+
 # The screenshots' exact strings, embedded in realistic surrounding
 # page text (this is the actual failure scenario reported live).
 realistic_cases = [
@@ -274,6 +285,21 @@ check(
     "not a later method's amount",
     result == 471476.00,
     f"got {result}",
+)
+
+# End-to-end on the real captured page text (U+20A8 rupee sign), with the
+# hCaptcha frames that are always present on the page alongside it.
+live_page = FakePage(
+    frames=[
+        FakeFrame("https://payment.flywire.com/pay/source_of_funds", live_page_text),
+        FakeFrame("https://newassets.hcaptcha.com/captcha/v1/x/static/hcaptcha.html", "Please try again. Verify EN"),
+    ]
+)
+live_result = extract_offline_quote(live_page)
+check(
+    "extract_offline_quote reads the real live-page text (U+20A8 rupee sign)",
+    live_result == 475627.00,
+    f"got {live_result}",
 )
 
 # The dangerous case: Offline bank transfer's label appears, but

@@ -679,8 +679,11 @@ def choose_payment_country(page, country):
 # INR QUOTE EXTRACTION
 # ==========================================================
 
+# Currency markers Flywire has been seen to render: the Indian rupee sign
+# (U+20B9), the older RUPEE SIGN (U+20A8) -- which is what the live
+# payment-method page actually shows -- plus "Rs"/"Rs."/"INR" text.
 INR_AMOUNT_PATTERN = re.compile(
-    r"(?:₹|Rs\.?\s*|INR\s*)"
+    r"(?:[₹₨]\s*|Rs\.?\s*|INR\s*)"
     r"([\d][\d,]*(?:\.\d{1,2})?)",
     re.IGNORECASE,
 )
