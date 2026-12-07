@@ -1,3 +1,4 @@
+import os
 import csv
 import json
 import sys
@@ -6,6 +7,8 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
+
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from agents.flywire import CURRENCY_ROUTES, QUOTE_AMOUNTS, collect_currency_denominations
 
@@ -82,6 +85,13 @@ def print_summary(currency, records):
         )
 
 
+def _collect_one(currency):
+    """Runs in a worker process."""
+    route = CURRENCY_ROUTES[currency]
+    print(f"START {currency}: {route['institution_country']} -> {route['institution']}", flush=True)
+    return collect_currency_denominations(currency, headless=True)
+
+
 def main():
     currencies = list(CURRENCY_ROUTES.keys())
     total = len(currencies) * len(QUOTE_AMOUNTS)
@@ -98,42 +108,45 @@ def main():
     failed_currencies = []  # currencies that raised before returning anything
     partial_currencies = []  # currencies that returned fewer records than planned
 
-    for index, currency in enumerate(currencies, start=1):
-        route = CURRENCY_ROUTES[currency]
-        print()
-        print("################################")
-        print(f"CURRENCY {index}/{len(currencies)}: {currency}")
-        print(f"{route['institution_country']} -> {route['institution']}")
-        print("################################")
+    # Currencies are independent (each quote uses its own fresh browser),
+    # so run several at once. This cut a ~18 minute run to a fraction.
+    # Results are saved in this (main) process as each currency finishes,
+    # so files are never written concurrently.
+    workers = max(1, min(len(currencies), int(os.environ.get("FLYWIRE_WORKERS", "4"))))
+    print(f"Running {len(currencies)} currencies with {workers} parallel workers.", flush=True)
 
-        try:
-            records = collect_currency_denominations(currency, headless=True)
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = {
+            pool.submit(_collect_one, currency): currency
+            for currency in currencies
+        }
 
-        except Exception as exc:
-            # A currency-level failure (e.g. the institution dropdown
-            # changed, or the site was unreachable) must not stop the
-            # remaining currencies from being attempted, and must not
-            # touch the data files with anything for this currency.
-            print(f"CURRENCY {currency} FAILED ENTIRELY: {exc}")
-            failed_currencies.append(currency)
-            continue
+        for future in as_completed(futures):
+            currency = futures[future]
 
-        if records:
-            # Save only the successfully collected records. Save after
-            # each completed currency so earlier successful batches
-            # survive if a later currency fails.
-            merge_latest(records)
-            append_history(records)
-            print_summary(currency, records)
+            try:
+                records = future.result()
 
-        completed += len(records)
+            except Exception as exc:
+                # A currency-level failure must not stop the others and
+                # must not touch the data files for this currency.
+                print(f"CURRENCY {currency} FAILED ENTIRELY: {exc}", flush=True)
+                failed_currencies.append(currency)
+                continue
 
-        if len(records) < len(QUOTE_AMOUNTS):
-            partial_currencies.append(
-                (currency, len(records), len(QUOTE_AMOUNTS))
-            )
+            if records:
+                merge_latest(records)
+                append_history(records)
+                print_summary(currency, records)
 
-        print(f"Saved {completed}/{total} planned quotes so far.")
+            completed += len(records)
+
+            if len(records) < len(QUOTE_AMOUNTS):
+                partial_currencies.append(
+                    (currency, len(records), len(QUOTE_AMOUNTS))
+                )
+
+            print(f"Saved {completed}/{total} planned quotes so far.", flush=True)
 
     failed_quote_count = total - completed
 
