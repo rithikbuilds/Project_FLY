@@ -1983,6 +1983,33 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media (max-width:1180px){.fvm-control-grid{grid-template-columns:1fr 1fr !important}}
 @media (max-width:720px){.fvm-control-grid{grid-template-columns:1fr !important}.fvm-table-wrap{margin:0 12px 6px !important}}
 @media (max-width:720px){.main{width:100% !important;min-width:0}.app{display:block !important}.pf-grid{grid-template-columns:1fr !important}.fx-table{min-width:760px !important}}
+
+/* ---- Flywire vs Market: fit the screen, keep context while scrolling ---- */
+.fvm-table{min-width:1120px !important;table-layout:fixed}
+.fvm-table .currency-col{width:92px !important}.fvm-table .amount-col{width:84px !important}
+.fvm-table .market-col{width:104px !important}.fvm-table .rate-col{width:96px !important}
+.fvm-table th{white-space:nowrap !important;font-size:12px !important;padding:12px 6px !important}
+.fvm-table th.fvm-th-flywire{color:var(--blue) !important;background:#eef6ff !important}
+.fvm-table th:nth-child(1),.fvm-table td:nth-child(1){position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--border)}
+.fvm-table th:nth-child(2),.fvm-table td:nth-child(2){position:sticky;left:92px;z-index:2;background:#fff;box-shadow:1px 0 0 var(--border)}
+.fvm-table th:nth-child(1),.fvm-table th:nth-child(2){background:var(--surface-2) !important;z-index:3}
+.fvm-table tbody tr:hover td:nth-child(1),.fvm-table tbody tr:hover td:nth-child(2){background:#f7faff}
+.fvm-table td{height:auto !important}
+.fvm-table tbody tr:nth-child(even) td:nth-child(1),.fvm-table tbody tr:nth-child(even) td:nth-child(2){background:#fff}
+.fvm-currency{font-size:13px}.fvm-amount{font-size:13px;font-weight:700}
+.fvm-market-rate{font-size:12px !important}
+.fvm-table .fvm-best-cell{box-shadow:inset 0 0 0 2px #bfe5cf !important;border-radius:0}
+
+.fvm-table{min-width:0 !important;width:100% !important}
+.fvm-table .currency-col{width:78px !important}.fvm-table .amount-col{width:70px !important}
+.fvm-table .market-col{width:92px !important}.fvm-table .rate-col{width:76px !important}
+.fvm-table th:nth-child(2),.fvm-table td:nth-child(2){left:78px}
+.fvm-table td{padding:10px 4px !important}
+.fvm-table .fvm-rate-main{font-size:11.5px !important}
+.fvm-currency{gap:5px}.fvm-flag{font-size:14px}
+#fvmLastRun{font-size:17px !important;line-height:1.25 !important}
+@media (max-width:1280px){.fvm-table{min-width:1010px !important}}
+.fvm-table .market-col{width:84px !important}.fvm-best-tag{font-size:10.5px !important;font-weight:700 !important;white-space:nowrap}
 </style>
 
 
@@ -3102,7 +3129,7 @@ SBI TCS Estimation Tool
             <div>
                 <div class="fvm-title">Flywire Rates vs Market & Bank Rates</div>
                 <div class="fvm-subtitle">
-                    Rate cells show INR per foreign-currency unit. Markup is calculated against the market reference rate.
+                    Each cell shows the INR rate per unit of foreign currency, with the markup over the market reference underneath.
                 </div>
             </div>
 
@@ -3119,18 +3146,18 @@ SBI TCS Estimation Tool
                     <tr>
                         <th class="currency-col">Currency</th>
                         <th class="amount-col">Amount</th>
-                        <th class="market-col">Market<br>Reference</th>
-                        <th class="rate-col">Flywire<br>Rate / Markup</th>
-                        <th class="rate-col">Punjab National Bank<br>Rate / Markup</th>
-                        <th class="rate-col">Union Bank of India<br>Rate / Markup</th>
-                        <th class="rate-col">Canara Bank<br>Rate / Markup</th>
-                        <th class="rate-col">Bank of Baroda<br>Rate / Markup</th>
-                        <th class="rate-col">SBI<br>Rate / Markup</th>
-                        <th class="rate-col">ICICI Bank<br>Rate / Markup</th>
-                        <th class="rate-col">IndusInd Bank<br>Rate / Markup</th>
-                        <th class="rate-col">Deutsche Bank India<br>Rate / Markup</th>
-                        <th class="rate-col">Axis Bank<br>Rate / Markup</th>
-                        <th class="rate-col">HDFC Bank<br>Rate / Markup</th>
+                        <th class="market-col">Market ref.</th>
+                        <th class="rate-col fvm-th-flywire">Flywire</th>
+                        <th class="rate-col" title="Punjab National Bank">PNB</th>
+                        <th class="rate-col" title="Union Bank of India">Union Bank</th>
+                        <th class="rate-col" title="Canara Bank">Canara</th>
+                        <th class="rate-col" title="Bank of Baroda">BoB</th>
+                        <th class="rate-col" title="SBI">SBI</th>
+                        <th class="rate-col" title="ICICI Bank">ICICI</th>
+                        <th class="rate-col" title="IndusInd Bank">IndusInd</th>
+                        <th class="rate-col" title="Deutsche Bank India">Deutsche</th>
+                        <th class="rate-col" title="Axis Bank">Axis</th>
+                        <th class="rate-col" title="HDFC Bank">HDFC</th>
                     </tr>
                 </thead>
                 <tbody id="fvmTableBody">
@@ -5058,7 +5085,7 @@ function fvmCell(rate, market, isFlywire, isBest) {
         <td class="${classes}">
             <span class="fvm-rate-main">${fvmFormatRate(rate)}</span>
             ${isBest
-                ? '<span class="fvm-best-tag">BEST RATE</span>'
+                ? '<span class="fvm-best-tag">Best</span>'
                 : fvmMarkupHtml(rate, market)}
         </td>
     `;
