@@ -409,6 +409,34 @@ for name, fn in [
     check(f"{name} is still exported and callable", callable(fn))
 
 
+# Retry + failure isolation, with collect_quote mocked (no browser launched).
+import agents.flywire as _fw
+
+_calls = {}
+_real_collect_quote = _fw.collect_quote
+
+
+def _flaky_collect_quote(config, headless=True):
+    key = config.amount
+    _calls[key] = _calls.get(key, 0) + 1
+    if config.amount == 10000 and _calls[key] == 1:
+        raise RuntimeError("transient: institution selector not enabled")
+    if config.amount == 20000:
+        raise RuntimeError("permanent failure")
+    return {"currency": config.currency, "amount": config.amount, "inr_quote": 1.0, "effective_rate": 1.0}
+
+
+_fw.collect_quote = _flaky_collect_quote
+try:
+    _recs = _fw.collect_currency_denominations("USD", headless=True)
+finally:
+    _fw.collect_quote = _real_collect_quote
+
+_got = sorted(r["amount"] for r in _recs)
+check("transient failure is retried and succeeds (10,000 kept)", 10000 in _got and _calls[10000] == 2, f"calls={_calls}")
+check("permanent failure is retried once then skipped (20,000 absent)", 20000 not in _got and _calls[20000] == _fw.QUOTE_ATTEMPTS, f"calls={_calls}")
+check("other denominations unaffected by a neighbour failing", _got == [5000, 10000, 15000, 25000, 30000], f"got {_got}")
+
 print()
 print("=" * 60)
 print("TEST E: DATA SCHEMA (quote_config / QuoteConfig)")

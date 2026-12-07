@@ -83,6 +83,25 @@ jobs:
 
           git commit -m "Update Flywire FX rates"
 
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          # The run overwrites some tracked debug screenshots
+          # (data/flywire_debug/checkpoint_*.png). Those are already saved
+          # in the uploaded artifact, and leaving them modified makes
+          # `git pull --rebase` refuse to run ("You have unstaged
+          # changes"), which silently lost a whole run of good quotes.
+          # Discard those local modifications before rebasing.
+          git checkout -- data/flywire_debug/ 2>/dev/null || true
 
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          # Other workflows (FX rates) push to the same branch, so the
+          # push can race. Retry the rebase + push a few times.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+              echo "Pushed on attempt ${attempt}."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} failed; retrying..."
+            sleep $((attempt * 5))
+          done
+
+          echo "Could not push after 5 attempts."
+          exit 1

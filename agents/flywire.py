@@ -28,6 +28,10 @@ class QuoteConfig:
     payment_country: str = "India"
 
 
+# How many times to try each quote (fresh browser each time) before
+# recording it as failed.
+QUOTE_ATTEMPTS = 2
+
 QUOTE_AMOUNTS = [5000, 10000, 15000, 20000, 25000, 30000]
 USD_AMOUNTS = QUOTE_AMOUNTS
 
@@ -1293,13 +1297,30 @@ def collect_currency_denominations(
             amount,
         )
 
-        try:
-            record = collect_quote(
-                config,
-                headless=headless,
-            )
+        record = None
+        last_error = None
 
-        except Exception as exc:
+        # Flywire's UI occasionally flakes (e.g. the institution dropdown
+        # not enabling after the country is picked). Each attempt uses a
+        # fresh browser, so one retry clears the transient cases without
+        # ever fabricating a value.
+        for attempt in range(1, QUOTE_ATTEMPTS + 1):
+            try:
+                record = collect_quote(
+                    config,
+                    headless=headless,
+                )
+                break
+
+            except Exception as exc:
+                last_error = exc
+                print(
+                    f"Attempt {attempt}/{QUOTE_ATTEMPTS} failed for "
+                    f"{currency} {amount:,}: {exc}"
+                )
+
+        if record is None:
+            exc = last_error
             # A single bad denomination must not take down the
             # whole currency run, and must never silently fabricate
             # a result: the failure is recorded, the already-collected
