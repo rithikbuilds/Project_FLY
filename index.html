@@ -6,10 +6,11 @@
 <meta charset="UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
 
 
 <title>Project FLY</title>
+<meta name="theme-color" content="#0b1b2e">
 
 <style>
 
@@ -2077,6 +2078,164 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #tcsPage .grid{gap:16px !important;align-items:stretch}
 #tcsPage .field .input-wrap{width:100%}
 .footer{margin-top:8px !important}
+
+/* =====================================================================
+   PROJECT FLY — PREMIUM LAYER (final). Calm, flat, numeric-first.
+   Colour carries meaning only: blue = Flywire/brand, green = best/good,
+   violet = market reference, amber = caution, red = costly/stale.
+   ===================================================================== */
+:root{
+  --ink:#0b1f33; --text:#1c3550; --muted:#64768b; --faint:#8a99ab;
+  --canvas:#f5f7fa; --surface:#fff; --hair:#e5eaf0; --hair-2:#d6dde7;
+  --brand:#0b5bd3; --brand-ink:#0a4aab; --brand-soft:#eaf2ff;
+  --good:#0a7d47; --good-soft:#e8f6ee; --warn:#a15c00; --warn-soft:#fff4e0; --bad:#cf3427; --bad-soft:#fdecea;
+  --mkt:#5a3fb3; --mkt-soft:#f1edfc;
+  --blue:var(--brand); --blue-dark:var(--brand-ink); --navy:var(--ink); --border:var(--hair);
+  --green:var(--good); --red:var(--bad); --background:var(--canvas);
+  --ring:rgba(11,91,211,.20);
+  --shadow:0 1px 2px rgba(11,31,51,.04);
+  --shadow-pop:0 8px 24px rgba(11,31,51,.10);
+  --r-card:14px; --r-ctl:10px;
+}
+html,body{background:var(--canvas)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-optical-sizing:auto;color:var(--text);letter-spacing:-.003em}
+
+/* ---------- sidebar: quiet, deep ink ---------- */
+.sidebar{background:#0b1b2e !important;border-right:1px solid #12263b !important;padding:22px 14px 14px !important}
+.pf-brand{border-bottom:1px solid rgba(255,255,255,.08) !important;padding:2px 8px 20px !important}
+.pf-slot{background:linear-gradient(145deg,#2b7bff,#0b5bd3) !important;border:0 !important;border-radius:10px !important;box-shadow:0 2px 8px rgba(11,91,211,.45)}
+.pf-brand b{font-size:15px !important;font-weight:650 !important;letter-spacing:-.01em !important}
+.pf-brand small{opacity:.55 !important}
+.tool-title{opacity:.45 !important;font-weight:550 !important;letter-spacing:.02em !important}
+.side-nav{border-radius:10px !important;min-height:52px !important;padding:8px 10px !important;margin-bottom:4px !important;color:rgba(255,255,255,.78) !important}
+.side-nav:hover{background:rgba(255,255,255,.06) !important}
+.side-nav.active{background:rgba(255,255,255,.09) !important;border-color:transparent !important;color:#fff !important}
+.side-nav.active::before{left:-14px !important;background:#4f9bff !important;width:3px !important;border-radius:0 3px 3px 0 !important}
+.side-nav .nav-icon{background:rgba(255,255,255,.06) !important;border-radius:8px !important;width:32px !important;height:32px !important;flex-basis:32px !important;color:rgba(255,255,255,.85)}
+.side-nav.active .nav-icon{background:#0b5bd3 !important;color:#fff}
+.side-nav .nav-name{font-weight:600 !important;font-size:13px !important}
+.side-nav .nav-desc{color:rgba(255,255,255,.45) !important}
+.side-nav.active .nav-desc{color:rgba(255,255,255,.62) !important}
+.pf-toolkit{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.07) !important;border-radius:12px !important}
+.pf-toolkit>b{opacity:.55 !important;font-weight:600 !important}
+.pf-toolkit>div{color:rgba(255,255,255,.7)}
+.pf-toolkit>div:first-of-type strong{color:#4ade80 !important}
+.pf-version{opacity:.5}
+
+/* ---------- page header ---------- */
+.main{background:var(--canvas)}
+.header h1{font-size:30px !important;font-weight:700 !important;letter-spacing:-.03em !important;color:var(--ink) !important}
+.header .subtitle{font-size:14.5px !important;color:var(--muted) !important;line-height:1.55}
+.fx-live-pill,.fvm-live-pill{background:#fff !important;border:1px solid var(--hair) !important;color:var(--good) !important;box-shadow:var(--shadow);font-weight:600 !important}
+.estimation{color:var(--muted) !important;font-weight:550 !important}
+
+/* ---------- surfaces: flat, hairline, one soft shadow ---------- */
+.card,.fx-stat-card,.fvm-stat{background:var(--surface) !important;border:1px solid var(--hair) !important;border-radius:var(--r-card) !important;box-shadow:var(--shadow) !important}
+.best-card,.fx-flywire-card,.fx-market-card,.fx-stat-card.best-card,.fx-stat-card.fx-flywire-card,.fx-stat-card.fx-market-card{background:var(--surface) !important;border-color:var(--hair) !important}
+.fx-stat-card .fx-stat-label,.fvm-stat .fvm-stat-label{display:flex;align-items:center;gap:8px;color:var(--muted) !important;font-weight:550 !important}
+.fx-stat-card.best-card .fx-stat-label::before,.fx-stat-card.fx-flywire-card .fx-stat-label::before,.fx-stat-card.fx-market-card .fx-stat-label::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.fx-stat-card.best-card .fx-stat-label::before{background:var(--good)}
+.fx-stat-card.fx-flywire-card .fx-stat-label::before{background:var(--brand)}
+.fx-stat-card.fx-market-card .fx-stat-label::before{background:var(--mkt)}
+.fx-stat-value,.fvm-stat-value{color:var(--ink) !important;font-weight:700 !important;letter-spacing:-.025em !important;font-size:28px !important}
+.fx-stat-card.best-card .fx-stat-value{color:var(--good) !important}
+.fx-stat-card.fx-flywire-card .fx-stat-value{color:var(--brand) !important}
+.fx-stat-card.fx-market-card .fx-stat-value{color:var(--mkt) !important}
+.fvm-stat-value.green{color:var(--good) !important}
+.fx-stat-note,.fvm-stat-note{color:var(--muted) !important;font-size:12.5px !important}
+.section-title,.fx-section-title,.fvm-title{color:var(--ink) !important;font-weight:650 !important;letter-spacing:-.015em !important}
+.hint{color:var(--muted) !important}
+
+/* ---------- controls ---------- */
+select,input[type=text],input[type=date],input:not([type]),.pf-inr,.pf-grid .input-wrap{border-color:var(--hair-2) !important;border-radius:var(--r-ctl) !important;height:44px !important}
+.pf-grid .input-wrap input{height:42px !important}
+select:focus,input:focus,.pf-grid .input-wrap:focus-within{border-color:var(--brand) !important;box-shadow:0 0 0 4px var(--ring) !important}
+.pf-grid .input-wrap span{background:#f7f9fc !important;color:var(--muted) !important}
+.pf-inr{background:#f7f9fc !important;color:var(--ink) !important}
+label{color:var(--ink) !important;font-weight:600 !important}
+.fx-presets button{border-radius:999px !important;padding:6px 14px !important;border-color:var(--hair-2) !important;color:var(--text) !important;font-weight:550 !important}
+.fx-presets button:hover{background:var(--brand-soft) !important;border-color:var(--brand) !important;color:var(--brand) !important}
+.primary-button,.download-button{background:var(--brand) !important;border-radius:var(--r-ctl) !important;height:44px !important;box-shadow:0 1px 2px rgba(11,91,211,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.primary-button:hover,.download-button:hover{background:var(--brand-ink) !important}
+.secondary-button{border-radius:var(--r-ctl) !important;border-color:var(--hair-2) !important;color:var(--ink) !important;height:40px;font-weight:600 !important}
+.secondary-button:hover{background:var(--brand-soft) !important;border-color:var(--brand) !important;color:var(--brand) !important}
+.fvm-action.primary-button{height:44px !important}
+
+/* ---------- tables ---------- */
+.fx-table-wrap,.fvm-table-wrap{border-color:var(--hair) !important;border-radius:12px !important}
+.fx-table th,.fvm-table th{background:#fafbfd !important;color:var(--muted) !important;font-weight:600 !important;font-size:12px !important;border-bottom:1px solid var(--hair) !important}
+.fx-table td,.fvm-table td{border-bottom:1px solid #eef1f5 !important;color:var(--text)}
+.fx-table tbody tr:hover,.fvm-table tbody tr:hover td{background:#fafbfd}
+.fx-table tbody tr:last-child td{border-bottom:0 !important}
+/* row identity by a left edge, not a full-row wash */
+.fx-table .best-row,.fx-table .fw-row,.fx-table .mk-row{background:#fff !important}
+.fx-table .best-row td:first-child{box-shadow:inset 3px 0 0 var(--good)}
+.fx-table .fw-row td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.fx-table .mk-row td:first-child{box-shadow:inset 3px 0 0 var(--mkt)}
+.fx-table .best-row{background:#f9fdfb !important}
+.fx-table .fw-row{background:#f8fbff !important}
+.fx-table .mk-row{background:#fbfaff !important}
+.fx-table .fw-row td,.fx-table .mk-row td{border-bottom:1px solid #eef1f5 !important}
+.fx-rank{background:#f0f3f7 !important;color:var(--muted) !important;font-weight:650}
+.best-row .fx-rank{background:var(--good) !important;color:#fff !important}
+.fx-rate{color:var(--ink) !important;font-weight:650 !important}
+.fx-bank-name{color:var(--ink) !important}
+.fx-tag{background:var(--brand-soft) !important;color:var(--brand) !important}
+.fx-tag-grey{background:var(--mkt-soft) !important;color:var(--mkt) !important}
+.fx-status-current,.fx-status-stale{display:inline-flex !important;align-items:center;gap:6px;border-radius:999px !important;font-weight:600 !important}
+.fx-status-current{background:var(--good-soft) !important;color:var(--good) !important}
+.fx-status-stale{background:var(--warn-soft) !important;color:var(--warn) !important}
+.fx-status-current::before,.fx-status-stale::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.fx-diff-good,.fx-markup-low{color:var(--good) !important}.fx-diff-mid,.fx-markup-mid{color:var(--warn) !important}.fx-diff-bad,.fx-markup-high{color:var(--bad) !important}
+.fx-alert{background:var(--warn-soft) !important;border-color:#f3d9a4 !important;color:#7a4a00 !important}
+.disclaimer,.fx-disclaimer{background:#fafbfd !important;border:1px solid var(--hair) !important;color:var(--muted) !important}
+.disclaimer strong{color:var(--ink)}
+.pf-blogo{border-radius:8px !important}
+.pf-blogo.mk{background:var(--mkt-soft) !important;color:var(--mkt) !important}
+
+/* Flywire vs Market */
+.fvm-table .fvm-market-cell,.fvm-market-cell{background:#fbfaff !important}
+.fvm-market-rate{color:var(--mkt) !important}
+.fvm-flywire-cell{background:#f8fbff !important}
+.fvm-flywire-cell .fvm-rate-main{color:var(--brand) !important}
+.fvm-table .fvm-best-cell{background:#f4fbf7 !important;box-shadow:inset 0 0 0 1.5px #b9e3cc !important}
+.fvm-best-tag{background:var(--good) !important;color:#fff !important;border-radius:999px !important}
+.fvm-markup.good{color:var(--good) !important}.fvm-markup.mid{color:var(--warn) !important}.fvm-markup.high{color:var(--bad) !important}
+.fvm-dot.flywire{background:var(--brand)}.fvm-dot.market{background:var(--mkt)}.fvm-dot.best{background:var(--good)}
+.fvm-table th.fvm-th-flywire{color:var(--brand) !important;background:#f3f8ff !important}
+.fvm-reference{background:#fafbfd !important;border-color:var(--hair) !important;color:var(--muted) !important}
+
+/* TCS */
+.number{background:var(--brand) !important}
+.result-box{background:#fff !important;border:1px solid var(--hair) !important;box-shadow:var(--shadow)}
+.amount{color:var(--brand) !important;font-weight:750 !important;letter-spacing:-.03em !important}
+.summary-title{color:var(--ink) !important;font-weight:650}
+.row{border-bottom-color:#eef1f5 !important}
+.logic{background:#f5f8fc !important;border:1px solid var(--hair);color:var(--muted) !important}
+.logic strong{color:var(--ink) !important}
+.blue{color:var(--brand) !important}.green{color:var(--good) !important}.red{color:var(--bad) !important}
+
+/* Overview charts + table */
+.ov-table tbody tr.ov-selected{background:#f5f9ff !important}
+.ov-table tbody tr.ov-selected td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.ov-legend{color:var(--muted)}
+.ov-tip{background:var(--ink);border-radius:10px;box-shadow:var(--shadow-pop)}
+.footer{color:var(--faint) !important;border-top-color:var(--hair) !important}
+
+/* focus + motion hygiene */
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ---- premium layer fixes ---- */
+.pf-blogo.sbi{background:#1479c9 !important;color:#fff !important}
+.fx-stat-card .fx-stat-label::before,.fvm-stat .fvm-stat-label::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:#c9d3df}
+.fx-stat-card.best-card .fx-stat-label::before{background:var(--good)}
+.fx-stat-card.fx-flywire-card .fx-stat-label::before{background:var(--brand)}
+.fx-stat-card.fx-market-card .fx-stat-label::before{background:var(--mkt)}
+.fx-presets{flex-wrap:nowrap !important;gap:6px !important}
+.fx-presets button{padding:6px 11px !important;font-size:12px !important;white-space:nowrap}
+.pf-grid .field:first-child{min-width:0}
+.fvm-best-tag{background:var(--good-soft) !important;color:var(--good) !important;border:1px solid #bfe5cf;font-weight:650 !important}
 </style>
 
 
