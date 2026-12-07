@@ -1,0 +1,6090 @@
+<!DOCTYPE html>
+<html lang="en" class="pf-locked">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet">
+
+
+<title>Project FLY</title>
+<meta name="theme-color" content="#0b1b2e">
+<meta name="robots" content="noindex, nofollow">
+
+<style>
+
+:root {
+    --blue: #0875d1;
+    --blue-dark: #0665bb;
+    --navy: #12304f;
+    --text: #102a43;
+    --muted: #62758a;
+    --background: #f7faff;
+    --border: #d9e5f0;
+    --green: #0b874b;
+    --red: #e7473c;
+    --yellow-bg: #fff8e8;
+    --yellow-border: #f0dfb4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+}
+
+
+.app {
+
+    min-height: 100vh;
+
+    display: flex;
+
+}
+
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+
+    width: 195px;
+
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0875d1,
+            #0665bb
+        );
+
+    color: white;
+
+    padding:
+        30px 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+/* LOGO */
+
+.logo {
+
+    margin:
+        0 12px 45px;
+
+}
+
+
+.logo img {
+
+    width: 135px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+
+}
+
+
+/* TOOLS */
+
+.tool {
+
+    padding: 16px;
+
+    border-radius: 9px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .14
+        );
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* SIDEBAR BOTTOM */
+
+.support {
+
+    margin-top: auto;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    border-radius: 9px;
+
+    padding: 16px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+}
+
+
+/* ==============================
+   MAIN
+============================== */
+
+.main {
+
+    flex: 1;
+
+    padding: 35px;
+
+}
+
+
+.header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 25px;
+
+}
+
+
+.header h1 {
+
+    margin: 0;
+
+    font-size: 34px;
+
+    color: var(--navy);
+
+}
+
+
+.subtitle {
+
+    color: var(--muted);
+
+    margin-top: 7px;
+
+    font-size: 14px;
+
+}
+
+
+.estimation {
+
+    color: var(--blue);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-top: 8px;
+
+}
+
+
+/* ==============================
+   LAYOUT
+============================== */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(430px, 1fr)
+        minmax(480px, 1fr);
+
+    gap: 22px;
+
+}
+
+
+.card {
+
+    background: white;
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 13px;
+
+    padding: 25px;
+
+    box-shadow:
+        0 2px 12px
+        rgba(
+            20,
+            60,
+            100,
+            .06
+        );
+
+}
+
+
+.section-title {
+
+    display: flex;
+
+    align-items: center;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    margin-bottom: 22px;
+
+}
+
+
+.number {
+
+    width: 30px;
+
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: var(--blue);
+
+    color: white;
+
+    display: inline-grid;
+
+    place-items: center;
+
+    margin-right: 10px;
+
+    font-size: 14px;
+
+}
+
+
+/* ==============================
+   INPUTS
+============================== */
+
+.field {
+
+    margin-bottom: 18px;
+
+}
+
+
+label {
+
+    display: block;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+
+}
+
+
+.hint {
+
+    font-size: 12px;
+
+    color: var(--muted);
+
+    margin-top: 6px;
+
+}
+
+
+.input-wrap {
+
+    position: relative;
+
+}
+
+
+.input-wrap span {
+
+    position: absolute;
+
+    right: 14px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    color: var(--muted);
+
+}
+
+
+input {
+
+    width: 100%;
+
+    height: 45px;
+
+    border:
+        1px solid
+        #cfddea;
+
+    border-radius: 8px;
+
+    padding:
+        0 42px 0 14px;
+
+    font-size: 15px;
+
+    color: var(--navy);
+
+    outline: none;
+
+    transition:
+        .15s ease;
+
+}
+
+
+input:focus {
+
+    border-color:
+        var(--blue);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(
+            8,
+            117,
+            209,
+            .08
+        );
+
+}
+
+
+input[readonly] {
+
+    background:
+        #f3f7fb;
+
+    color:
+        #526b86;
+
+    cursor:
+        default;
+
+}
+
+
+.fixed-row {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 14px;
+
+}
+
+
+/* ==============================
+   VALIDATION
+============================== */
+
+.validation {
+
+    display: none;
+
+    margin-top: 8px;
+
+    padding:
+        10px 12px;
+
+    background:
+        #fff1f0;
+
+    border:
+        1px solid
+        #f5c8c5;
+
+    border-radius: 7px;
+
+    color:
+        var(--red);
+
+    font-size: 12px;
+
+    line-height: 1.4;
+
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.actions {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 120px;
+
+    gap: 10px;
+
+    margin-top: 5px;
+
+}
+
+
+.primary-button {
+
+    height: 45px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        var(--blue);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.primary-button:hover {
+
+    background:
+        var(--blue-dark);
+
+}
+
+
+.secondary-button {
+
+    height: 45px;
+
+    border:
+        1px solid
+        #cfddea;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color:
+        var(--navy);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+.secondary-button:hover {
+
+    background:
+        #f3f7fb;
+
+}
+
+
+/* ==============================
+   CALCULATION LOGIC BOX
+============================== */
+
+.logic {
+
+    margin-top: 20px;
+
+    background:
+        #eef6ff;
+
+    border-radius: 8px;
+
+    padding: 16px;
+
+    color:
+        #49627d;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+}
+
+
+.logic strong {
+
+    color:
+        var(--blue);
+
+}
+
+
+/* ==============================
+   RESULT CARD
+============================== */
+
+.result-box {
+
+    border:
+        1px solid
+        #bedcff;
+
+    border-radius: 10px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #f8fbff
+        );
+
+}
+
+
+.result-label {
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+}
+
+
+.amount {
+
+    color:
+        var(--blue);
+
+    font-size: 42px;
+
+    font-weight: 800;
+
+    margin:
+        9px 0;
+
+    letter-spacing:
+        -1px;
+
+}
+
+
+.rate-text {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+.summary-title {
+
+    color:
+        var(--blue);
+
+    font-weight: 700;
+
+    margin:
+        20px 0 5px;
+
+}
+
+
+.row {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    min-height: 45px;
+
+    border-bottom:
+        1px solid
+        #e2e9f0;
+
+    font-size: 14px;
+
+}
+
+
+.row strong {
+
+    text-align: right;
+
+}
+
+
+.blue {
+
+    color:
+        var(--blue);
+
+}
+
+
+.green {
+
+    color:
+        var(--green);
+
+}
+
+
+.red {
+
+    color:
+        var(--red);
+
+}
+
+
+/* ==============================
+   DOWNLOAD BUTTON
+============================== */
+
+.download-button {
+
+    width: 100%;
+
+    height: 44px;
+
+    margin-top: 20px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background:
+        var(--blue);
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+
+.download-button:hover {
+
+    background:
+        var(--blue-dark);
+
+}
+
+
+/* ==============================
+   DISCLAIMER
+============================== */
+
+.disclaimer {
+
+    margin-top: 18px;
+
+    background:
+        var(--yellow-bg);
+
+    border:
+        1px solid
+        var(--yellow-border);
+
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 12px;
+
+    color:
+        #67572e;
+
+    line-height: 1.55;
+
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+
+    margin-top: 30px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid
+        var(--border);
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    color:
+        var(--muted);
+
+    font-size: 12px;
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (
+    max-width: 900px
+) {
+
+    .grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+
+
+@media (
+    max-width: 700px
+) {
+
+    .sidebar {
+
+        display: none;
+
+    }
+
+
+    .main {
+
+        padding: 20px;
+
+    }
+
+
+    .header {
+
+        display: block;
+
+    }
+
+
+    .fixed-row {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .actions {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .estimation {
+
+        margin-top: 12px;
+
+    }
+
+
+    .footer {
+
+        flex-direction:
+            column;
+
+        gap: 8px;
+
+    }
+
+}
+
+
+
+/* ==============================
+   TOOL NAVIGATION
+============================== */
+.tool-title {
+    padding: 0 10px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    opacity: .78;
+}
+
+.side-nav {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,.86);
+    text-align: left;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 650;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.side-nav:hover { background: rgba(255,255,255,.10); }
+.side-nav.active { background: rgba(255,255,255,.18); color: #fff; box-shadow: inset 3px 0 0 rgba(255,255,255,.92); }
+.side-nav span { width: 18px; text-align: center; font-size: 16px; }
+
+.tool-page { display: none; }
+.tool-page.active { display: block; }
+
+/* ==============================
+   FX COMPARISON
+============================== */
+.fx-live-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 12px;
+    border-radius: 999px;
+    color: var(--green);
+    background: #edf9f3;
+    border: 1px solid #ccebd9;
+}
+
+.fx-controls { margin-bottom: 20px; }
+.fx-control-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; align-items: end; }
+.fx-field { margin-bottom: 0; }
+
+select {
+    width: 100%;
+    height: 45px;
+    border: 1px solid #cfddea;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: var(--navy);
+    outline: none;
+    background: white;
+}
+select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(8,117,209,.08); }
+
+.fx-updated-box { min-height: 67px; }
+.fx-updated-value { height: 45px; border: 1px solid #cfddea; background: #f3f7fb; border-radius: 8px; display: flex; align-items: center; padding: 0 14px; color: #526b86; font-size: 14px; }
+.fx-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.fx-presets button { border: 1px solid #cfddea; background: #fff; color: var(--navy); border-radius: 999px; padding: 7px 13px; cursor: pointer; font-size: 12px; font-weight: 700; }
+.fx-presets button:hover { border-color: var(--blue); color: var(--blue); background: #f5faff; }
+
+.fx-stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.fx-stat-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 12px rgba(20,60,100,.04); }
+.fx-stat-card.best-card { border-color: #bce6cf; background: linear-gradient(135deg,#ffffff,#f4fbf7); }
+.fx-stat-label { font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.fx-stat-value { font-size: 25px; font-weight: 800; color: var(--navy); }
+.best-card .fx-stat-value { color: var(--green); }
+.fx-stat-note { font-size: 11px; color: var(--muted); margin-top: 5px; min-height: 16px; }
+
+.fx-table-card, .fx-history-card { margin-bottom: 20px; }
+.fx-table-head { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 15px; }
+.fx-section-title { margin-bottom: 3px; }
+.fx-download-current { width: auto; padding: 0 16px; white-space: nowrap; }
+.fx-table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 9px; }
+.fx-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 12px; }
+.fx-table th { background: #f4f8fc; color: #526b86; text-align: left; padding: 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.fx-table td { padding: 12px; border-bottom: 1px solid #edf1f5; white-space: nowrap; }
+.fx-table tbody tr:last-child td { border-bottom: none; }
+.fx-table tbody tr:hover { background: #fafcff; }
+.fx-table .best-row { background: #f2fbf6; }
+.fx-table .best-row:hover { background: #edf9f2; }
+.fx-rank { width: 28px; height: 28px; border-radius: 50%; display: inline-grid; place-items: center; background: #edf3f8; font-weight: 800; color: #526b86; }
+.best-row .fx-rank { background: var(--green); color: white; }
+.fx-bank-name { font-weight: 750; color: var(--navy); }
+.fx-rate { font-weight: 800; color: var(--blue); }
+.fx-markup-low { color: var(--green); font-weight: 800; }
+.fx-markup-mid { color: #a06c00; font-weight: 800; }
+.fx-markup-high { color: var(--red); font-weight: 800; }
+.fx-status-current { display: inline-block; padding: 4px 7px; border-radius: 999px; background: #edf9f3; color: var(--green); font-size: 10px; font-weight: 800; }
+.fx-status-stale { display: inline-block; padding: 4px 7px; border-radius: 999px; background: #fff4e5; color: #9b6500; font-size: 10px; font-weight: 800; }
+.fx-empty { text-align: center; padding: 28px !important; color: var(--muted); }
+.fx-disclaimer { margin-top: 14px; }
+
+.fx-history-filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+.fx-history-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.fx-history-wrap { max-height: 470px; overflow: auto; }
+
+@media (max-width: 1100px) {
+    .fx-stat-grid { grid-template-columns: 1fr 1fr; }
+    .fx-control-grid { grid-template-columns: 1fr 1fr; }
+    .fx-updated-box { grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+    .fx-control-grid, .fx-stat-grid, .fx-history-filters { grid-template-columns: 1fr; }
+    .fx-table-head { align-items: flex-start; flex-direction: column; }
+    .fx-download-current { width: 100%; }
+}
+
+
+/* ==========================================================
+   PROFESSIONAL SIDEBAR + NAVIGATION PERSISTENCE UPGRADE
+   ========================================================== */
+
+.sidebar {
+    padding: 22px 16px 18px;
+}
+
+.tool-title {
+    padding: 0 4px 9px;
+    margin-top: 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    opacity: .62;
+}
+
+.side-nav {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid rgba(255,255,255,.11);
+    background: rgba(255,255,255,.045);
+    color: rgba(255,255,255,.88);
+    text-align: left;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    transition: background .18s ease, border-color .18s ease,
+                transform .18s ease, box-shadow .18s ease;
+}
+
+.side-nav:hover {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(255,255,255,.19);
+    transform: translateY(-1px);
+}
+
+.side-nav.active {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    border-color: rgba(255,255,255,.27);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+}
+
+.side-nav.active::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 11px;
+    bottom: 11px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: #fff;
+}
+
+.side-nav .nav-icon {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.09);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.side-nav.active .nav-icon {
+    background: rgba(255,255,255,.17);
+    border-color: rgba(255,255,255,.16);
+}
+
+.side-nav .nav-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.side-nav .nav-name {
+    font-size: 12.5px;
+    line-height: 1.2;
+    color: inherit;
+}
+
+.side-nav .nav-desc {
+    font-size: 9.5px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: rgba(255,255,255,.52);
+}
+
+.side-nav.active .nav-desc {
+    color: rgba(255,255,255,.68);
+}
+
+.support {
+    margin-top: auto;
+    padding: 12px 13px;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 12px;
+    background: rgba(255,255,255,.045);
+    line-height: 1.45;
+}
+
+.support strong {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+}
+
+.support strong::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #55d69e;
+    box-shadow: 0 0 0 3px rgba(85,214,158,.12);
+}
+
+.support br {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .side-nav {
+        min-height: 48px;
+    }
+}
+
+/* Project FLY clean reference layout */.sidebar{width:225px;padding:26px 18px 18px;background:linear-gradient(#0757a8,#064584)}.main{padding:28px 36px;max-width:none}.pf-brand{height:70px;display:flex;align-items:center;gap:11px;padding:0 6px 17px;margin-bottom:18px;border-bottom:1px solid #ffffff2b;color:#fff}.pf-slot{width:40px;height:40px;border:1px solid #ffffff55;border-radius:10px;display:grid;place-items:center;font-weight:800}.pf-brand b{display:block;font-size:14px;letter-spacing:.06em}.pf-brand small{display:block;font-size:8px;letter-spacing:.12em;opacity:.6;margin-top:3px}.side-nav{min-height:72px;margin-bottom:11px;border-radius:11px}.side-nav.active{background:#1680dc88;border-color:#8dccff}.pf-toolkit{margin-top:24px!important;padding:14px!important;background:#032d56aa!important;border:1px solid #ffffff33!important}.pf-toolkit>b{font-size:9px;letter-spacing:.08em}.pf-toolkit>div{display:flex;gap:8px;margin-top:13px;font-size:9px}.pf-toolkit span{color:#ffffffb8}.pf-toolkit strong{color:#fff}.pf-toolkit>div:first-of-type strong{color:#3cdb82}.pf-version{margin-top:auto;color:#fff;font-size:10px;padding:12px 6px 0;display:flex;flex-direction:column;gap:4px}.pf-version span{opacity:.65}.header h1{font-size:30px}.fx-controls{padding:20px}.pf-grid{display:grid;grid-template-columns:1.05fr 1.15fr 1.05fr;gap:22px;align-items:start}.pf-grid .field{margin:0}.pf-grid label{display:block;height:18px;margin-bottom:7px;font-size:10px;font-weight:800;color:#17314d}.pf-grid select,.pf-grid .input-wrap,.pf-inr{width:100%;height:42px;min-height:42px;box-sizing:border-box;border:1px solid #cfddea;border-radius:7px;background:#fff}.pf-grid .input-wrap{display:flex;overflow:hidden}.pf-grid .input-wrap input{height:40px!important;border:0!important;box-shadow:none!important}.pf-grid .input-wrap span{position:static!important;transform:none!important;min-width:58px;height:100%;display:flex;align-items:center;justify-content:center;border-left:1px solid #e1e8ef;background:#f7f9fc;font-size:10px;font-weight:800}.pf-inr{display:flex;align-items:center;padding:0 14px;background:#f1f5f9;font-size:14px;font-weight:800}.pf-grid .hint{font-size:10px;margin-top:7px}.fx-presets{margin-top:11px}.fx-presets button{font-size:10px;padding:6px 13px}.pf-hide{display:none}.fx-stat-grid{gap:12px}.fx-stat-card{min-height:96px}.fx-table-card{padding:17px}.fx-table{font-size:10px}.fx-table th{font-size:8.5px;padding:9px 10px}.fx-table td{padding:8px 10px}.pf-bankcell{display:flex;align-items:center;gap:8px}.pf-blogo{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:900;border:1px solid #d9e4ef;background:#eef4f9}.pnb{background:#ffe7a8;color:#8d141d}.canara{background:#fff7dc;color:#e99a00}.bob{background:#fff0e8;color:#f47721}.sbi{border-radius:50%;background:#178bd2;color:#fff}.icici{border-radius:50%;background:#b82020;color:#fff}.axis{background:#ffeaf2;color:#a30a3f}.hdfc,.db{background:#eef1ff;color:#123db0}@media(max-width:1100px){.pf-grid{grid-template-columns:1fr 1fr}.pf-grid .field:last-child{grid-column:1/-1}}@media(max-width:700px){.pf-grid{grid-template-columns:1fr}.pf-grid .field:last-child{grid-column:auto}}
+
+/* ==========================================================
+   FLYWIRE VS MARKET — COMPACT DESKTOP DASHBOARD
+   ========================================================== */
+
+.fvm-page {
+    min-width: 0;
+}
+
+.fvm-header {
+    margin-bottom: 16px;
+}
+
+.fvm-header h1 {
+    font-size: 30px;
+}
+
+.fvm-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.fvm-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid #ccebd9;
+    border-radius: 999px;
+    background: #edf9f3;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.fvm-updated {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.fvm-controls {
+    padding: 16px 18px;
+    margin-bottom: 14px;
+}
+
+.fvm-control-grid {
+    display: grid;
+    grid-template-columns: minmax(180px,.9fr) minmax(210px,1fr) minmax(190px,.95fr) auto auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.fvm-control-grid .field {
+    margin: 0;
+}
+
+.fvm-control-grid label {
+    font-size: 10px;
+    color: #17314d;
+    margin-bottom: 6px;
+}
+
+.fvm-control-grid select {
+    height: 39px;
+    font-size: 12px;
+}
+
+.fvm-action {
+    height: 39px;
+    padding: 0 15px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+
+.fvm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+    margin-bottom: 14px;
+}
+
+.fvm-stat {
+    min-height: 78px;
+    padding: 13px 15px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(20,60,100,.035);
+}
+
+.fvm-stat-label {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: 9px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.fvm-stat-value {
+    color: var(--navy);
+    font-size: 21px;
+    line-height: 1.1;
+    font-weight: 850;
+}
+
+.fvm-stat-value.green {
+    color: var(--green);
+}
+
+.fvm-stat-note {
+    color: var(--muted);
+    font-size: 9.5px;
+    margin-top: 5px;
+}
+
+.fvm-table-card {
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.fvm-table-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 11px;
+}
+
+.fvm-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.fvm-subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.fvm-legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 9px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.fvm-dot {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 4px;
+}
+
+.fvm-dot.flywire { background: #0875d1; }
+.fvm-dot.best { background: #0b874b; }
+.fvm-dot.market { background: #7c56c5; }
+
+.fvm-table-wrap {
+    width: 100%;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+}
+
+.fvm-table {
+    width: 100%;
+    min-width: 1580px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 10px;
+    color: var(--text);
+}
+
+.fvm-table th {
+    background: #f3f7fb;
+    color: #526b86;
+    padding: 8px 5px;
+    border-right: 1px solid #e1e9f1;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 8.5px;
+    line-height: 1.2;
+    font-weight: 800;
+    white-space: normal;
+}
+
+.fvm-table th:last-child,
+.fvm-table td:last-child {
+    border-right: 0;
+}
+
+.fvm-table td {
+    height: 45px;
+    padding: 5px 5px;
+    border-right: 1px solid #edf1f5;
+    border-bottom: 1px solid #edf1f5;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.fvm-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fvm-table tbody tr:hover td {
+    background-color: #fafcff;
+}
+
+.fvm-table .currency-col { width: 92px; }
+.fvm-table .amount-col { width: 82px; }
+.fvm-table .market-col { width: 92px; }
+.fvm-table .rate-col { width: 110px; }
+
+.fvm-currency {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 850;
+    color: var(--navy);
+}
+
+.fvm-flag {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.fvm-amount {
+    font-weight: 800;
+    color: #314d68;
+}
+
+.fvm-market-cell {
+    background: #fbf9ff;
+}
+
+.fvm-market-rate {
+    color: #5f46a8;
+    font-weight: 850;
+    font-size: 11px;
+}
+
+.fvm-flywire-cell {
+    background: #f2f8ff;
+}
+
+.fvm-rate-main {
+    display: block;
+    color: var(--navy);
+    font-size: 10.5px;
+    line-height: 1.1;
+    font-weight: 850;
+}
+
+.fvm-flywire-cell .fvm-rate-main {
+    color: var(--blue);
+}
+
+.fvm-markup {
+    display: block;
+    margin-top: 3px;
+    font-size: 8.5px;
+    line-height: 1;
+    font-weight: 800;
+}
+
+.fvm-markup.good { color: var(--green); }
+.fvm-markup.mid { color: #a06c00; }
+.fvm-markup.high { color: var(--red); }
+
+.fvm-best-cell {
+    background: #effaf4 !important;
+    box-shadow: inset 0 0 0 1px #cbe9d8;
+}
+
+.fvm-best-cell .fvm-rate-main {
+    color: var(--green);
+}
+
+.fvm-best-tag {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: #dff4e8;
+    color: var(--green);
+    font-size: 7.5px;
+    font-weight: 850;
+}
+
+.fvm-empty {
+    padding: 30px !important;
+    color: var(--muted);
+    text-align: center !important;
+}
+
+.fvm-footer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.fvm-reference {
+    padding: 10px 12px;
+    background: #f7faff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #526b86;
+    font-size: 9.5px;
+    line-height: 1.45;
+}
+
+@media (max-width: 1180px) {
+    .fvm-control-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fvm-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .fvm-table {
+        min-width: 1050px;
+    }
+}
+
+@media (max-width: 700px) {
+    .fvm-control-grid,
+    .fvm-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .fvm-header-right,
+    .fvm-table-head,
+    .fvm-footer-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .fvm-action {
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================
+   PROJECT FLY — SAFE LAYOUT REFINEMENT
+   Layout/spacing only. Existing data logic is untouched.
+   ========================================================== */
+
+:root{
+  --pf-sidebar-w: 238px;
+  --pf-page-gap: 16px;
+  --pf-card-radius: 12px;
+}
+
+/* Stable app geometry */
+.app{
+  min-height:100vh;
+  align-items:stretch;
+}
+
+.sidebar{
+  width:var(--pf-sidebar-w) !important;
+  min-width:var(--pf-sidebar-w) !important;
+  flex:0 0 var(--pf-sidebar-w) !important;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+
+.main{
+  min-width:0;
+  width:calc(100% - var(--pf-sidebar-w));
+}
+
+/* Consistent page rhythm */
+.tool-page{
+  width:100%;
+  max-width:none;
+  box-sizing:border-box;
+}
+
+.header{
+  min-height:74px;
+  padding:18px 22px !important;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  box-sizing:border-box;
+}
+
+.header > div:first-child{
+  min-width:0;
+}
+
+.header h1{
+  margin:0 0 5px !important;
+  line-height:1.08;
+}
+
+.header .subtitle{
+  max-width:920px;
+  line-height:1.45;
+}
+
+/* Main content: compact enough to fit desktop screen */
+#fxPage > section,
+#fvmPage > section,
+#tcsPage > section{
+  margin-left:18px;
+  margin-right:18px;
+}
+
+.card{
+  border-radius:var(--pf-card-radius) !important;
+}
+
+/* Flywire vs Market */
+.fvm-page{
+  padding-bottom:12px;
+}
+
+.fvm-header{
+  margin-bottom:0 !important;
+}
+
+.fvm-controls{
+  margin-top:14px !important;
+  margin-bottom:12px !important;
+  padding:13px 15px !important;
+}
+
+.fvm-control-grid{
+  display:grid !important;
+  grid-template-columns:minmax(170px,1.1fr) minmax(170px,1fr) minmax(170px,1fr) auto !important;
+  align-items:end !important;
+  gap:12px !important;
+}
+
+.fvm-control-grid .field{
+  margin:0 !important;
+  min-width:0;
+}
+
+.fvm-control-grid select,
+.fvm-control-grid input{
+  width:100%;
+  box-sizing:border-box;
+}
+
+.fvm-summary-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin-top:0 !important;
+  margin-bottom:12px !important;
+}
+
+.fvm-stat{
+  min-height:78px !important;
+  padding:12px 14px !important;
+  border-radius:11px !important;
+}
+
+.fvm-stat-label{
+  margin-bottom:5px !important;
+}
+
+.fvm-stat-value{
+  line-height:1.05 !important;
+}
+
+.fvm-table-card{
+  margin-top:0 !important;
+  padding:0 !important;
+  overflow:hidden;
+  border-radius:12px !important;
+}
+
+.fvm-table-toolbar{
+  padding:12px 14px !important;
+  gap:12px !important;
+  align-items:center !important;
+}
+
+.fvm-table-wrap{
+  width:100%;
+  overflow-x:auto !important;
+  overflow-y:visible;
+  scrollbar-gutter:stable;
+}
+
+.fvm-table{
+  width:100% !important;
+  min-width:1360px !important;
+  border-collapse:separate;
+  border-spacing:0;
+  table-layout:fixed;
+}
+
+.fvm-table th,
+.fvm-table td{
+  padding:8px 7px !important;
+  vertical-align:middle !important;
+  line-height:1.22 !important;
+}
+
+.fvm-table th{
+  position:sticky;
+  top:0;
+  z-index:2;
+  white-space:normal !important;
+}
+
+.fvm-table .currency-col{width:78px !important}
+.fvm-table .amount-col{width:88px !important}
+.fvm-table .market-col{width:98px !important}
+.fvm-table .rate-col{width:100px !important}
+
+.fvm-footer-row{
+  padding:9px 14px !important;
+  gap:16px !important;
+  flex-wrap:wrap;
+}
+
+.fvm-reference{
+  margin:10px 18px 0 !important;
+  padding:10px 12px !important;
+  line-height:1.45 !important;
+}
+
+/* FX Rate Comparison */
+.fx-controls{
+  margin-top:14px !important;
+  margin-bottom:12px !important;
+  padding:13px 15px !important;
+}
+
+.fx-stats-grid{
+  gap:10px !important;
+  margin-bottom:12px !important;
+}
+
+.fx-stat-card{
+  padding:12px 14px !important;
+  min-height:78px !important;
+}
+
+.fx-table-card,
+.fx-history-card{
+  margin-top:12px !important;
+  border-radius:12px !important;
+  overflow:hidden;
+}
+
+.fx-table-wrap{
+  overflow-x:auto !important;
+  scrollbar-gutter:stable;
+}
+
+.fx-table th,
+.fx-table td{
+  padding:8px 9px !important;
+  vertical-align:middle;
+}
+
+/* TCS Calculator */
+#tcsPage .card{
+  margin-top:14px;
+}
+
+.form-grid{
+  gap:12px !important;
+}
+
+/* Footer should not create a large dead zone */
+.footer{
+  margin-top:12px !important;
+  padding:10px 18px !important;
+}
+
+/* Laptop / smaller desktop */
+@media (max-width:1280px){
+  :root{--pf-sidebar-w:220px}
+
+  .header{
+    padding:16px 18px !important;
+  }
+
+  #fxPage > section,
+  #fvmPage > section,
+  #tcsPage > section{
+    margin-left:14px;
+    margin-right:14px;
+  }
+
+  .fvm-summary-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  }
+
+  .fvm-table{
+    min-width:1280px !important;
+  }
+}
+
+/* Tablet / narrow browser */
+@media (max-width:980px){
+  :root{--pf-sidebar-w:190px}
+
+  .fvm-control-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  .fvm-summary-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+
+  .header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+/* Mobile fallback */
+@media (max-width:720px){
+  .app{
+    display:block !important;
+  }
+
+  .sidebar{
+    width:100% !important;
+    min-width:0 !important;
+    position:relative !important;
+    height:auto !important;
+  }
+
+  .main{
+    width:100% !important;
+  }
+
+  .fvm-control-grid,
+  .fvm-summary-grid{
+    grid-template-columns:1fr !important;
+  }
+
+  #fxPage > section,
+  #fvmPage > section,
+  #tcsPage > section{
+    margin-left:10px;
+    margin-right:10px;
+  }
+}
+
+
+/* FX comparison upgrade */
+.fx-btn-row{display:flex;gap:8px}
+.fx-flywire-card{border-color:#bedcff;background:linear-gradient(135deg,#fff,#f3f9ff)}
+.fx-flywire-card .fx-stat-value{color:var(--blue)}
+.fx-alert{margin:0 0 14px;padding:11px 14px;border-radius:9px;background:#fff4e5;border:1px solid #f0d9a8;color:#7a5200;font-size:12px;line-height:1.5}
+.fx-market-note{margin-top:8px;padding-top:8px;border-top:1px dashed #e3d5a8;font-size:11px;opacity:.9}
+.fx-table .fw-row{background:#eef6ff}
+.fx-table .fw-row td{border-bottom:2px solid #bedcff}
+.fx-table .stale-row td{opacity:.55}
+.fx-tag{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:#dcecff;color:var(--blue);font-size:9px;font-weight:800}
+.fx-diff-good{color:var(--green);font-weight:800}.fx-diff-bad{color:var(--red);font-weight:800}.fx-diff-mid{color:#a06c00;font-weight:800}
+</style>
+
+<style id="pf-polish">
+/* =====================================================================
+   PROJECT FLY — FINAL POLISH LAYER (loads last, wins by order/specificity)
+   One system: Flywire blue, cool neutral surfaces, 12px cards, 8px controls,
+   one soft shadow, tabular numerals, clear focus states.
+   ===================================================================== */
+:root{
+  --blue:#0a6fd6; --blue-dark:#085bb0; --navy:#0f2a47; --text:#16324f; --muted:#5f7389;
+  --background:#f4f7fb; --border:#e1e8f0; --green:#0a8a4f; --red:#d9382d; --amber:#a56a00;
+  --surface:#ffffff; --surface-2:#f7f9fc; --ring:rgba(10,111,214,.28);
+  --shadow:0 1px 2px rgba(15,42,71,.05),0 6px 18px rgba(15,42,71,.05);
+}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--background);color:var(--text);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+table,.fx-rate,.fvm-rate-main,.amount,.fx-stat-value,.fvm-stat-value,input,select{font-variant-numeric:tabular-nums}
+
+/* ---------- layout shell ---------- */
+.main{padding:32px 36px 28px !important;width:calc(100% - var(--pf-sidebar-w)) !important}
+.tool-page{max-width:1380px;margin:0 auto}
+#fxPage > section,#fvmPage > section,#tcsPage > section{margin-left:0 !important;margin-right:0 !important}
+.header{padding:0 0 22px !important;min-height:0 !important;align-items:flex-end !important;gap:24px}
+.header h1{font-size:28px !important;font-weight:750 !important;letter-spacing:-.02em;color:var(--navy);margin:0 0 6px !important}
+.header .subtitle{font-size:14px;color:var(--muted);line-height:1.5;max-width:760px;margin:0}
+.estimation{font-size:13px;font-weight:600;color:var(--blue)}
+
+/* ---------- sidebar ---------- */
+.sidebar{background:linear-gradient(185deg,#0b63bd 0%,#07407f 100%) !important;padding:24px 14px 16px !important;border-right:1px solid rgba(255,255,255,.08)}
+.pf-brand{height:auto !important;padding:2px 8px 20px !important;margin-bottom:14px !important;gap:12px !important;border-bottom:1px solid rgba(255,255,255,.14) !important}
+.pf-slot{width:38px !important;height:38px !important;border-radius:10px !important;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28) !important;font-size:14px;letter-spacing:.02em}
+.pf-brand b{font-size:15px !important;letter-spacing:-.005em !important;font-weight:700}
+.pf-brand small{font-size:11px !important;letter-spacing:0 !important;opacity:.7 !important;margin-top:2px !important}
+.tool-title{font-size:11px !important;letter-spacing:.04em !important;text-transform:none !important;opacity:.6 !important;margin:6px 0 8px !important;padding:0 8px !important;font-weight:600 !important}
+.side-nav{min-height:56px !important;margin-bottom:6px !important;padding:9px 10px !important;border-radius:10px !important;background:transparent !important;border:1px solid transparent !important;transform:none !important;gap:12px !important;transition:background .15s ease,border-color .15s ease}
+.side-nav:hover{background:rgba(255,255,255,.08) !important}
+.side-nav.active{background:rgba(255,255,255,.15) !important;border-color:rgba(255,255,255,.22) !important;box-shadow:none !important}
+.side-nav.active::before{left:-14px !important;top:12px !important;bottom:12px !important;width:3px !important;background:#fff !important}
+.side-nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.side-nav .nav-icon{width:34px !important;height:34px !important;flex:0 0 34px !important;border-radius:9px !important;background:rgba(255,255,255,.1) !important;border:0 !important;font-size:14px !important}
+.side-nav .nav-copy{flex:1;min-width:0;gap:3px !important}
+.side-nav .nav-name{font-size:13px !important;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.side-nav .nav-desc{font-size:11px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;color:rgba(255,255,255,.62) !important}
+.pf-toolkit{margin-top:22px !important;padding:14px !important;border-radius:10px !important;background:rgba(3,30,62,.38) !important;border:1px solid rgba(255,255,255,.16) !important}
+.pf-toolkit>b{font-size:11px !important;letter-spacing:.02em !important;font-weight:650;opacity:.85}
+.pf-toolkit>div{font-size:11px !important}
+
+/* ---------- cards, controls ---------- */
+.card{background:var(--surface);border:1px solid var(--border) !important;border-radius:12px !important;box-shadow:var(--shadow) !important}
+.fx-controls,.fvm-controls{padding:18px 20px !important;margin:0 0 16px !important}
+.pf-grid,.fvm-control-grid{gap:18px !important}
+.pf-grid label,.fvm-control-grid label,label{font-size:12px !important;font-weight:600 !important;color:var(--navy) !important;letter-spacing:0 !important;height:auto !important;margin-bottom:7px !important}
+select,input[type=text],input[type=date],input:not([type]),.pf-inr{height:42px !important;border:1px solid #cdd9e5 !important;border-radius:8px !important;background:#fff;font-size:14px !important;color:var(--navy);transition:border-color .15s,box-shadow .15s}
+select{appearance:none;-webkit-appearance:none;padding-right:38px !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%235f7389' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer}
+select:hover,input:hover{border-color:#a9bccf !important}
+select:focus,input:focus,.pf-grid .input-wrap:focus-within{border-color:var(--blue) !important;box-shadow:0 0 0 3px var(--ring) !important;outline:none}
+.pf-grid .input-wrap{border-radius:8px !important;border-color:#cdd9e5 !important;height:42px !important}
+.pf-grid .input-wrap input{height:40px !important;font-weight:600}
+.pf-grid .input-wrap span{font-size:12px !important;color:var(--muted);font-weight:700 !important;background:var(--surface-2) !important}
+.pf-inr{background:var(--surface-2) !important;font-weight:750 !important;font-size:16px !important;color:var(--navy)}
+.hint{font-size:12px !important;color:var(--muted) !important;margin-top:7px !important;line-height:1.45}
+.fx-presets{gap:6px !important;margin-top:10px !important}
+.fx-presets button{font-size:12px !important;font-weight:600 !important;padding:6px 12px !important;border-radius:8px !important;border:1px solid #cdd9e5 !important;background:#fff !important;color:var(--navy);transition:all .12s}
+.fx-presets button:hover{border-color:var(--blue) !important;color:var(--blue) !important;background:#f1f7ff !important}
+.fx-presets button:active{transform:scale(.97)}
+.primary-button,.secondary-button,.download-button{border-radius:8px !important;font-weight:650 !important;font-size:13px !important;transition:background .15s,border-color .15s,box-shadow .15s}
+.secondary-button{background:#fff !important;border:1px solid #cdd9e5 !important;color:var(--navy) !important}
+.secondary-button:hover{background:#f1f7ff !important;border-color:var(--blue) !important;color:var(--blue) !important}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---------- status pills ---------- */
+.fx-live-pill,.fvm-live-pill{font-size:12px !important;font-weight:650 !important;padding:7px 12px !important;border-radius:999px !important;background:#ecf8f1 !important;border:1px solid #c9e8d8 !important}
+
+/* ---------- stat cards ---------- */
+.fx-stat-grid{gap:14px !important;margin-bottom:16px !important}
+.fx-stat-card{padding:16px 18px !important;min-height:0 !important;border-radius:12px !important;border:1px solid var(--border) !important;box-shadow:var(--shadow) !important;background:var(--surface) !important}
+.fx-stat-label{font-size:12px !important;font-weight:600 !important;color:var(--muted) !important;letter-spacing:0 !important;margin-bottom:8px !important}
+.fx-stat-value{font-size:26px !important;font-weight:750 !important;letter-spacing:-.02em;color:var(--navy) !important;line-height:1.1}
+.fx-stat-note{font-size:12px !important;color:var(--muted) !important;margin-top:7px !important;min-height:0 !important;line-height:1.4}
+.fx-stat-card.best-card{background:linear-gradient(180deg,#f3fbf7,#fff) !important;border-color:#c5e6d5 !important}
+.fx-stat-card.best-card .fx-stat-value{color:var(--green) !important}
+.fx-stat-card.fx-flywire-card{background:linear-gradient(180deg,#f1f7ff,#fff) !important;border-color:#c3dcf8 !important}
+.fx-stat-card.fx-flywire-card .fx-stat-value{color:var(--blue) !important}
+.fvm-stats,.fvm-summary-grid{gap:14px !important;margin-bottom:16px !important}
+.fvm-stat{padding:16px 18px !important;min-height:0 !important;border-radius:12px !important;box-shadow:var(--shadow) !important}
+.fvm-stat-label{text-transform:none !important;letter-spacing:0 !important;font-size:12px !important;font-weight:600 !important}
+.fvm-stat-value{font-size:24px !important;font-weight:750 !important;letter-spacing:-.02em}
+.fvm-stat-note{font-size:12px !important}
+
+/* ---------- tables ---------- */
+.fx-table-card,.fx-history-card,.fvm-table-card{padding:20px !important;margin:0 0 16px !important}
+.fvm-table-card{padding:0 !important}
+.fx-table-head{margin-bottom:16px !important;align-items:flex-end !important}
+.section-title,.fx-section-title,.fvm-title{font-size:18px !important;font-weight:700 !important;letter-spacing:-.01em;color:var(--navy);margin-bottom:4px !important}
+.fx-table-wrap,.fvm-table-wrap{border:1px solid var(--border) !important;border-radius:10px !important;background:#fff}
+.fx-table,.fvm-table{font-size:13px !important}
+.fx-table th,.fvm-table th{background:var(--surface-2) !important;color:var(--muted) !important;font-size:12px !important;font-weight:600 !important;text-transform:none !important;letter-spacing:0 !important;padding:11px 14px !important;border-bottom:1px solid var(--border) !important;position:sticky;top:0;z-index:1}
+.fx-table td,.fvm-table td{padding:12px 14px !important;border-bottom:1px solid #eef2f6 !important}
+.fx-table{min-width:880px !important}
+.fx-table th:nth-child(n+3):nth-child(-n+6),.fx-table td:nth-child(n+3):nth-child(-n+6){text-align:right}
+#fxPage .fx-table-card .fx-table th:nth-child(7),#fxPage .fx-table-card .fx-table td:nth-child(7){text-align:left}
+.fx-table tbody tr{transition:background .12s}
+.fx-table tbody tr:hover{background:#f7faff}
+.fx-table .best-row{background:#f2fbf6 !important}
+.fx-table .fw-row{background:#eef6ff !important}
+.fx-table .fw-row td{border-bottom:1px solid #c3dcf8 !important}
+.fx-rank{width:26px !important;height:26px !important;font-size:12px;background:#eef3f8}
+.fx-bank-name{font-weight:650 !important}
+.fx-rate{font-weight:700 !important;color:var(--navy) !important}
+.fx-tag{font-size:11px !important;font-weight:650 !important;padding:2px 8px !important;background:#dcebfd !important;margin-left:8px !important}
+.fx-status-current,.fx-status-stale{font-size:11px !important;font-weight:650 !important;padding:3px 9px !important}
+.fx-alert{font-size:13px !important;border-radius:10px !important;padding:12px 16px !important}
+.disclaimer,.fx-disclaimer{background:#fffaf0 !important;border-color:#f1e3bd !important;border-radius:10px !important;font-size:12.5px !important;line-height:1.6 !important;margin-top:16px !important}
+.fx-market-note{border-top:1px solid #f1e3bd !important;color:#6f5c2d}
+.pf-blogo{width:26px !important;height:26px !important;border-radius:7px !important;font-size:11px !important}
+.fx-history-filters{gap:16px !important;margin-bottom:16px !important}
+.fx-history-meta{font-size:12.5px !important;margin-bottom:12px !important}
+
+/* Flywire vs Market table: cleaner cells, same scale */
+.fvm-table-toolbar{padding:16px 20px !important}
+.fvm-table th{font-size:11.5px !important;padding:10px 8px !important}
+.fvm-table td{padding:10px 8px !important}
+.fvm-rate-main{font-size:12px !important;font-weight:700 !important}
+.fvm-markup{font-size:11px !important;margin-top:4px !important}
+.fvm-best-tag{font-size:10px !important;padding:2px 7px !important}
+.fvm-footer-row,.fvm-reference{font-size:12px !important}
+
+/* ---------- TCS calculator ---------- */
+#tcsPage .card{margin-top:0 !important;padding:24px !important}
+.section-title{display:flex;align-items:center}
+.number{width:28px !important;height:28px !important;font-size:13px !important;background:var(--blue)}
+.result-box{border-radius:12px !important;border-color:#c3dcf8 !important}
+.amount{font-size:38px !important;letter-spacing:-.025em !important}
+.row{font-size:14px !important}
+.logic{border-radius:10px !important;background:#f1f7ff !important;font-size:12.5px !important;line-height:1.7}
+
+/* ---------- footer ---------- */
+.footer{padding:16px 0 0 !important;margin-top:8px !important;font-size:12px !important;border-top:1px solid var(--border)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){.main{padding:24px 22px !important}.fx-stat-grid{grid-template-columns:1fr 1fr !important}}
+@media (max-width:720px){
+  .main{padding:18px 14px !important}.header{align-items:flex-start !important;flex-direction:column}
+  .header h1{font-size:23px !important}.fx-stat-grid{grid-template-columns:1fr !important}
+  .fx-table-card,.fx-history-card{padding:14px !important}.fx-btn-row{width:100%}.fx-btn-row button{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ---- fixes after visual review ---- */
+.side-nav .nav-copy,.side-nav .nav-name,.side-nav .nav-desc{width:auto !important;text-align:left !important;font-size:inherit}
+.side-nav .nav-name{font-size:13px !important}.side-nav .nav-desc{font-size:11px !important}
+.side-nav .nav-icon{width:34px !important;text-align:center}
+.fvm-control-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) auto auto !important}
+.fvm-action{height:42px !important;padding:0 18px !important}
+.fvm-table-head,.fvm-table-toolbar{padding:18px 20px 14px !important;margin:0 !important}
+.fvm-table-wrap{margin:0 20px 6px !important;width:auto !important}
+.fvm-footer-row{padding:10px 20px !important}
+.fvm-reference{margin:6px 20px 18px !important}
+.fvm-legend{font-size:12px !important}
+.fvm-subtitle{font-size:12.5px !important}
+#tcsPage .section-title{margin-bottom:20px !important;font-size:18px !important}
+#tcsPage .field{margin-bottom:20px !important}
+#tcsPage .primary-button,#tcsPage .secondary-button{height:44px !important}
+@media (max-width:1180px){.fvm-control-grid{grid-template-columns:1fr 1fr !important}}
+@media (max-width:720px){.fvm-control-grid{grid-template-columns:1fr !important}.fvm-table-wrap{margin:0 12px 6px !important}}
+@media (max-width:720px){.main{width:100% !important;min-width:0}.app{display:block !important}.pf-grid{grid-template-columns:1fr !important}.fx-table{min-width:760px !important}}
+
+/* ---- Flywire vs Market: fit the screen, keep context while scrolling ---- */
+.fvm-table{min-width:1120px !important;table-layout:fixed}
+.fvm-table .currency-col{width:92px !important}.fvm-table .amount-col{width:84px !important}
+.fvm-table .market-col{width:104px !important}.fvm-table .rate-col{width:96px !important}
+.fvm-table th{white-space:nowrap !important;font-size:12px !important;padding:12px 6px !important}
+.fvm-table th.fvm-th-flywire{color:var(--blue) !important;background:#eef6ff !important}
+.fvm-table th:nth-child(1),.fvm-table td:nth-child(1){position:sticky;left:0;z-index:2;background:#fff;box-shadow:1px 0 0 var(--border)}
+.fvm-table th:nth-child(2),.fvm-table td:nth-child(2){position:sticky;left:92px;z-index:2;background:#fff;box-shadow:1px 0 0 var(--border)}
+.fvm-table th:nth-child(1),.fvm-table th:nth-child(2){background:var(--surface-2) !important;z-index:3}
+.fvm-table tbody tr:hover td:nth-child(1),.fvm-table tbody tr:hover td:nth-child(2){background:#f7faff}
+.fvm-table td{height:auto !important}
+.fvm-table tbody tr:nth-child(even) td:nth-child(1),.fvm-table tbody tr:nth-child(even) td:nth-child(2){background:#fff}
+.fvm-currency{font-size:13px}.fvm-amount{font-size:13px;font-weight:700}
+.fvm-market-rate{font-size:12px !important}
+.fvm-table .fvm-best-cell{box-shadow:inset 0 0 0 2px #bfe5cf !important;border-radius:0}
+
+.fvm-table{min-width:0 !important;width:100% !important}
+.fvm-table .currency-col{width:78px !important}.fvm-table .amount-col{width:70px !important}
+.fvm-table .market-col{width:92px !important}.fvm-table .rate-col{width:76px !important}
+.fvm-table th:nth-child(2),.fvm-table td:nth-child(2){left:78px}
+.fvm-table td{padding:10px 4px !important}
+.fvm-table .fvm-rate-main{font-size:11.5px !important}
+.fvm-currency{gap:5px}.fvm-flag{font-size:14px}
+#fvmLastRun{font-size:17px !important;line-height:1.25 !important}
+@media (max-width:1280px){.fvm-table{min-width:1010px !important}}
+.fvm-table .market-col{width:84px !important}.fvm-best-tag{font-size:10.5px !important;font-weight:700 !important;white-space:nowrap}
+
+/* ---- Overview ---- */
+.ov-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:18px;align-items:start}
+.ov-copy{align-self:end}.ov-copy .fx-download-current{height:42px}
+.ov-table th:nth-child(n+2),.ov-table td:nth-child(n+2){text-align:right}
+.ov-table th:nth-child(3),.ov-table td:nth-child(3){text-align:left}
+.ov-table th:nth-child(8),.ov-table td:nth-child(8){text-align:center;width:130px}
+.ov-table tbody tr{cursor:pointer}.ov-table tbody tr.ov-selected{background:#eef6ff !important}
+.ov-table tbody tr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.ov-cur{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy)}
+.ov-sub{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px}
+.ov-legend{display:flex;gap:18px;font-size:12px;color:var(--muted);margin-bottom:8px}
+.ov-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ov-chart{position:relative;width:100%;height:280px}.ov-chart-small{height:170px}
+.ov-chart svg{width:100%;height:100%;display:block;overflow:visible}
+.ov-tip{position:absolute;pointer-events:none;background:#0f2a47;color:#fff;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:5}
+.ov-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px}
+@media (max-width:720px){.ov-controls{grid-template-columns:1fr}}
+
+.fx-market-card{background:linear-gradient(180deg,#f8f5ff,#fff) !important;border-color:#dcd0f5 !important}
+.fx-market-card .fx-stat-value{color:#5b3fb0 !important}
+.fx-table .mk-row{background:#faf8ff !important}
+.fx-table .mk-row td{border-bottom:1px solid #e4dbf7 !important}
+.pf-blogo.mk{background:#ece5fb;color:#5b3fb0}
+.fx-tag-grey{background:#ece5fb !important;color:#5b3fb0 !important}
+/* FX table: columns are Rank, Bank, Rate, vs Market, vs Best, Cost, Extra, Updated, Status */
+.fx-table th:nth-child(n+3):nth-child(-n+7),.fx-table td:nth-child(n+3):nth-child(-n+7){text-align:right}
+#fxPage .fx-table-card .fx-table th:nth-child(8),#fxPage .fx-table-card .fx-table td:nth-child(8){text-align:left}
+
+/* explicit column alignment: current comparison (9 cols) and history (8 cols) */
+#fxPage .fx-table-card .fx-table th,#fxPage .fx-table-card .fx-table td{text-align:left}
+#fxPage .fx-table-card .fx-table th:nth-child(n+3):nth-child(-n+7),#fxPage .fx-table-card .fx-table td:nth-child(n+3):nth-child(-n+7){text-align:right}
+#fxPage .fx-table-card .fx-table th:nth-child(1),#fxPage .fx-table-card .fx-table td:nth-child(1){text-align:center;width:64px}
+#fxPage .fx-table-card .fx-table th:nth-child(9),#fxPage .fx-table-card .fx-table td:nth-child(9){text-align:center}
+#fxPage .fx-history-card .fx-table th,#fxPage .fx-history-card .fx-table td{text-align:left}
+#fxPage .fx-history-card .fx-table th:nth-child(n+4):nth-child(-n+6),#fxPage .fx-history-card .fx-table td:nth-child(n+4):nth-child(-n+6){text-align:right}
+#fxPage .fx-history-card .fx-table th:nth-child(8),#fxPage .fx-history-card .fx-table td:nth-child(8){text-align:center}
+
+/* ---------- FX table fit ---------- */
+#fxPage .fx-table-card .fx-table{min-width:0 !important;width:100%}
+#fxPage .fx-table-card .fx-table th,#fxPage .fx-table-card .fx-table td{padding:12px 10px !important}
+#fxPage .fx-table-card .fx-table th:nth-child(1){width:56px}
+#fxPage .fx-table-card .fx-table td:nth-child(8){font-size:12.5px;color:var(--muted)}
+#fxPage .fx-table-card .fx-table-wrap{overflow-x:auto}
+@media (max-width:1280px){#fxPage .fx-table-card .fx-table{min-width:1000px !important}}
+
+/* ---------- one vertical rhythm on every page ---------- */
+.tool-page > .header{padding:0 !important;margin:0 0 24px !important}
+.tool-page > .header + *{margin-top:0 !important}
+.tool-page > .header h1{margin:0 0 6px !important}
+.fx-controls,.fvm-controls{margin:0 0 16px !important}
+.fx-stat-grid,.fvm-stats,.fvm-summary-grid{margin:0 0 16px !important}
+.fx-table-card,.fx-history-card,.fvm-table-card{margin:0 0 16px !important}
+.fx-alert{margin:0 0 16px !important}
+/* stat cards: equal height in a row, note pinned to the bottom */
+.fx-stat-grid,.fvm-stats{align-items:stretch}
+.fx-stat-card,.fvm-stat{display:flex;flex-direction:column;justify-content:flex-start;height:100%}
+.fx-stat-note,.fvm-stat-note{margin-top:auto !important;padding-top:8px}
+/* form rows */
+.pf-grid,.ov-controls{align-items:start !important}
+.pf-grid label,.ov-controls label,.fvm-control-grid label{min-height:18px;display:block}
+.fvm-control-grid{align-items:end !important}
+.ov-controls .ov-copy{align-self:start;padding-top:25px}
+/* TCS: equal-height cards, same gap as elsewhere */
+#tcsPage .grid{gap:16px !important;align-items:stretch}
+#tcsPage .field .input-wrap{width:100%}
+.footer{margin-top:8px !important}
+
+/* =====================================================================
+   PROJECT FLY — PREMIUM LAYER (final). Calm, flat, numeric-first.
+   Colour carries meaning only: blue = Flywire/brand, green = best/good,
+   violet = market reference, amber = caution, red = costly/stale.
+   ===================================================================== */
+:root{
+  --ink:#0b1f33; --text:#1c3550; --muted:#64768b; --faint:#8a99ab;
+  --canvas:#f5f7fa; --surface:#fff; --hair:#e5eaf0; --hair-2:#d6dde7;
+  --brand:#0b5bd3; --brand-ink:#0a4aab; --brand-soft:#eaf2ff;
+  --good:#0a7d47; --good-soft:#e8f6ee; --warn:#a15c00; --warn-soft:#fff4e0; --bad:#cf3427; --bad-soft:#fdecea;
+  --mkt:#5a3fb3; --mkt-soft:#f1edfc;
+  --blue:var(--brand); --blue-dark:var(--brand-ink); --navy:var(--ink); --border:var(--hair);
+  --green:var(--good); --red:var(--bad); --background:var(--canvas);
+  --ring:rgba(11,91,211,.20);
+  --shadow:0 1px 2px rgba(11,31,51,.04);
+  --shadow-pop:0 8px 24px rgba(11,31,51,.10);
+  --r-card:14px; --r-ctl:10px;
+}
+html,body{background:var(--canvas)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-optical-sizing:auto;color:var(--text);letter-spacing:-.003em}
+
+/* ---------- sidebar: quiet, deep ink ---------- */
+.sidebar{background:#0b1b2e !important;border-right:1px solid #12263b !important;padding:22px 14px 14px !important}
+.pf-brand{border-bottom:1px solid rgba(255,255,255,.08) !important;padding:2px 8px 20px !important}
+.pf-slot{background:linear-gradient(145deg,#2b7bff,#0b5bd3) !important;border:0 !important;border-radius:10px !important;box-shadow:0 2px 8px rgba(11,91,211,.45)}
+.pf-brand b{font-size:15px !important;font-weight:650 !important;letter-spacing:-.01em !important}
+.pf-brand small{opacity:.55 !important}
+.tool-title{opacity:.45 !important;font-weight:550 !important;letter-spacing:.02em !important}
+.side-nav{border-radius:10px !important;min-height:52px !important;padding:8px 10px !important;margin-bottom:4px !important;color:rgba(255,255,255,.78) !important}
+.side-nav:hover{background:rgba(255,255,255,.06) !important}
+.side-nav.active{background:rgba(255,255,255,.09) !important;border-color:transparent !important;color:#fff !important}
+.side-nav.active::before{left:-14px !important;background:#4f9bff !important;width:3px !important;border-radius:0 3px 3px 0 !important}
+.side-nav .nav-icon{background:rgba(255,255,255,.06) !important;border-radius:8px !important;width:32px !important;height:32px !important;flex-basis:32px !important;color:rgba(255,255,255,.85)}
+.side-nav.active .nav-icon{background:#0b5bd3 !important;color:#fff}
+.side-nav .nav-name{font-weight:600 !important;font-size:13px !important}
+.side-nav .nav-desc{color:rgba(255,255,255,.45) !important}
+.side-nav.active .nav-desc{color:rgba(255,255,255,.62) !important}
+.pf-toolkit{background:rgba(255,255,255,.04) !important;border:1px solid rgba(255,255,255,.07) !important;border-radius:12px !important}
+.pf-toolkit>b{opacity:.55 !important;font-weight:600 !important}
+.pf-toolkit>div{color:rgba(255,255,255,.7)}
+.pf-toolkit>div:first-of-type strong{color:#4ade80 !important}
+.pf-version{opacity:.5}
+
+/* ---------- page header ---------- */
+.main{background:var(--canvas)}
+.header h1{font-size:30px !important;font-weight:700 !important;letter-spacing:-.03em !important;color:var(--ink) !important}
+.header .subtitle{font-size:14.5px !important;color:var(--muted) !important;line-height:1.55}
+.fx-live-pill,.fvm-live-pill{background:#fff !important;border:1px solid var(--hair) !important;color:var(--good) !important;box-shadow:var(--shadow);font-weight:600 !important}
+.estimation{color:var(--muted) !important;font-weight:550 !important}
+
+/* ---------- surfaces: flat, hairline, one soft shadow ---------- */
+.card,.fx-stat-card,.fvm-stat{background:var(--surface) !important;border:1px solid var(--hair) !important;border-radius:var(--r-card) !important;box-shadow:var(--shadow) !important}
+.best-card,.fx-flywire-card,.fx-market-card,.fx-stat-card.best-card,.fx-stat-card.fx-flywire-card,.fx-stat-card.fx-market-card{background:var(--surface) !important;border-color:var(--hair) !important}
+.fx-stat-card .fx-stat-label,.fvm-stat .fvm-stat-label{display:flex;align-items:center;gap:8px;color:var(--muted) !important;font-weight:550 !important}
+.fx-stat-card.best-card .fx-stat-label::before,.fx-stat-card.fx-flywire-card .fx-stat-label::before,.fx-stat-card.fx-market-card .fx-stat-label::before{content:"";width:8px;height:8px;border-radius:50%;flex:none}
+.fx-stat-card.best-card .fx-stat-label::before{background:var(--good)}
+.fx-stat-card.fx-flywire-card .fx-stat-label::before{background:var(--brand)}
+.fx-stat-card.fx-market-card .fx-stat-label::before{background:var(--mkt)}
+.fx-stat-value,.fvm-stat-value{color:var(--ink) !important;font-weight:700 !important;letter-spacing:-.025em !important;font-size:28px !important}
+.fx-stat-card.best-card .fx-stat-value{color:var(--good) !important}
+.fx-stat-card.fx-flywire-card .fx-stat-value{color:var(--brand) !important}
+.fx-stat-card.fx-market-card .fx-stat-value{color:var(--mkt) !important}
+.fvm-stat-value.green{color:var(--good) !important}
+.fx-stat-note,.fvm-stat-note{color:var(--muted) !important;font-size:12.5px !important}
+.section-title,.fx-section-title,.fvm-title{color:var(--ink) !important;font-weight:650 !important;letter-spacing:-.015em !important}
+.hint{color:var(--muted) !important}
+
+/* ---------- controls ---------- */
+select,input[type=text],input[type=date],input:not([type]),.pf-inr,.pf-grid .input-wrap{border-color:var(--hair-2) !important;border-radius:var(--r-ctl) !important;height:44px !important}
+.pf-grid .input-wrap input{height:42px !important}
+select:focus,input:focus,.pf-grid .input-wrap:focus-within{border-color:var(--brand) !important;box-shadow:0 0 0 4px var(--ring) !important}
+.pf-grid .input-wrap span{background:#f7f9fc !important;color:var(--muted) !important}
+.pf-inr{background:#f7f9fc !important;color:var(--ink) !important}
+label{color:var(--ink) !important;font-weight:600 !important}
+.fx-presets button{border-radius:999px !important;padding:6px 14px !important;border-color:var(--hair-2) !important;color:var(--text) !important;font-weight:550 !important}
+.fx-presets button:hover{background:var(--brand-soft) !important;border-color:var(--brand) !important;color:var(--brand) !important}
+.primary-button,.download-button{background:var(--brand) !important;border-radius:var(--r-ctl) !important;height:44px !important;box-shadow:0 1px 2px rgba(11,91,211,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.primary-button:hover,.download-button:hover{background:var(--brand-ink) !important}
+.secondary-button{border-radius:var(--r-ctl) !important;border-color:var(--hair-2) !important;color:var(--ink) !important;height:40px;font-weight:600 !important}
+.secondary-button:hover{background:var(--brand-soft) !important;border-color:var(--brand) !important;color:var(--brand) !important}
+.fvm-action.primary-button{height:44px !important}
+
+/* ---------- tables ---------- */
+.fx-table-wrap,.fvm-table-wrap{border-color:var(--hair) !important;border-radius:12px !important}
+.fx-table th,.fvm-table th{background:#fafbfd !important;color:var(--muted) !important;font-weight:600 !important;font-size:12px !important;border-bottom:1px solid var(--hair) !important}
+.fx-table td,.fvm-table td{border-bottom:1px solid #eef1f5 !important;color:var(--text)}
+.fx-table tbody tr:hover,.fvm-table tbody tr:hover td{background:#fafbfd}
+.fx-table tbody tr:last-child td{border-bottom:0 !important}
+/* row identity by a left edge, not a full-row wash */
+.fx-table .best-row,.fx-table .fw-row,.fx-table .mk-row{background:#fff !important}
+.fx-table .best-row td:first-child{box-shadow:inset 3px 0 0 var(--good)}
+.fx-table .fw-row td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.fx-table .mk-row td:first-child{box-shadow:inset 3px 0 0 var(--mkt)}
+.fx-table .best-row{background:#f9fdfb !important}
+.fx-table .fw-row{background:#f8fbff !important}
+.fx-table .mk-row{background:#fbfaff !important}
+.fx-table .fw-row td,.fx-table .mk-row td{border-bottom:1px solid #eef1f5 !important}
+.fx-rank{background:#f0f3f7 !important;color:var(--muted) !important;font-weight:650}
+.best-row .fx-rank{background:var(--good) !important;color:#fff !important}
+.fx-rate{color:var(--ink) !important;font-weight:650 !important}
+.fx-bank-name{color:var(--ink) !important}
+.fx-tag{background:var(--brand-soft) !important;color:var(--brand) !important}
+.fx-tag-grey{background:var(--mkt-soft) !important;color:var(--mkt) !important}
+.fx-status-current,.fx-status-stale{display:inline-flex !important;align-items:center;gap:6px;border-radius:999px !important;font-weight:600 !important}
+.fx-status-current{background:var(--good-soft) !important;color:var(--good) !important}
+.fx-status-stale{background:var(--warn-soft) !important;color:var(--warn) !important}
+.fx-status-current::before,.fx-status-stale::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.fx-diff-good,.fx-markup-low{color:var(--good) !important}.fx-diff-mid,.fx-markup-mid{color:var(--warn) !important}.fx-diff-bad,.fx-markup-high{color:var(--bad) !important}
+.fx-alert{background:var(--warn-soft) !important;border-color:#f3d9a4 !important;color:#7a4a00 !important}
+.disclaimer,.fx-disclaimer{background:#fafbfd !important;border:1px solid var(--hair) !important;color:var(--muted) !important}
+.disclaimer strong{color:var(--ink)}
+.pf-blogo{border-radius:8px !important}
+.pf-blogo.mk{background:var(--mkt-soft) !important;color:var(--mkt) !important}
+
+/* Flywire vs Market */
+.fvm-table .fvm-market-cell,.fvm-market-cell{background:#fbfaff !important}
+.fvm-market-rate{color:var(--mkt) !important}
+.fvm-flywire-cell{background:#f8fbff !important}
+.fvm-flywire-cell .fvm-rate-main{color:var(--brand) !important}
+.fvm-table .fvm-best-cell{background:#f4fbf7 !important;box-shadow:inset 0 0 0 1.5px #b9e3cc !important}
+.fvm-best-tag{background:var(--good) !important;color:#fff !important;border-radius:999px !important}
+.fvm-markup.good{color:var(--good) !important}.fvm-markup.mid{color:var(--warn) !important}.fvm-markup.high{color:var(--bad) !important}
+.fvm-dot.flywire{background:var(--brand)}.fvm-dot.market{background:var(--mkt)}.fvm-dot.best{background:var(--good)}
+.fvm-table th.fvm-th-flywire{color:var(--brand) !important;background:#f3f8ff !important}
+.fvm-reference{background:#fafbfd !important;border-color:var(--hair) !important;color:var(--muted) !important}
+
+/* TCS */
+.number{background:var(--brand) !important}
+.result-box{background:#fff !important;border:1px solid var(--hair) !important;box-shadow:var(--shadow)}
+.amount{color:var(--brand) !important;font-weight:750 !important;letter-spacing:-.03em !important}
+.summary-title{color:var(--ink) !important;font-weight:650}
+.row{border-bottom-color:#eef1f5 !important}
+.logic{background:#f5f8fc !important;border:1px solid var(--hair);color:var(--muted) !important}
+.logic strong{color:var(--ink) !important}
+.blue{color:var(--brand) !important}.green{color:var(--good) !important}.red{color:var(--bad) !important}
+
+/* Overview charts + table */
+.ov-table tbody tr.ov-selected{background:#f5f9ff !important}
+.ov-table tbody tr.ov-selected td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.ov-legend{color:var(--muted)}
+.ov-tip{background:var(--ink);border-radius:10px;box-shadow:var(--shadow-pop)}
+.footer{color:var(--faint) !important;border-top-color:var(--hair) !important}
+
+/* focus + motion hygiene */
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+/* ---- premium layer fixes ---- */
+.pf-blogo.sbi{background:#1479c9 !important;color:#fff !important}
+.fx-stat-card .fx-stat-label::before,.fvm-stat .fvm-stat-label::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:#c9d3df}
+.fx-stat-card.best-card .fx-stat-label::before{background:var(--good)}
+.fx-stat-card.fx-flywire-card .fx-stat-label::before{background:var(--brand)}
+.fx-stat-card.fx-market-card .fx-stat-label::before{background:var(--mkt)}
+.fx-presets{flex-wrap:nowrap !important;gap:6px !important}
+.fx-presets button{padding:6px 11px !important;font-size:12px !important;white-space:nowrap}
+.pf-grid .field:first-child{min-width:0}
+.fvm-best-tag{background:var(--good-soft) !important;color:var(--good) !important;border:1px solid #bfe5cf;font-weight:650 !important}
+
+/* ---------- access gate ---------- */
+html.pf-locked .app{display:none !important}
+html:not(.pf-locked) #pfGate{display:none}
+#pfGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:#0b1b2e}
+#pfGate .gate-card{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:34px 30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#pfGate .gate-mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#2b7bff,#0b5bd3);color:#fff;display:grid;place-items:center;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(11,91,211,.4);margin-bottom:18px}
+#pfGate h1{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-.03em;color:#0b1f33}
+#pfGate p{margin:0 0 20px;font-size:14px;line-height:1.5;color:#64768b}
+#pfGate input{width:100%;height:46px;border:1px solid #d6dde7;border-radius:10px;padding:0 14px;font:inherit;font-size:15px;color:#0b1f33;outline:none}
+#pfGate input:focus{border-color:#0b5bd3;box-shadow:0 0 0 4px rgba(11,91,211,.2)}
+#pfGate button{width:100%;height:46px;margin-top:12px;border:0;border-radius:10px;background:#0b5bd3;color:#fff;font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+#pfGate button:hover{background:#0a4aab}
+#pfGate button:disabled{opacity:.6;cursor:not-allowed}
+#pfGate .gate-error{min-height:20px;margin-top:10px;font-size:13px;color:#cf3427}
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div id="pfGate" role="dialog" aria-modal="true" aria-labelledby="pfGateTitle">
+    <form class="gate-card" id="pfGateForm" autocomplete="off">
+        <div class="gate-mark">PF</div>
+        <h1 id="pfGateTitle">Project FLY</h1>
+        <p>This is a private team tool. Enter your name to continue.</p>
+        <label for="pfGateName" style="position:absolute;left:-9999px">Your name</label>
+        <input id="pfGateName" type="text" placeholder="Your name" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus>
+        <button type="submit" id="pfGateBtn">Continue</button>
+        <div class="gate-error" id="pfGateError" role="alert" aria-live="polite"></div>
+        <noscript><div class="gate-error">JavaScript is required to open this page.</div></noscript>
+    </form>
+</div>
+
+<!-- PF-APP-BEGIN -->
+<div class="app">
+
+
+<!-- ==============================
+     SIDEBAR
+============================== -->
+
+<aside class="sidebar">
+
+
+<div class="pf-brand"><div class="pf-slot">PF</div><div><b>Project FLY</b><small>Internal toolkit</small></div></div>
+
+
+<div class="tool-title">
+
+Tools
+
+</div>
+
+<button class="side-nav" id="navOverview" onclick="showTool('overview')"><span class="nav-icon">◧</span><span class="nav-copy"><span class="nav-name">Overview</span><span class="nav-desc">Flywire vs banks at a glance</span></span></button><button class="side-nav" id="navFx" onclick="showTool('fx')"><span class="nav-icon">⇄</span><span class="nav-copy"><span class="nav-name">FX Rate Comparison</span><span class="nav-desc">Bank TT selling rates</span></span></button><button class="side-nav" id="navFvm" onclick="showTool('fvm')"><span class="nav-icon">VS</span><span class="nav-copy"><span class="nav-name">Flywire vs Market</span><span class="nav-desc">Flywire quotes vs banks</span></span></button><button class="side-nav active" id="navTcs" onclick="showTool('tcs')"><span class="nav-icon">₹</span><span class="nav-copy"><span class="nav-name">TCS Calculator</span><span class="nav-desc">Education payment TCS</span></span></button><div class="support pf-toolkit"><b>INTERNAL TOOLKIT</b><div>🟢 <span>System Status<br><strong>All systems operational</strong></span></div><div>↻ <span>Last Data Update<br><strong id="pfUpdated">—</strong></span></div><div>▣ <span>Total Banks<br><strong>10</strong></span></div><div>¤ <span>Total Currencies<br><strong>8</strong></span></div></div><div class="pf-version"><b>Project FLY</b><span>v2.0.0</span></div>
+
+
+</aside>
+
+
+
+<!-- ==============================
+     MAIN
+============================== -->
+
+<main class="main">
+
+
+<section id="tcsPage" class="tool-page active">
+
+<header class="header">
+
+
+<div>
+
+
+<h1>
+
+TCS Calculator
+
+</h1>
+
+
+<div class="subtitle">
+
+Estimate TCS on SBI overseas education payments using proportional allocation logic.
+
+</div>
+
+
+</div>
+
+
+<div class="estimation">
+
+ⓘ Estimation only
+
+</div>
+
+
+</header>
+
+
+
+<div class="grid">
+
+
+<!-- ==============================
+     INPUT CARD
+============================== -->
+
+<section class="card">
+
+
+<div class="section-title">
+
+<span class="number">
+
+1
+
+</span>
+
+Enter Details
+
+</div>
+
+
+
+<!-- FIXED FY + RATE -->
+
+
+<div class="fixed-row">
+
+
+<div class="field">
+
+<label>
+
+Financial Year
+
+</label>
+
+
+<input
+
+    value="FY 2026–27"
+
+    readonly
+
+>
+
+
+</div>
+
+
+
+<div class="field">
+
+<label>
+
+Applicable TCS Rate
+
+</label>
+
+
+<input
+
+    value="2%"
+
+    readonly
+
+>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- THRESHOLD -->
+
+
+<div class="field">
+
+<label>
+
+TCS-Free Threshold
+
+</label>
+
+
+<input
+
+    value="₹10,00,000"
+
+    readonly
+
+>
+
+
+<div class="hint">
+
+Fixed threshold for FY 2026–27
+
+</div>
+
+
+</div>
+
+
+
+<!-- PREVIOUS REMITTANCES -->
+
+
+<div class="field">
+
+
+<label>
+
+Previous Remittances in this FY
+
+</label>
+
+
+<div class="input-wrap">
+
+
+<input
+
+    id="previous"
+
+    type="text"
+
+    inputmode="numeric"
+
+    value="0"
+
+    autocomplete="off"
+
+>
+
+
+<span>
+
+₹
+
+</span>
+
+
+</div>
+
+
+<div class="hint">
+
+Total amount already remitted earlier in FY 2026–27.
+
+</div>
+
+
+</div>
+
+
+
+<!-- CURRENT PAYMENT -->
+
+
+<div class="field">
+
+
+<label>
+
+Current Payment Amount
+
+</label>
+
+
+<div class="input-wrap">
+
+
+<input
+
+    id="current"
+
+    type="text"
+
+    inputmode="numeric"
+
+    value="0"
+
+    autocomplete="off"
+
+>
+
+
+<span>
+
+₹
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- LOAN COMPONENT -->
+
+
+<div class="field">
+
+
+<label>
+
+Education Loan Component
+
+</label>
+
+
+<div class="input-wrap">
+
+
+<input
+
+    id="loan"
+
+    type="text"
+
+    inputmode="numeric"
+
+    value="0"
+
+    autocomplete="off"
+
+>
+
+
+<span>
+
+₹
+
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- AUTO MARGIN -->
+
+
+<div class="field">
+
+
+<label>
+
+Margin / Own Funds Component
+
+</label>
+
+
+<div class="input-wrap"><input id="margin" type="text" value="0" readonly><span>₹</span></div>
+
+
+<div class="hint">
+
+Automatically calculated as:
+
+Current Payment − Loan Component
+
+</div>
+
+
+<div
+
+    id="validation"
+
+    class="validation"
+
+>
+
+Loan component cannot be higher than the current payment amount.
+
+</div>
+
+
+</div>
+
+
+
+<!-- ACTIONS -->
+
+
+<div class="actions">
+
+
+<button
+
+    class="primary-button"
+
+    onclick="calculateTCS()"
+
+>
+
+Calculate TCS
+
+</button>
+
+
+
+<button
+
+    class="secondary-button"
+
+    onclick="resetCalculator()"
+
+>
+
+Reset
+
+</button>
+
+
+</div>
+
+
+
+<!-- CALCULATION LOGIC -->
+
+
+<div class="logic">
+
+
+<strong>
+
+How the calculation works
+
+</strong>
+
+
+<br><br>
+
+
+Balance Threshold
+
+=
+
+₹10,00,000 − Previous Remittances
+
+
+<br>
+
+
+Allocation %
+
+=
+
+Balance Threshold ÷ Current Payment
+
+
+<br>
+
+
+TCS-Free Margin
+
+=
+
+Margin × Allocation %
+
+
+<br>
+
+
+Taxable Margin
+
+=
+
+Margin − TCS-Free Margin
+
+
+<br>
+
+
+Estimated TCS
+
+=
+
+Taxable Margin × 2%
+
+
+</div>
+
+
+</section>
+
+
+
+<!-- ==============================
+     RESULT CARD
+============================== -->
+
+<section class="card">
+
+
+<div class="section-title">
+
+<span class="number">
+
+2
+
+</span>
+
+Estimated TCS
+
+</div>
+
+
+
+<div class="result-box">
+
+
+<div class="result-label">
+
+Estimated TCS Payable
+
+</div>
+
+
+<div
+
+    class="amount"
+
+    id="mainTCS"
+
+>
+
+₹0
+
+</div>
+
+
+<div class="rate-text">
+
+@ 2% on taxable margin amount
+
+</div>
+
+
+</div>
+
+
+
+<div class="summary-title">
+
+Calculation Summary
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Financial Year
+
+</span>
+
+
+<strong>
+
+FY 2026–27
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+TCS Rate
+
+</span>
+
+
+<strong>
+
+2%
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+TCS-Free Threshold
+
+</span>
+
+
+<strong>
+
+₹10,00,000
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Previous Remittances
+
+</span>
+
+
+<strong id="resultPrevious">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Balance TCS-Free Threshold
+
+</span>
+
+
+<strong id="resultBalance">
+
+₹10,00,000
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Current Payment
+
+</span>
+
+
+<strong id="resultCurrent">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Education Loan Component
+
+</span>
+
+
+<strong id="resultLoan">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row">
+
+
+<span>
+
+Margin / Own Funds
+
+</span>
+
+
+<strong id="resultMargin">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row blue">
+
+
+<span>
+
+Threshold Allocation %
+
+</span>
+
+
+<strong id="resultAllocation">
+
+0.00%
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row green">
+
+
+<span>
+
+TCS-Free Margin Portion
+
+</span>
+
+
+<strong id="resultFree">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div class="row red">
+
+
+<span>
+
+Taxable Margin Portion
+
+</span>
+
+
+<strong id="resultTaxable">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<div
+
+    class="row blue"
+
+    style="border-bottom:none"
+
+>
+
+
+<strong>
+
+Estimated TCS
+
+</strong>
+
+
+<strong id="resultTCS">
+
+₹0
+
+</strong>
+
+
+</div>
+
+
+
+<!-- DOWNLOAD -->
+
+
+<button
+
+    class="download-button"
+
+    onclick="downloadEstimation()"
+
+>
+
+⇩ &nbsp; Download Estimation
+
+</button>
+
+
+
+<!-- DISCLAIMER -->
+
+
+<div class="disclaimer">
+
+
+<strong>
+
+Important:
+
+</strong>
+
+
+This calculator is for estimation/reference only.
+
+The final TCS may vary depending on the individual case and SBI's actual calculation.
+
+Use this as a benchmark to understand the expected TCS amount and not as confirmation of the final amount charged by SBI.
+
+
+</div>
+
+
+</section>
+
+
+</div>
+
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+
+<footer class="footer">
+
+
+<span>
+
+SBI TCS Estimation Tool
+
+</span>
+
+
+<span id="dateTime">
+
+</span>
+
+
+</footer>
+
+
+
+</section>
+
+<!-- ==============================
+     FX RATE COMPARISON PAGE
+============================== -->
+<section id="overviewPage" class="tool-page">
+
+<header class="header">
+    <div>
+        <h1>Overview</h1>
+        <div class="subtitle">How Flywire's SBI-loan rate compares with the cheapest bank today, and how that gap has moved over time.</div>
+    </div>
+    <div class="fx-live-pill" id="ovStatus">● Loading...</div>
+</header>
+
+<div class="fx-controls card">
+    <div class="ov-controls">
+        <div class="field"><label for="ovAmount">Amount to compare</label>
+            <select id="ovAmount" onchange="renderOverview()">
+                <option value="5000">5,000</option><option value="10000" selected>10,000</option><option value="15000">15,000</option>
+                <option value="20000">20,000</option><option value="25000">25,000</option><option value="30000">30,000</option>
+            </select>
+            <div class="hint">In each currency's own units, e.g. 10,000 USD or 10,000 GBP.</div></div>
+        <div class="field"><label for="ovRange">Trend period</label>
+            <select id="ovRange" onchange="renderOverview()">
+                <option value="30">Last 30 days</option><option value="60" selected>Last 60 days</option>
+                <option value="90">Last 90 days</option><option value="0">Everything we have</option>
+            </select>
+            <div class="hint">Daily figures. Days with no data are skipped.</div></div>
+        <div class="field ov-copy"><button class="secondary-button fx-download-current" id="ovCopyBtn" onclick="copyOverviewSummary()">⧉ Copy summary</button></div>
+    </div>
+</div>
+
+<div class="fx-stat-grid">
+    <div class="fx-stat-card fx-flywire-card">
+        <div class="fx-stat-label">Average gap vs cheapest bank</div>
+        <div class="fx-stat-value" id="ovAvgGap">—</div>
+        <div class="fx-stat-note" id="ovAvgNote">across all currencies</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Widest gap</div>
+        <div class="fx-stat-value" id="ovWidest">—</div>
+        <div class="fx-stat-note" id="ovWidestNote">—</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Extra cost on the amount (USD)</div>
+        <div class="fx-stat-value" id="ovExtraUsd">—</div>
+        <div class="fx-stat-note" id="ovExtraNote">Flywire vs cheapest bank</div>
+    </div>
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Data health</div>
+        <div class="fx-stat-value" id="ovHealth" style="font-size:20px !important">—</div>
+        <div class="fx-stat-note" id="ovHealthNote">—</div>
+    </div>
+</div>
+
+<section class="card fx-table-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title">Today by currency</div>
+            <div class="hint">Select a row to see its trend below. Gap = how much more Flywire's rate is than the cheapest bank's.</div>
+        </div>
+    </div>
+    <div class="fx-table-wrap">
+        <table class="fx-table ov-table">
+            <thead><tr>
+                <th>Currency</th><th>Flywire rate</th><th>Cheapest bank</th><th>Gap</th>
+                <th>Extra cost on amount</th><th>Banks cheaper than Flywire</th><th>Gap vs 30 days ago</th><th>Trend</th>
+            </tr></thead>
+            <tbody id="ovTableBody"><tr><td colspan="8" class="fx-empty">Loading...</td></tr></tbody>
+        </table>
+    </div>
+    <div class="disclaimer fx-disclaimer">
+        <strong>Reading this:</strong> Flywire's figure is the live quote for the SBI education-loan route (offline bank transfer), and the bank figures are each bank's published TT selling rate. They are different products, so the gap is a guide to relative cost, not a like-for-like fee.
+        Trend figures use each day's average Flywire quote and that day's cheapest bank rate. Days when fewer than 70% of the banks reported are left out so they don't distort the trend.
+    </div>
+</section>
+
+<section class="card fx-history-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title" id="ovChartTitle">USD trend</div>
+            <div class="hint" id="ovChartHint">Flywire rate against the cheapest bank, day by day.</div>
+        </div>
+        <div class="field fx-field" style="min-width:200px;margin:0"><label for="ovChartCur">Currency</label>
+            <select id="ovChartCur" onchange="ovSelectCurrency(this.value)"></select></div>
+    </div>
+    <div class="ov-legend"><span><i style="background:#0a6fd6"></i>Flywire</span><span><i style="background:#0a8a4f"></i>Cheapest bank</span></div>
+    <div class="ov-chart" id="ovChartRates" role="img" aria-label="Flywire rate and cheapest bank rate over time"></div>
+    <div class="ov-legend" style="margin-top:18px"><span><i style="background:#a56a00"></i>Gap, % above cheapest bank</span></div>
+    <div class="ov-chart ov-chart-small" id="ovChartGap" role="img" aria-label="Gap between Flywire and cheapest bank over time"></div>
+</section>
+
+<footer class="footer"><span id="ovFooter"></span></footer>
+</section>
+
+<section id="fxPage" class="tool-page">
+
+<header class="header">
+    <div>
+        <h1>FX Rate Comparison</h1>
+        <div class="subtitle">
+            Compare the market rate, Flywire's live SBI-loan quote and each bank's TT selling rate, and see what every option costs for your amount.
+        </div>
+    </div>
+    <div class="fx-live-pill" id="fxStatus">● Loading rates...</div>
+</header>
+
+<div class="fx-controls card"><div class="pf-grid"><div class="field"><label>Currency</label><select id="fxCurrency" onchange="renderFxComparison()"><option value="USD">🇺🇸 USD — US Dollar</option><option value="CAD">🇨🇦 CAD — Canadian Dollar</option><option value="AUD">🇦🇺 AUD — Australian Dollar</option><option value="GBP">🇬🇧 GBP — British Pound</option><option value="EUR">🇪🇺 EUR — Euro</option><option value="SGD">🇸🇬 SGD — Singapore Dollar</option><option value="AED">🇦🇪 AED — UAE Dirham</option><option value="NZD">🇳🇿 NZD — New Zealand Dollar</option></select><div class="fx-presets"><button onclick="setFxAmount(5000)">5,000</button><button onclick="setFxAmount(10000)">10,000</button><button onclick="setFxAmount(15000)">15,000</button><button onclick="setFxAmount(20000)">20,000</button><button onclick="setFxAmount(25000)">25,000</button></div></div><div class="field"><label>Foreign Currency Amount</label><div class="input-wrap"><input id="fxAmount" type="text" inputmode="numeric" value="0" autocomplete="off"><span id="fxAmountCode">USD</span></div><div class="hint">Enter the amount to be remitted in the selected foreign currency.</div></div><div class="field"><label>Amount in INR (Indicative)</label><div class="pf-inr" id="pfInr">₹0.00</div><div class="hint">Indicative INR amount based on best bank rate.</div></div></div><div id="fxLastUpdated" class="pf-hide">—</div></div>
+<div class="fx-stat-grid">
+    <div class="fx-stat-card fx-market-card">
+        <div class="fx-stat-label">Market rate (mid)</div>
+        <div class="fx-stat-value" id="fxMarketRate">—</div>
+        <div class="fx-stat-note" id="fxMarketSource">—</div>
+    </div>
+
+    <div class="fx-stat-card fx-flywire-card">
+        <div class="fx-stat-label">Flywire quote (SBI loan route)</div>
+        <div class="fx-stat-value" id="fxFlywireRate">—</div>
+        <div class="fx-stat-note" id="fxFlywireNote">—</div>
+    </div>
+
+    <div class="fx-stat-card best-card">
+        <div class="fx-stat-label">Best bank rate</div>
+        <div class="fx-stat-value" id="fxBestRate">—</div>
+        <div class="fx-stat-note" id="fxBestBank">—</div>
+    </div>
+
+    <div class="fx-stat-card">
+        <div class="fx-stat-label">Saving: best vs costliest bank</div>
+        <div class="fx-stat-value" id="fxPotentialSaving">—</div>
+        <div class="fx-stat-note" id="fxSpreadNote">on the amount entered</div>
+    </div>
+</div>
+
+<div class="fx-alert" id="fxAlert" style="display:none"></div>
+
+<section class="card fx-table-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title">Current Bank Comparison</div>
+            <div class="hint">Market rate and Flywire on top as reference points, then banks ranked cheapest to costliest. Lower rate = fewer rupees to pay.</div>
+        </div>
+        <div class="fx-btn-row">
+            <button class="secondary-button fx-download-current" onclick="copyFxSummary()" id="fxCopyBtn">⧉ Copy Summary</button>
+            <button class="secondary-button fx-download-current" onclick="downloadCurrentFxComparison()">⇩ Download</button>
+        </div>
+    </div>
+
+    <div class="fx-table-wrap">
+        <table class="fx-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Bank</th>
+                    <th>Rate</th>
+                    <th>vs Market</th>
+                    <th>vs Best Bank</th>
+                    <th>INR Cost</th>
+                    <th>Extra vs Best Bank</th>
+                    <th>Source Updated</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="fxTableBody">
+                <tr><td colspan="9" class="fx-empty">Loading current bank rates...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="disclaimer fx-disclaimer">
+        <strong>Reference:</strong> Bank rates are the outward remittance / TT selling rates each bank publishes. The market rate is the mid-market rate (what the currencies trade at between banks), shown for comparison; no bank or provider offers it to customers. The Flywire row is the live INR quote on pay.flywire.com (SBI education-loan, offline bank transfer) for the nearest tracked amount. Final rates, charges and taxes may differ at transaction time.
+    </div>
+</section>
+
+<section class="card fx-history-card">
+    <div class="fx-table-head">
+        <div>
+            <div class="section-title fx-section-title">Historical Rate Data</div>
+            <div class="hint">Filter previously stored daily observations and download them as CSV.</div>
+        </div>
+        <button class="secondary-button fx-download-current" onclick="downloadFxHistory()">⇩ Download History</button>
+    </div>
+
+    <div class="fx-history-filters">
+        <div class="field fx-field">
+            <label>From Date</label>
+            <input type="date" id="historyFrom" onchange="renderFxHistory()">
+        </div>
+        <div class="field fx-field">
+            <label>To Date</label>
+            <input type="date" id="historyTo" onchange="renderFxHistory()">
+        </div>
+        <div class="field fx-field">
+            <label>Bank</label>
+            <select id="historyBank" onchange="renderFxHistory()">
+                <option value="ALL">All Banks</option>
+            </select>
+        </div>
+        <div class="field fx-field">
+            <label>Currency</label>
+            <select id="historyCurrency" onchange="renderFxHistory()">
+                <option value="ALL">All Currencies</option>
+                <option>USD</option><option>CAD</option><option>AUD</option><option>GBP</option>
+                <option>EUR</option><option>SGD</option><option>AED</option><option>NZD</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="fx-history-meta" id="historyMeta">Historical data will load from data/history.csv.</div>
+
+    <div class="fx-table-wrap fx-history-wrap">
+        <table class="fx-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Bank</th>
+                    <th>Currency</th>
+                    <th>Bank Rate</th>
+                    <th>Market Rate</th>
+                    <th>Markup %</th>
+                    <th>Source Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="historyTableBody">
+                <tr><td colspan="8" class="fx-empty">Open FX Rate Comparison to load history.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer class="footer">
+    <span id="fxFooterTime"></span>
+</footer>
+
+</section>
+
+
+<!-- ==============================
+     FLYWIRE VS MARKET PAGE
+============================== -->
+<section id="fvmPage" class="tool-page fvm-page">
+
+    <header class="header fvm-header">
+        <div>
+            <h1>Flywire vs Market</h1>
+            <div class="subtitle">
+                Compare Flywire effective rates with the live market reference and selected bank TT selling rates.
+            </div>
+        </div>
+
+        <div class="fvm-header-right">
+            <div class="fvm-updated" id="fvmUpdated">Last updated: —</div>
+            <div class="fvm-live-pill" id="fvmStatus">● Loading data...</div>
+        </div>
+    </header>
+
+    <section class="card fvm-controls">
+        <div class="fvm-control-grid">
+            <div class="field">
+                <label>Currency</label>
+                <select id="fvmCurrency" onchange="renderFvmTable()">
+                    <option value="ALL">All 7 currencies</option>
+                    <option value="USD">🇺🇸 USD — US Dollar</option>
+                    <option value="GBP">🇬🇧 GBP — British Pound</option>
+                    <option value="CAD">🇨🇦 CAD — Canadian Dollar</option>
+                    <option value="EUR">🇪🇺 EUR — Euro</option>
+                    <option value="AUD">🇦🇺 AUD — Australian Dollar</option>
+                    <option value="NZD">🇳🇿 NZD — New Zealand Dollar</option>
+                    <option value="SGD">🇸🇬 SGD — Singapore Dollar</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Denomination</label>
+                <select id="fvmAmount" onchange="renderFvmTable()">
+                    <option value="20000">20,000 — compact dashboard view</option>
+                    <option value="5000">5,000</option>
+                    <option value="10000">10,000</option>
+                    <option value="15000">15,000</option>
+                    <option value="25000">25,000</option>
+                    <option value="30000">30,000</option>
+                    <option value="ALL">All denominations</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Payment From</label>
+                <select disabled>
+                    <option>India</option>
+                </select>
+            </div>
+
+            <button class="primary-button fvm-action" onclick="loadFvmData(true)">↻ Refresh</button>
+            <button class="secondary-button fvm-action" onclick="downloadFvmComparison()">⇩ Export</button>
+        </div>
+    </section>
+
+    <div class="fvm-stats">
+        <div class="fvm-stat">
+            <div class="fvm-stat-label">Currencies Tracked</div>
+            <div class="fvm-stat-value">7</div>
+            <div class="fvm-stat-note">USD, GBP, CAD, EUR, AUD, NZD, SGD</div>
+        </div>
+
+        <div class="fvm-stat">
+            <div class="fvm-stat-label">Denominations</div>
+            <div class="fvm-stat-value">6</div>
+            <div class="fvm-stat-note">5K, 10K, 15K, 20K, 25K, 30K</div>
+        </div>
+
+        <div class="fvm-stat">
+            <div class="fvm-stat-label">Flywire Quotes Loaded</div>
+            <div class="fvm-stat-value green" id="fvmQuoteCount">—</div>
+            <div class="fvm-stat-note" id="fvmQuoteNote">Waiting for data</div>
+        </div>
+
+        <div class="fvm-stat">
+            <div class="fvm-stat-label">Latest Flywire Capture</div>
+            <div class="fvm-stat-value" id="fvmLastRun" style="font-size:15px">—</div>
+            <div class="fvm-stat-note">Automated rate capture</div>
+        </div>
+    </div>
+
+    <section class="card fvm-table-card">
+        <div class="fvm-table-head">
+            <div>
+                <div class="fvm-title">Flywire Rates vs Market & Bank Rates</div>
+                <div class="fvm-subtitle">
+                    Each cell shows the INR rate per unit of foreign currency, with the markup over the market reference underneath.
+                </div>
+            </div>
+
+            <div class="fvm-legend">
+                <span><i class="fvm-dot flywire"></i>Flywire</span>
+                <span><i class="fvm-dot market"></i>Market reference</span>
+                <span><i class="fvm-dot best"></i>Lowest rate</span>
+            </div>
+        </div>
+
+        <div class="fvm-table-wrap">
+            <table class="fvm-table">
+                <thead>
+                    <tr>
+                        <th class="currency-col">Currency</th>
+                        <th class="amount-col">Amount</th>
+                        <th class="market-col">Market ref.</th>
+                        <th class="rate-col fvm-th-flywire">Flywire</th>
+                        <th class="rate-col" title="Punjab National Bank">PNB</th>
+                        <th class="rate-col" title="Union Bank of India">Union Bank</th>
+                        <th class="rate-col" title="Canara Bank">Canara</th>
+                        <th class="rate-col" title="Bank of Baroda">BoB</th>
+                        <th class="rate-col" title="SBI">SBI</th>
+                        <th class="rate-col" title="ICICI Bank">ICICI</th>
+                        <th class="rate-col" title="IndusInd Bank">IndusInd</th>
+                        <th class="rate-col" title="Deutsche Bank India">Deutsche</th>
+                        <th class="rate-col" title="Axis Bank">Axis</th>
+                        <th class="rate-col" title="HDFC Bank">HDFC</th>
+                    </tr>
+                </thead>
+                <tbody id="fvmTableBody">
+                    <tr><td colspan="14" class="fvm-empty">Open Flywire vs Market to load comparison data.</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="fvm-footer-row">
+            <span id="fvmRowsMeta">—</span>
+            <span>Lower rate = lower indicative INR cost for the same foreign-currency amount.</span>
+        </div>
+
+        <div class="fvm-reference" style="margin-top:10px">
+            <strong>Reference:</strong>
+            Flywire shows the effective rate calculated from the captured INR quote for the selected denomination.
+            Bank rates are outward remittance / TT selling rates from the existing Project FLY bank-rate feed.
+            Market rate is a reference rate and is not an executable customer rate. Final transaction pricing,
+            taxes and charges may differ.
+            <div id="fvmMarketSource" style="margin-top:6px"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>Project FLY — Flywire vs Market</span>
+        <span id="fvmFooterTime"></span>
+    </footer>
+
+</section>
+
+</main>
+
+
+</div>
+<!-- PF-APP-END -->
+<div id="pfRoot"></div>
+
+
+
+<script id="pf-app">
+
+
+/* =========================================
+   FIXED SETTINGS — FY 2026-27
+========================================= */
+
+
+const TCS_THRESHOLD = 1000000;
+
+const TCS_RATE = 2;
+
+
+
+/* =========================================
+   READ FORMATTED NUMBER
+========================================= */
+
+
+function getNumericValue(id) {
+
+
+    const value =
+
+        document
+        .getElementById(id)
+        .value;
+
+
+    const cleaned =
+
+        String(value)
+
+        .replace(
+
+            /[^0-9]/g,
+
+            ""
+
+        );
+
+
+    return Number(cleaned) || 0;
+
+}
+
+
+
+/* =========================================
+   INDIAN NUMBER FORMAT
+========================================= */
+
+
+function formatIndianNumber(number) {
+
+
+    number =
+
+        Math.max(
+
+            0,
+
+            Math.round(number)
+
+        );
+
+
+    return number
+
+        .toLocaleString(
+
+            "en-IN"
+
+        );
+
+}
+
+
+
+/* =========================================
+   INR FORMAT
+========================================= */
+
+
+function formatINR(number) {
+
+
+    return "₹" +
+
+        formatIndianNumber(
+
+            number
+
+        );
+
+}
+
+
+
+/* =========================================
+   FORMAT USER INPUT
+========================================= */
+
+
+function formatInputField(element) {
+
+
+    const cleaned =
+
+        element
+        .value
+
+        .replace(
+
+            /[^0-9]/g,
+
+            ""
+
+        );
+
+
+    if (
+
+        cleaned === ""
+
+    ) {
+
+
+        element.value = "0";
+
+
+        return;
+
+    }
+
+
+    const number =
+
+        Number(cleaned);
+
+
+    element.value =
+
+        formatIndianNumber(
+
+            number
+
+        );
+
+}
+
+
+
+/* =========================================
+   CALCULATE TCS
+========================================= */
+
+
+function calculateTCS() {
+
+
+    const previous =
+
+        getNumericValue(
+
+            "previous"
+
+        );
+
+
+    const current =
+
+        getNumericValue(
+
+            "current"
+
+        );
+
+
+    const loan =
+
+        getNumericValue(
+
+            "loan"
+
+        );
+
+
+    const validation =
+
+        document
+
+        .getElementById(
+
+            "validation"
+
+        );
+
+
+
+    /* -------------------------
+       AUTO CALCULATE MARGIN
+    ------------------------- */
+
+
+    let margin =
+
+        current - loan;
+
+
+
+    /* -------------------------
+       VALIDATION
+    ------------------------- */
+
+
+    if (
+
+        loan > current
+
+    ) {
+
+
+        margin = 0;
+
+
+        validation
+
+        .style
+
+        .display =
+
+            "block";
+
+
+    }
+
+
+    else {
+
+
+        validation
+
+        .style
+
+        .display =
+
+            "none";
+
+
+    }
+
+
+
+    document
+
+    .getElementById(
+
+        "margin"
+
+    )
+
+    .value =
+
+        formatINR(
+
+            margin
+
+        ).replace(/^₹\s*/, "");
+
+
+
+    /* -------------------------
+       REMAINING TCS-FREE LIMIT
+    ------------------------- */
+
+
+    const balanceThreshold =
+
+        Math.max(
+
+            0,
+
+            TCS_THRESHOLD -
+
+            previous
+
+        );
+
+
+
+    /* -------------------------
+       SBI PROPORTIONAL
+       ALLOCATION
+    ------------------------- */
+
+
+    let allocation = 0;
+
+
+    if (
+
+        current > 0
+
+    ) {
+
+
+        allocation =
+
+            balanceThreshold /
+
+            current;
+
+
+    }
+
+
+
+    /* Allocation cannot exceed 100% */
+
+
+    allocation =
+
+        Math.min(
+
+            1,
+
+            Math.max(
+
+                0,
+
+                allocation
+
+            )
+
+        );
+
+
+
+    /* -------------------------
+       TCS-FREE MARGIN
+    ------------------------- */
+
+
+    const tcsFreeMargin =
+
+        margin *
+
+        allocation;
+
+
+
+    /* -------------------------
+       TAXABLE MARGIN
+    ------------------------- */
+
+
+    const taxableMargin =
+
+        Math.max(
+
+            0,
+
+            margin -
+
+            tcsFreeMargin
+
+        );
+
+
+
+    /* -------------------------
+       TCS @ 2%
+    ------------------------- */
+
+
+    const tcs =
+
+        taxableMargin *
+
+        (
+
+            TCS_RATE /
+
+            100
+
+        );
+
+
+
+    /* =================================
+       DISPLAY RESULTS
+    ================================= */
+
+
+    document
+
+    .getElementById(
+
+        "mainTCS"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            tcs
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultPrevious"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            previous
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultBalance"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            balanceThreshold
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultCurrent"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            current
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultLoan"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            loan
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultMargin"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            margin
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultAllocation"
+
+    )
+
+    .textContent =
+
+        (
+
+            allocation *
+
+            100
+
+        )
+
+        .toFixed(2)
+
+        + "%";
+
+
+
+    document
+
+    .getElementById(
+
+        "resultFree"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            tcsFreeMargin
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultTaxable"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            taxableMargin
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "resultTCS"
+
+    )
+
+    .textContent =
+
+        formatINR(
+
+            tcs
+
+        );
+
+}
+
+
+
+/* =========================================
+   AUTO FORMAT + AUTO CALCULATE
+========================================= */
+
+
+[
+
+    "previous",
+
+    "current",
+
+    "loan"
+
+]
+
+.forEach(
+
+    function(id) {
+
+
+        const element =
+
+            document
+
+            .getElementById(id);
+
+
+
+        element
+
+        .addEventListener(
+
+            "input",
+
+            function() {
+
+
+                formatInputField(
+
+                    element
+
+                );
+
+
+                calculateTCS();
+
+            }
+
+        );
+
+
+    }
+
+);
+
+
+
+/* =========================================
+   RESET CALCULATOR
+========================================= */
+
+
+function resetCalculator() {
+
+
+    document
+
+    .getElementById(
+
+        "previous"
+
+    )
+
+    .value =
+
+        "0";
+
+
+
+    document
+
+    .getElementById(
+
+        "current"
+
+    )
+
+    .value =
+
+        "0";
+
+
+
+    document
+
+    .getElementById(
+
+        "loan"
+
+    )
+
+    .value =
+
+        "0";
+
+
+
+    document
+
+    .getElementById(
+
+        "validation"
+
+    )
+
+    .style
+
+    .display =
+
+        "none";
+
+
+
+    calculateTCS();
+
+}
+
+
+
+/* =========================================
+   DOWNLOAD ESTIMATION
+========================================= */
+
+
+function downloadEstimation() {
+
+
+    const previous =
+
+        document
+
+        .getElementById(
+
+            "resultPrevious"
+
+        )
+
+        .textContent;
+
+
+
+    const balance =
+
+        document
+
+        .getElementById(
+
+            "resultBalance"
+
+        )
+
+        .textContent;
+
+
+
+    const current =
+
+        document
+
+        .getElementById(
+
+            "resultCurrent"
+
+        )
+
+        .textContent;
+
+
+
+    const loan =
+
+        document
+
+        .getElementById(
+
+            "resultLoan"
+
+        )
+
+        .textContent;
+
+
+
+    const margin =
+
+        document
+
+        .getElementById(
+
+            "resultMargin"
+
+        )
+
+        .textContent;
+
+
+
+    const allocation =
+
+        document
+
+        .getElementById(
+
+            "resultAllocation"
+
+        )
+
+        .textContent;
+
+
+
+    const tcsFreeMargin =
+
+        document
+
+        .getElementById(
+
+            "resultFree"
+
+        )
+
+        .textContent;
+
+
+
+    const taxableMargin =
+
+        document
+
+        .getElementById(
+
+            "resultTaxable"
+
+        )
+
+        .textContent;
+
+
+
+    const tcs =
+
+        document
+
+        .getElementById(
+
+            "resultTCS"
+
+        )
+
+        .textContent;
+
+
+
+    const now =
+
+        new Date();
+
+
+
+    const generatedAt =
+
+        now
+
+        .toLocaleString(
+
+            "en-IN",
+
+            {
+
+                timeZone:
+
+                    "Asia/Kolkata",
+
+                day:
+
+                    "2-digit",
+
+                month:
+
+                    "short",
+
+                year:
+
+                    "numeric",
+
+                hour:
+
+                    "2-digit",
+
+                minute:
+
+                    "2-digit",
+
+                second:
+
+                    "2-digit",
+
+                hour12:
+
+                    true
+
+            }
+
+        );
+
+
+
+    const estimation =
+
+`SBI TCS ESTIMATION
+================================
+
+Financial Year: FY 2026–27
+TCS Rate: 2%
+TCS-Free Threshold: ₹10,00,000
+
+
+PAYMENT DETAILS
+--------------------------------
+
+Previous Remittances:
+${previous}
+
+Balance TCS-Free Threshold:
+${balance}
+
+Current Payment:
+${current}
+
+Education Loan Component:
+${loan}
+
+Margin / Own Funds:
+${margin}
+
+
+CALCULATION
+--------------------------------
+
+Threshold Allocation:
+${allocation}
+
+TCS-Free Margin Portion:
+${tcsFreeMargin}
+
+Taxable Margin Portion:
+${taxableMargin}
+
+
+ESTIMATED TCS
+--------------------------------
+
+${tcs}
+
+
+Generated:
+${generatedAt} IST
+
+
+IMPORTANT
+--------------------------------
+
+This calculation is for estimation/reference only.
+
+The final TCS may vary depending on the individual case
+and SBI's actual calculation.
+
+Use this as a benchmark to understand the expected TCS
+amount and not as confirmation of the final amount
+charged by SBI.
+`;
+
+
+
+    const blob =
+
+        new Blob(
+
+            [estimation],
+
+            {
+
+                type:
+
+                    "text/plain;charset=utf-8"
+
+            }
+
+        );
+
+
+
+    const url =
+
+        URL
+
+        .createObjectURL(
+
+            blob
+
+        );
+
+
+
+    const link =
+
+        document
+
+        .createElement(
+
+            "a"
+
+        );
+
+
+
+    const dateForFile =
+
+        now
+
+        .toLocaleDateString(
+
+            "en-CA",
+
+            {
+
+                timeZone:
+
+                    "Asia/Kolkata"
+
+            }
+
+        );
+
+
+
+    link.href =
+
+        url;
+
+
+
+    link.download =
+
+        "SBI-TCS-Estimation-" +
+
+        dateForFile +
+
+        ".txt";
+
+
+
+    document
+
+    .body
+
+    .appendChild(
+
+        link
+
+    );
+
+
+
+    link.click();
+
+
+
+    document
+
+    .body
+
+    .removeChild(
+
+        link
+
+    );
+
+
+
+    URL
+
+    .revokeObjectURL(
+
+        url
+
+    );
+
+}
+
+
+
+/* =========================================
+   LIVE INDIA DATE + TIME
+========================================= */
+
+
+function updateDateTime() {
+
+
+    const now =
+
+        new Date();
+
+
+
+    const date =
+
+        now
+
+        .toLocaleDateString(
+
+            "en-IN",
+
+            {
+
+                day:
+
+                    "2-digit",
+
+                month:
+
+                    "short",
+
+                year:
+
+                    "numeric",
+
+                timeZone:
+
+                    "Asia/Kolkata"
+
+            }
+
+        );
+
+
+
+    const time =
+
+        now
+
+        .toLocaleTimeString(
+
+            "en-IN",
+
+            {
+
+                hour:
+
+                    "2-digit",
+
+                minute:
+
+                    "2-digit",
+
+                second:
+
+                    "2-digit",
+
+                hour12:
+
+                    true,
+
+                timeZone:
+
+                    "Asia/Kolkata"
+
+            }
+
+        );
+
+
+
+    document
+
+    .getElementById(
+
+        "dateTime"
+
+    )
+
+    .textContent =
+
+        date +
+
+        " | " +
+
+        time +
+
+        " IST";
+
+}
+
+
+
+/* =========================================
+   START PAGE
+========================================= */
+
+
+resetCalculator();
+
+
+updateDateTime();
+
+
+setInterval(
+
+    updateDateTime,
+
+    1000
+
+);
+
+
+
+
+/* =========================================
+   TOOL NAVIGATION
+========================================= */
+
+let fxLatestData = null;
+let fxHistoryData = [];
+let fxHistoryLoaded = false;
+
+function showTool(tool, options = {}) {
+    const tcsPage = document.getElementById("tcsPage");
+    const fxPage = document.getElementById("fxPage");
+    const fvmPage = document.getElementById("fvmPage");
+    const overviewPage = document.getElementById("overviewPage");
+    const navOverview = document.getElementById("navOverview");
+
+    const navTcs = document.getElementById("navTcs");
+    const navFx = document.getElementById("navFx");
+    const navFvm = document.getElementById("navFvm");
+
+    const allowed = ["overview", "tcs", "fx", "fvm"];
+    const selectedTool = allowed.includes(tool) ? tool : "tcs";
+
+    [tcsPage, fxPage, fvmPage, overviewPage].forEach(page => {
+        if (page) page.classList.remove("active");
+    });
+
+    [navTcs, navFx, navFvm, navOverview].forEach(nav => {
+        if (nav) nav.classList.remove("active");
+    });
+
+    if (selectedTool === "overview") {
+        overviewPage.classList.add("active");
+        navOverview.classList.add("active");
+        loadOverview();
+    }
+
+    else if (selectedTool === "fx") {
+        fxPage.classList.add("active");
+        navFx.classList.add("active");
+
+        if (!fxLatestData) loadFxRates();
+        if (!fxHistoryLoaded) loadFxHistory();
+    }
+
+    else if (selectedTool === "fvm") {
+        fvmPage.classList.add("active");
+        navFvm.classList.add("active");
+
+        if (!fvmBankData || !fvmFlywireData) {
+            loadFvmData();
+        } else {
+            renderFvmTable();
+        }
+    }
+
+    else {
+        tcsPage.classList.add("active");
+        navTcs.classList.add("active");
+    }
+
+    try {
+        localStorage.setItem("projectFlyActiveTool", selectedTool);
+    } catch (error) {}
+
+    if (!options.skipHash) {
+        const nextHash =
+            selectedTool === "overview" ? "#overview" :
+            selectedTool === "fx" ? "#fx" :
+            selectedTool === "fvm" ? "#flywire-vs-market" :
+            "#tcs";
+
+        if (window.location.hash !== nextHash) {
+            history.replaceState(null, "", nextHash);
+        }
+    }
+}
+
+/* =========================================
+   FX HELPERS
+========================================= */
+
+function fxNumber(value, decimals = 2) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "—";
+    return n.toLocaleString("en-IN", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+    });
+}
+
+function fxINR(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "—";
+    return (n < 0 && Math.round(n) !== 0 ? "−" : "") + "₹" + Math.abs(Math.round(n)).toLocaleString("en-IN");
+}
+
+function getFxAmount() {
+    const raw = document.getElementById("fxAmount").value.replace(/[^0-9]/g, "");
+    return Number(raw) || 0;
+}
+
+function formatFxAmountInput() {
+    const el = document.getElementById("fxAmount");
+    const clean = el.value.replace(/[^0-9]/g, "");
+    el.value = (Number(clean) || 0).toLocaleString("en-IN");
+}
+
+function setFxAmount(value) {
+    document.getElementById("fxAmount").value = Number(value).toLocaleString("en-IN");
+    renderFxComparison();
+}
+
+function formatFxDateTime(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }) + " IST";
+}
+
+function bankSourceUpdated(record) {
+    const date = record.source_date || "—";
+    const time = record.source_time || "";
+    return time ? `${date} ${time}` : date;
+}
+
+function markupClass(value) {
+    const v = Number(value);
+    if (!Number.isFinite(v)) return "";
+    if (v <= 1) return "fx-markup-low";
+    if (v <= 2) return "fx-markup-mid";
+    return "fx-markup-high";
+}
+
+/* =========================================
+   LOAD CURRENT FX DATA
+========================================= */
+
+let fxFlywireData = null;
+
+async function loadFxRates() {
+    const status = document.getElementById("fxStatus");
+    try {
+        const stamp = Date.now();
+        const [response, fwResponse] = await Promise.all([
+            fetch("data/latest.json?ts=" + stamp, { cache: "no-store" }),
+            fetch("data/flywire_latest.json?ts=" + stamp, { cache: "no-store" }).catch(() => null)
+        ]);
+        if (!response.ok) throw new Error("latest.json returned HTTP " + response.status);
+        fxLatestData = await response.json();
+        try { fxFlywireData = fwResponse && fwResponse.ok ? await fwResponse.json() : null; } catch (e) { fxFlywireData = null; }
+        status.textContent = "● Updated " + formatFxDateTime(fxLatestData.updated_at);
+        status.style.color = "var(--green)";
+        document.getElementById("fxLastUpdated").textContent = formatFxDateTime(fxLatestData.updated_at);
+        renderFxComparison();
+    } catch (error) {
+        console.error(error);
+        status.textContent = "● Rate data unavailable";
+        status.style.color = "var(--red)";
+        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="9" class="fx-empty">Could not load data/latest.json. Run the FX workflow and refresh this page.</td></tr>';
+    }
+}
+
+/* Describes where the market reference came from and how fresh it is. */
+function marketRefInfo(data) {
+    const ref = data && data.market_reference;
+    if (!ref) return { text: "Market reference unavailable.", warn: true };
+    const source = ref.source || "reference feed";
+    const fallback = ref.is_fallback === true || /fallback/i.test(source);
+    let when = "";
+    let ageHours = null;
+    if (ref.source_timestamp) {
+        const d = new Date(ref.source_timestamp);
+        if (!Number.isNaN(d.getTime())) {
+            when = " as of " + formatFxDateTime(d.toISOString());
+            ageHours = (Date.now() - d.getTime()) / 36e5;
+        }
+    }
+    const old = ageHours !== null && ageHours > 6;
+    let text = `${source}${when}`;
+    if (fallback) text += ". Live source was unavailable, so this is a once-a-day figure and may be hours out of date";
+    else if (old) text += ". This quote is more than 6 hours old (markets may be closed)";
+    return { text, warn: fallback || old };
+}
+
+/* Flywire quote for the selected currency/amount (exact tracked amount, else nearest). */
+function fxFlywireFor(currency, amount) {
+    const quotes = fxFlywireData && fxFlywireData.quotes && fxFlywireData.quotes[currency];
+    if (!quotes) return null;
+    const amounts = Object.keys(quotes).map(Number).filter(n => Number.isFinite(n)).sort((x, y) => x - y);
+    if (!amounts.length) return null;
+    const target = amount > 0 ? amount : amounts[0];
+    const used = amounts.reduce((best, n) => Math.abs(n - target) < Math.abs(best - target) ? n : best, amounts[0]);
+    const q = quotes[String(used)];
+    const rate = q ? Number(q.effective_rate) : NaN;
+    if (!Number.isFinite(rate)) return null;
+    return { rate, usedAmount: used, exact: used === amount, timestamp: q.timestamp, status: q.status };
+}
+
+function fxDiffHtml(rate, best) {
+    const d = rate - best;
+    const pct = best ? (d / best) * 100 : 0;
+    if (Math.abs(d) < 0.00005) return '<span class="fx-diff-good">Best</span>';
+    const sign = d > 0 ? "+" : "−";
+    const cls = pct <= 0.5 ? "fx-diff-good" : pct <= 1.5 ? "fx-diff-mid" : "fx-diff-bad";
+    return `<span class="${cls}">${sign}₹${fxNumber(Math.abs(d), 4)} (${sign}${fxNumber(Math.abs(pct), 2)}%)</span>`;
+}
+
+/* Compact date/time for table cells, e.g. "07 Dec, 1:38 pm". */
+function fxShortTime(value) {
+    if (!value) return "—";
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return String(value);
+    return d.toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+}
+
+let fxLastSummary = "";
+
+function pfLogo(n){const m={"Union Bank of India":["U","ubi"],"Punjab National Bank":["P","pnb"],"Canara Bank":["C","canara"],"Bank of Baroda":["B","bob"],"SBI":["●","sbi"],"ICICI Bank":["i","icici"],"IndusInd Bank":["I","indus"],"Axis Bank":["A","axis"],"HDFC Bank":["H","hdfc"],"Deutsche Bank India":["D","db"]};const x=m[n]||[n[0],"x"];return `<i class="pf-blogo ${x[1]}">${x[0]}</i>`;}
+
+function pfDisplayStatus(record) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(new Date());
+
+    const values = {};
+    parts.forEach(part => values[part.type] = part.value);
+    const today = `${values.year}-${values.month}-${values.day}`;
+
+    const sourceDate = String(record.source_date || record.date || "")
+        .trim()
+        .slice(0, 10);
+
+    if (!sourceDate) return "Unavailable";
+    return sourceDate === today ? "Current" : "Stale";
+}
+
+function renderFxComparison() {
+    if (!fxLatestData) return;
+
+    const currency = document.getElementById("fxCurrency").value;
+    const amount = getFxAmount();
+    document.getElementById("fxAmountCode").textContent = currency;
+
+    const isCurrent = r => pfDisplayStatus(r) === "Current";
+    const records = (fxLatestData.rates || [])
+        .filter(r => r.currency === currency && Number.isFinite(Number(r.bank_rate)))
+        .sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
+
+    const market = Number(fxLatestData.market_reference?.rates?.[currency]);
+    const hasMarket = Number.isFinite(market) && market > 0;
+    const info = marketRefInfo(fxLatestData);
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const vsMarket = rate => hasMarket ? (rate / market - 1) * 100 : NaN;
+    const vsMarketHtml = rate => {
+        const v = vsMarket(rate);
+        if (!Number.isFinite(v)) return "—";
+        const cls = v <= 0.5 ? "fx-diff-good" : v <= 1.5 ? "fx-diff-mid" : "fx-diff-bad";
+        return `<span class="${cls}">${ovPct(v)}</span>`;
+    };
+
+    /* market card */
+    set("fxMarketRate", hasMarket ? "₹" + fxNumber(market, 4) : "—");
+    const mNote = document.getElementById("fxMarketSource");
+    if (mNote) {
+        mNote.textContent = hasMarket ? info.text : "Market rate unavailable";
+        mNote.style.color = info.warn ? "#a05a00" : "";
+        mNote.style.fontWeight = info.warn ? "650" : "";
+    }
+
+    const alertBox = document.getElementById("fxAlert");
+    if (!records.length) {
+        ["fxFlywireRate", "fxFlywireNote", "fxBestRate", "fxPotentialSaving"].forEach(id => set(id, "—"));
+        set("fxBestBank", "No bank rate available");
+        alertBox.style.display = "none";
+        document.getElementById("fxTableBody").innerHTML = '<tr><td colspan="9" class="fx-empty">No bank rates are available for this currency.</td></tr>';
+        return;
+    }
+
+    /* "best" only considers banks whose rate is from today, so a stale quote never wins */
+    const fresh = records.filter(isCurrent);
+    const pool = fresh.length ? fresh : records;
+    const best = pool[0];
+    const costliest = pool[pool.length - 1];
+    const bestRate = Number(best.bank_rate);
+    const pinr = document.getElementById("pfInr");
+    if (pinr) pinr.textContent = amount > 0 ? fxINR(amount * bestRate) : "₹0.00";
+
+    set("fxBestRate", "₹" + fxNumber(bestRate, 4));
+    set("fxBestBank", `${best.bank}${fresh.length ? "" : " (stale)"}${hasMarket ? " · " + ovPct(vsMarket(bestRate)) + " vs market" : ""}`);
+    set("fxPotentialSaving", amount > 0 ? fxINR(amount * (Number(costliest.bank_rate) - bestRate)) : "Enter amount");
+    set("fxSpreadNote", amount > 0 ? `${best.bank} vs ${costliest.bank}` : "on the amount entered");
+
+    const staleBanks = records.filter(r => !isCurrent(r)).map(r => r.bank);
+    if (staleBanks.length) {
+        alertBox.style.display = "block";
+        alertBox.textContent = `⚠ ${staleBanks.length} bank rate(s) are not from today (${staleBanks.join(", ")}). They are greyed out and excluded from "Best".`;
+    } else { alertBox.style.display = "none"; }
+
+    /* Flywire */
+    const fw = fxFlywireFor(currency, amount);
+    if (fw) {
+        set("fxFlywireRate", "₹" + fxNumber(fw.rate, 4));
+        set("fxFlywireNote", `${hasMarket ? ovPct(vsMarket(fw.rate)) + " vs market · " : ""}${ovPct((fw.rate / bestRate - 1) * 100)} vs best bank`);
+    } else {
+        set("fxFlywireRate", "—");
+        set("fxFlywireNote", currency === "AED" ? "Flywire quote not tracked for AED" : "No Flywire quote available");
+    }
+
+    /* rows */
+    const money = (rate, withExtra) => amount > 0 ? fxINR(amount * rate) : "₹0";
+    const marketRow = hasMarket ? `
+        <tr class="mk-row">
+            <td><span class="fx-rank">◎</span></td>
+            <td><div class="pf-bankcell"><i class="pf-blogo mk">M</i><span class="fx-bank-name">Market rate<span class="fx-tag fx-tag-grey">reference</span></span></div></td>
+            <td><span class="fx-rate">₹${fxNumber(market, 4)}</span></td>
+            <td>—</td>
+            <td>${fxDiffHtml(market, bestRate)}</td>
+            <td>${money(market)}</td>
+            <td>${amount > 0 ? fxINR(amount * (market - bestRate)) : "—"}</td>
+            <td>${fxLatestData.market_reference?.source_timestamp ? fxShortTime(fxLatestData.market_reference.source_timestamp) : "—"}</td>
+            <td><span class="${info.warn ? "fx-status-stale" : "fx-status-current"}">${info.warn ? "Delayed" : "Live"}</span></td>
+        </tr>` : "";
+
+    const fwRow = fw ? `
+        <tr class="fw-row">
+            <td><span class="fx-rank">★</span></td>
+            <td><div class="pf-bankcell"><i class="pf-blogo sbi">F</i><span class="fx-bank-name">Flywire<span class="fx-tag">live quote</span></span></div></td>
+            <td><span class="fx-rate">₹${fxNumber(fw.rate, 4)}</span></td>
+            <td>${vsMarketHtml(fw.rate)}</td>
+            <td>${fxDiffHtml(fw.rate, bestRate)}</td>
+            <td>${money(fw.rate)}</td>
+            <td>${amount > 0 ? fxINR(amount * (fw.rate - bestRate)) : "—"}</td>
+            <td>${fw.timestamp ? fxShortTime(fw.timestamp) : "—"}${fw.exact ? "" : " (for " + fw.usedAmount.toLocaleString("en-IN") + ")"}</td>
+            <td><span class="${fw.status === "current" ? "fx-status-current" : "fx-status-stale"}">${fw.status === "current" ? "Current" : "Stale"}</span></td>
+        </tr>` : "";
+
+    const bankRows = records.map((record, index) => {
+        const bankRate = Number(record.bank_rate);
+        const cur = isCurrent(record);
+        return `
+            <tr class="${record === best ? "best-row" : ""} ${cur ? "" : "stale-row"}">
+                <td><span class="fx-rank">${index + 1}</span></td>
+                <td><div class="pf-bankcell">${pfLogo(record.bank)}<span class="fx-bank-name">${record.bank}</span></div></td>
+                <td><span class="fx-rate">₹${fxNumber(bankRate, 4)}</span></td>
+                <td>${vsMarketHtml(bankRate)}</td>
+                <td>${fxDiffHtml(bankRate, bestRate)}</td>
+                <td>${money(bankRate)}</td>
+                <td>${amount > 0 ? fxINR(amount * (bankRate - bestRate)) : "—"}</td>
+                <td>${bankSourceUpdated(record)}</td>
+                <td><span class="${cur ? "fx-status-current" : "fx-status-stale"}">${cur ? "Current" : "Stale"}</span></td>
+            </tr>`;
+    }).join("");
+
+    document.getElementById("fxTableBody").innerHTML = marketRow + fwRow + bankRows;
+
+    /* text for Slack / email */
+    const lines = [`FX comparison: ${amount > 0 ? amount.toLocaleString("en-IN") + " " : ""}${currency} (as of ${formatFxDateTime(fxLatestData.updated_at)})`];
+    if (hasMarket) lines.push(`Market rate: ₹${fxNumber(market, 4)}`);
+    if (fw) lines.push(`Flywire: ₹${fxNumber(fw.rate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * fw.rate)}` : "") + (hasMarket ? ` (${ovPct(vsMarket(fw.rate))} vs market` : " (") + `${hasMarket ? ", " : ""}${ovPct((fw.rate / bestRate - 1) * 100)} vs best bank)`);
+    lines.push(`Best bank: ${best.bank} @ ₹${fxNumber(bestRate, 4)}` + (amount > 0 ? ` = ${fxINR(amount * bestRate)}` : "") + (hasMarket ? ` (${ovPct(vsMarket(bestRate))} vs market)` : ""));
+    lines.push("Ranking (cheapest first): " + pool.map(r => `${r.bank} ₹${fxNumber(r.bank_rate, 4)}`).join(" > "));
+    if (staleBanks.length) lines.push("Stale (excluded): " + staleBanks.join(", "));
+    fxLastSummary = lines.join("\n");
+}
+
+async function copyFxSummary() {
+    const btn = document.getElementById("fxCopyBtn");
+    if (!fxLastSummary) return;
+    try {
+        await navigator.clipboard.writeText(fxLastSummary);
+        btn.textContent = "✓ Copied";
+    } catch (e) {
+        window.prompt("Copy this summary:", fxLastSummary);
+    }
+    setTimeout(() => { btn.textContent = "⧉ Copy Summary"; }, 1800);
+}
+
+/* =========================================
+   DOWNLOAD CURRENT COMPARISON
+========================================= */
+
+function csvEscape(value) {
+    const text = String(value ?? "");
+    if (/[",\n]/.test(text)) return '"' + text.replace(/"/g, '""') + '"';
+    return text;
+}
+
+function triggerCsvDownload(filename, rows) {
+    const csv = rows.map(row => row.map(csvEscape).join(",")).join("\n");
+    const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+
+function downloadCurrentFxComparison() {
+    if (!fxLatestData) return;
+    const currency = document.getElementById("fxCurrency").value;
+    const amount = getFxAmount();
+    const records = (fxLatestData.rates || [])
+        .filter(r => r.currency === currency)
+        .sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
+
+    const market = Number(fxLatestData.market_reference?.rates?.[currency]);
+    const hasMarket = Number.isFinite(market) && market > 0;
+    const best = Number(records.find(r => pfDisplayStatus(r) === "Current")?.bank_rate ?? records[0]?.bank_rate);
+    const pct = rate => hasMarket ? ((rate / market - 1) * 100).toFixed(4) : "";
+    const rows = [[
+        "Rank", "Name", "Currency", "Foreign Amount", "Rate", "Markup % vs Market",
+        "Extra % vs Best Bank", "INR Cost", "Extra vs Best Bank (INR)", "Source Date", "Source Time", "Status"
+    ]];
+    if (hasMarket) rows.push(["Reference", "Market rate", currency, amount, market, "", ((market / best - 1) * 100).toFixed(4), amount * market, amount * (market - best), "", fxLatestData.market_reference.source_timestamp || "", "reference"]);
+    const fw = fxFlywireFor(currency, amount);
+    if (fw) rows.push(["Flywire", "Flywire (SBI loan route)", currency, amount, fw.rate, pct(fw.rate), ((fw.rate / best - 1) * 100).toFixed(4), amount * fw.rate, amount * (fw.rate - best), "", fw.timestamp || "", fw.status || ""]);
+
+    records.forEach((r, i) => {
+        const bankRate = Number(r.bank_rate);
+        rows.push([
+            i + 1, r.bank, currency, amount, bankRate, pct(bankRate),
+            ((bankRate / best - 1) * 100).toFixed(4), amount * bankRate, amount * (bankRate - best),
+            r.source_date || "", r.source_time || "", r.status || ""
+        ]);
+    });
+
+    const date = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    triggerCsvDownload(`FX-Comparison-${currency}-${date}.csv`, rows);
+}
+
+/* =========================================
+   HISTORY CSV
+========================================= */
+
+function parseCsv(text) {
+    const rows = [];
+    let row = [], field = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        const next = text[i + 1];
+        if (c === '"' && inQuotes && next === '"') { field += '"'; i++; }
+        else if (c === '"') inQuotes = !inQuotes;
+        else if (c === ',' && !inQuotes) { row.push(field); field = ""; }
+        else if ((c === '\n' || c === '\r') && !inQuotes) {
+            if (c === '\r' && next === '\n') i++;
+            row.push(field); field = "";
+            if (row.some(v => v !== "")) rows.push(row);
+            row = [];
+        } else field += c;
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => h.trim());
+    return rows.slice(1).map(values => {
+        const obj = {};
+        headers.forEach((h, idx) => obj[h] = values[idx] ?? "");
+        return obj;
+    });
+}
+
+async function loadFxHistory() {
+    try {
+        const response = await fetch("data/history.csv?ts=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("history.csv returned HTTP " + response.status);
+        const text = await response.text();
+        fxHistoryData = parseCsv(text);
+        fxHistoryLoaded = true;
+
+        const bankSelect = document.getElementById("historyBank");
+        const banks = [...new Set(fxHistoryData.map(r => r.bank).filter(Boolean))].sort();
+        bankSelect.innerHTML = '<option value="ALL">All Banks</option>' + banks.map(b => `<option value="${b}">${b}</option>`).join("");
+
+        const dates = fxHistoryData.map(r => r.source_date || r.date).filter(Boolean).sort();
+        if (dates.length) {
+            document.getElementById("historyFrom").value = dates[0];
+            document.getElementById("historyTo").value = dates[dates.length - 1];
+        }
+        renderFxHistory();
+    } catch (error) {
+        console.error(error);
+        document.getElementById("historyMeta").textContent = "Historical data could not be loaded.";
+        document.getElementById("historyTableBody").innerHTML = '<tr><td colspan="8" class="fx-empty">Could not load data/history.csv.</td></tr>';
+    }
+}
+
+function filteredFxHistory() {
+    const from = document.getElementById("historyFrom").value;
+    const to = document.getElementById("historyTo").value;
+    const bank = document.getElementById("historyBank").value;
+    const currency = document.getElementById("historyCurrency").value;
+
+    return fxHistoryData.filter(r => {
+        const date = r.source_date || r.date || "";
+        if (from && date < from) return false;
+        if (to && date > to) return false;
+        if (bank !== "ALL" && r.bank !== bank) return false;
+        if (currency !== "ALL" && r.currency !== currency) return false;
+        return true;
+    }).sort((a, b) => {
+        const d = (b.source_date || b.date || "").localeCompare(a.source_date || a.date || "");
+        if (d !== 0) return d;
+        return String(a.bank).localeCompare(String(b.bank));
+    });
+}
+
+function renderFxHistory() {
+    if (!fxHistoryLoaded) return;
+    const rows = filteredFxHistory();
+    document.getElementById("historyMeta").textContent = `${rows.length.toLocaleString("en-IN")} historical observations shown.`;
+
+    const displayRows = rows.slice(0, 500);
+    document.getElementById("historyTableBody").innerHTML = displayRows.length
+        ? displayRows.map(r => `
+            <tr>
+                <td>${r.source_date || r.date || '—'}</td>
+                <td><span class="fx-bank-name">${r.bank || '—'}</span></td>
+                <td>${r.currency || '—'}</td>
+                <td>${r.bank_rate ? '₹' + fxNumber(r.bank_rate, 4) : '—'}</td>
+                <td>${r.market_rate ? '₹' + fxNumber(r.market_rate, 4) : '—'}</td>
+                <td class="${markupClass(r.markup_percent)}">${r.markup_percent ? fxNumber(r.markup_percent, 2) + '%' : '—'}</td>
+                <td>${r.source_time || '—'}</td>
+                <td><span class="${r.status === 'current' ? 'fx-status-current' : 'fx-status-stale'}">${r.status || '—'}</span></td>
+            </tr>`).join("")
+        : '<tr><td colspan="8" class="fx-empty">No historical observations match these filters.</td></tr>';
+}
+
+function downloadFxHistory() {
+    if (!fxHistoryLoaded) return;
+    const rows = filteredFxHistory();
+    if (!rows.length) return;
+    const headers = [
+        "source_date", "source_time", "bank", "currency", "bank_rate", "market_rate",
+        "markup_percent", "rate_type", "source_url", "fetched_at", "status"
+    ];
+    const csvRows = [headers];
+    rows.forEach(r => csvRows.push(headers.map(h => r[h] ?? "")));
+    const date = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+    triggerCsvDownload(`FX-History-${date}.csv`, csvRows);
+}
+
+/* =========================================
+   FX EVENTS + CLOCK
+========================================= */
+
+document.getElementById("fxAmount").addEventListener("input", function() {
+    formatFxAmountInput();
+    renderFxComparison();
+});
+
+function updateFxFooterTime() {
+    const target = document.getElementById("fxFooterTime");
+    if (!target) return;
+    const now = new Date();
+    target.textContent = now.toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+    }) + " IST";
+}
+
+updateFxFooterTime();
+setInterval(updateFxFooterTime, 1000);
+
+
+/* =========================================
+   RESTORE ACTIVE TOOL AFTER REFRESH
+========================================= */
+
+
+/* =========================================
+   FLYWIRE VS MARKET
+========================================= */
+
+let fvmBankData = null;
+let fvmFlywireData = null;
+
+const FVM_CURRENCIES = ["USD", "GBP", "CAD", "EUR", "AUD", "NZD", "SGD"];
+const FVM_AMOUNTS = [5000, 10000, 15000, 20000, 25000, 30000];
+
+const FVM_FLAGS = {
+    USD: "🇺🇸",
+    GBP: "🇬🇧",
+    CAD: "🇨🇦",
+    EUR: "🇪🇺",
+    AUD: "🇦🇺",
+    NZD: "🇳🇿",
+    SGD: "🇸🇬"
+};
+
+const FVM_BANKS = [
+    { key: "Punjab National Bank", label: "Punjab National Bank" },
+    { key: "Union Bank of India", label: "Union Bank of India" },
+    { key: "Canara Bank", label: "Canara Bank" },
+    { key: "Bank of Baroda", label: "Bank of Baroda" },
+    { key: "SBI", label: "SBI" },
+    { key: "ICICI Bank", label: "ICICI Bank" },
+    { key: "IndusInd Bank", label: "IndusInd Bank" },
+    { key: "Deutsche Bank India", label: "Deutsche Bank India" },
+    { key: "Axis Bank", label: "Axis Bank" },
+    { key: "HDFC Bank", label: "HDFC Bank" }
+];
+
+function fvmFormatRate(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "—";
+    return "₹" + n.toLocaleString("en-IN", {
+        minimumFractionDigits: 4,
+        maximumFractionDigits: 4
+    });
+}
+
+function fvmFormatAmount(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "—";
+    return n.toLocaleString("en-IN");
+}
+
+function fvmMarkup(rate, market) {
+    const r = Number(rate);
+    const m = Number(market);
+    if (!Number.isFinite(r) || !Number.isFinite(m) || m === 0) return null;
+    return ((r - m) / m) * 100;
+}
+
+function fvmMarkupClass(value) {
+    const v = Number(value);
+    if (!Number.isFinite(v)) return "";
+    if (v <= 1) return "good";
+    if (v <= 2) return "mid";
+    return "high";
+}
+
+function fvmMarkupHtml(rate, market) {
+    const markup = fvmMarkup(rate, market);
+    if (!Number.isFinite(markup)) return '<span class="fvm-markup">—</span>';
+
+    return `<span class="fvm-markup ${fvmMarkupClass(markup)}">${markup.toFixed(2)}%</span>`;
+}
+
+function fvmMarketRate(currency) {
+    const fromReference = Number(
+        fvmBankData?.market_reference?.rates?.[currency]
+    );
+
+    if (Number.isFinite(fromReference)) return fromReference;
+
+    const record = (fvmBankData?.rates || []).find(
+        r => r.currency === currency && Number.isFinite(Number(r.market_rate))
+    );
+
+    return record ? Number(record.market_rate) : NaN;
+}
+
+function fvmBankRate(bankName, currency) {
+    const records = fvmBankData?.rates || [];
+
+    const exact = records.find(
+        r => r.currency === currency &&
+             String(r.bank || "").trim().toLowerCase() === bankName.toLowerCase()
+    );
+
+    if (exact) return Number(exact.bank_rate);
+
+    const fuzzy = records.find(
+        r => r.currency === currency &&
+             String(r.bank || "").toLowerCase().includes(bankName.toLowerCase())
+    );
+
+    return fuzzy ? Number(fuzzy.bank_rate) : NaN;
+}
+
+function fvmFlywireRecord(currency, amount) {
+    const quotes = fvmFlywireData?.quotes?.[currency];
+    if (!quotes) return null;
+
+    return quotes[String(amount)] || quotes[amount] || null;
+}
+
+function fvmFlywireRate(currency, amount) {
+    const record = fvmFlywireRecord(currency, amount);
+    return record ? Number(record.effective_rate) : NaN;
+}
+
+function fvmCell(rate, market, isFlywire, isBest) {
+    if (!Number.isFinite(rate)) {
+        return `<td class="${isFlywire ? "fvm-flywire-cell" : ""}"><span class="fvm-rate-main">—</span><span class="fvm-markup">—</span></td>`;
+    }
+
+    const classes = [
+        isFlywire ? "fvm-flywire-cell" : "",
+        isBest ? "fvm-best-cell" : ""
+    ].filter(Boolean).join(" ");
+
+    return `
+        <td class="${classes}">
+            <span class="fvm-rate-main">${fvmFormatRate(rate)}</span>
+            ${fvmMarkupHtml(rate, market)}
+            ${isBest ? '<span class="fvm-best-tag">Best</span>' : ""}
+        </td>
+    `;
+}
+
+async function loadFvmData(force = false) {
+    const status = document.getElementById("fvmStatus");
+
+    if (status) {
+        status.textContent = "● Loading data...";
+        status.style.color = "var(--blue)";
+    }
+
+    try {
+        const stamp = Date.now();
+
+        const [bankResponse, flywireResponse] = await Promise.all([
+            fetch(`data/latest.json?ts=${stamp}`, { cache: "no-store" }),
+            fetch(`data/flywire_latest.json?ts=${stamp}`, { cache: "no-store" })
+        ]);
+
+        if (!bankResponse.ok) {
+            throw new Error("data/latest.json returned HTTP " + bankResponse.status);
+        }
+
+        if (!flywireResponse.ok) {
+            throw new Error("data/flywire_latest.json returned HTTP " + flywireResponse.status);
+        }
+
+        fvmBankData = await bankResponse.json();
+        fvmFlywireData = await flywireResponse.json();
+
+        const quoteCount = FVM_CURRENCIES.reduce((total, currency) => {
+            const quotes = fvmFlywireData?.quotes?.[currency] || {};
+            return total + Object.keys(quotes).length;
+        }, 0);
+
+        document.getElementById("fvmQuoteCount").textContent = `${quoteCount} / 42`;
+        document.getElementById("fvmQuoteNote").textContent =
+            quoteCount === 42 ? "100% captured" : `${quoteCount} Flywire quotes available`;
+
+        const latest = fvmFlywireData?.updated_at || fvmBankData?.updated_at;
+        document.getElementById("fvmLastRun").textContent = formatFxDateTime(latest);
+        document.getElementById("fvmUpdated").textContent =
+            "Last updated: " + formatFxDateTime(latest);
+
+        if (status) {
+            status.textContent = quoteCount ? "● Current data loaded" : "● Data loaded";
+            status.style.color = "var(--green)";
+        }
+
+        renderFvmTable();
+    }
+
+    catch (error) {
+        console.error("Flywire vs Market:", error);
+
+        if (status) {
+            status.textContent = "● Data unavailable";
+            status.style.color = "var(--red)";
+        }
+
+        document.getElementById("fvmTableBody").innerHTML =
+            '<tr><td colspan="14" class="fvm-empty">Could not load data/latest.json and data/flywire_latest.json. Confirm both workflow data files exist and refresh.</td></tr>';
+
+        document.getElementById("fvmRowsMeta").textContent = "No comparison data available.";
+    }
+}
+
+function renderFvmTable() {
+    if (!fvmBankData || !fvmFlywireData) return;
+
+    const srcEl = document.getElementById("fvmMarketSource");
+    if (srcEl) {
+        const info = marketRefInfo(fvmBankData);
+        srcEl.textContent = "Market rate source: " + info.text + ".";
+        srcEl.style.color = info.warn ? "#a05a00" : "";
+        srcEl.style.fontWeight = info.warn ? "650" : "";
+    }
+
+    const selectedCurrency = document.getElementById("fvmCurrency").value;
+    const selectedAmount = document.getElementById("fvmAmount").value;
+
+    const currencies =
+        selectedCurrency === "ALL"
+            ? FVM_CURRENCIES
+            : [selectedCurrency];
+
+    const amounts =
+        selectedAmount === "ALL"
+            ? FVM_AMOUNTS
+            : [Number(selectedAmount)];
+
+    const rows = [];
+
+    currencies.forEach(currency => {
+        const market = fvmMarketRate(currency);
+
+        amounts.forEach(amount => {
+            const flywire = fvmFlywireRate(currency, amount);
+
+            const bankRates = FVM_BANKS.map(bank => ({
+                bank: bank.label,
+                rate: fvmBankRate(bank.key, currency)
+            }));
+
+            const comparableRates = [
+                { key: "Flywire", rate: flywire },
+                ...bankRates
+            ].filter(item => Number.isFinite(item.rate));
+
+            const bestRate = comparableRates.length
+                ? Math.min(...comparableRates.map(item => item.rate))
+                : NaN;
+
+            const isBest = rate =>
+                Number.isFinite(rate) &&
+                Number.isFinite(bestRate) &&
+                Math.abs(rate - bestRate) < 0.00005;
+
+            rows.push(`
+                <tr>
+                    <td>
+                        <span class="fvm-currency">
+                            <span class="fvm-flag">${FVM_FLAGS[currency] || ""}</span>
+                            ${currency}
+                        </span>
+                    </td>
+
+                    <td class="fvm-amount">${fvmFormatAmount(amount)}</td>
+
+                    <td class="fvm-market-cell">
+                        <span class="fvm-market-rate">${fvmFormatRate(market)}</span>
+                    </td>
+
+                    ${fvmCell(flywire, market, true, isBest(flywire))}
+
+                    ${bankRates
+                        .map(item => fvmCell(item.rate, market, false, isBest(item.rate)))
+                        .join("")}
+                </tr>
+            `);
+        });
+    });
+
+    document.getElementById("fvmTableBody").innerHTML =
+        rows.length
+            ? rows.join("")
+            : '<tr><td colspan="14" class="fvm-empty">No rows match the selected filters.</td></tr>';
+
+    document.getElementById("fvmRowsMeta").textContent =
+        `Showing ${rows.length} comparison row${rows.length === 1 ? "" : "s"} · ` +
+        `${currencies.length} currenc${currencies.length === 1 ? "y" : "ies"} · ` +
+        `${amounts.length} denomination${amounts.length === 1 ? "" : "s"}`;
+}
+
+function downloadFvmComparison() {
+    if (!fvmBankData || !fvmFlywireData) return;
+
+    const selectedCurrency = document.getElementById("fvmCurrency").value;
+    const selectedAmount = document.getElementById("fvmAmount").value;
+
+    const currencies =
+        selectedCurrency === "ALL"
+            ? FVM_CURRENCIES
+            : [selectedCurrency];
+
+    const amounts =
+        selectedAmount === "ALL"
+            ? FVM_AMOUNTS
+            : [Number(selectedAmount)];
+
+    const header = [
+        "Currency",
+        "Amount",
+        "Market Rate",
+        "Flywire Rate",
+        "Flywire Markup %"
+    ];
+
+    FVM_BANKS.forEach(bank => {
+        header.push(`${bank.label} Rate`);
+        header.push(`${bank.label} Markup %`);
+    });
+
+    const rows = [header];
+
+    currencies.forEach(currency => {
+        const market = fvmMarketRate(currency);
+
+        amounts.forEach(amount => {
+            const flywire = fvmFlywireRate(currency, amount);
+
+            const markupValue = rate => {
+                const m = fvmMarkup(rate, market);
+                return Number.isFinite(m) ? m.toFixed(4) : "";
+            };
+
+            const row = [
+                currency,
+                amount,
+                Number.isFinite(market) ? market : "",
+                Number.isFinite(flywire) ? flywire : "",
+                markupValue(flywire)
+            ];
+
+            FVM_BANKS.forEach(bank => {
+                const rate = fvmBankRate(bank.key, currency);
+                row.push(Number.isFinite(rate) ? rate : "");
+                row.push(markupValue(rate));
+            });
+
+            rows.push(row);
+        });
+    });
+
+    const date = new Date().toLocaleDateString("en-CA", {
+        timeZone: "Asia/Kolkata"
+    });
+
+    triggerCsvDownload(
+        `Flywire-vs-Market-${date}.csv`,
+        rows
+    );
+}
+
+
+/* =========================================
+   OVERVIEW (payments summary)
+========================================= */
+
+const OV_CUR = ["USD", "GBP", "CAD", "EUR", "AUD", "NZD", "SGD"];
+const OV_FLAG = { USD: "🇺🇸", GBP: "🇬🇧", CAD: "🇨🇦", EUR: "🇪🇺", AUD: "🇦🇺", NZD: "🇳🇿", SGD: "🇸🇬" };
+let ovState = null;       // { latest, flywire, bankDaily, fwDaily }
+let ovLoading = null;
+let ovSelected = "USD";
+let ovSummaryText = "";
+
+async function loadOverview() {
+    if (ovState) { renderOverview(); return; }
+    if (ovLoading) return;
+    const status = document.getElementById("ovStatus");
+    status.textContent = "● Loading...";
+    ovLoading = (async () => {
+        try {
+            const t = Date.now();
+            const get = (u, json) => fetch(`${u}?ts=${t}`, { cache: "no-store" }).then(r => {
+                if (!r.ok) throw new Error(u + " HTTP " + r.status);
+                return json ? r.json() : r.text();
+            });
+            const [latest, flywire, bankCsv, fwCsv] = await Promise.all([
+                get("data/latest.json", true), get("data/flywire_latest.json", true),
+                get("data/history.csv", false).catch(() => ""), get("data/flywire_history.csv", false).catch(() => "")
+            ]);
+
+            /* bank history: latest row per day/bank/currency, then the cheapest bank per day */
+            const perBank = {};
+            parseCsv(bankCsv).forEach(r => {
+                const rate = Number(r.bank_rate);
+                if (!Number.isFinite(rate) || rate <= 0 || !r.date) return;
+                const key = `${r.date}|${r.currency}|${r.bank}`;
+                const stamp = `${r.date} ${r.time || ""}`;
+                if (!perBank[key] || stamp >= perBank[key].stamp) perBank[key] = { stamp, rate, date: r.date, cur: r.currency };
+            });
+            const bankDaily = {};   // cur -> date -> best (lowest) rate
+            const bankCount = {};   // cur -> date -> number of banks reporting
+            Object.values(perBank).forEach(o => {
+                const m = bankDaily[o.cur] || (bankDaily[o.cur] = {});
+                const c = bankCount[o.cur] || (bankCount[o.cur] = {});
+                c[o.date] = (c[o.date] || 0) + 1;
+                if (m[o.date] === undefined || o.rate < m[o.date]) m[o.date] = o.rate;
+            });
+            /* A day with only a few banks would make "cheapest bank" look worse than it was.
+               Keep only days where at least 70% of the usual number of banks reported. */
+            Object.keys(bankDaily).forEach(cur => {
+                const maxN = Math.max(...Object.values(bankCount[cur]));
+                Object.keys(bankDaily[cur]).forEach(d => {
+                    if (bankCount[cur][d] < Math.ceil(maxN * 0.7)) delete bankDaily[cur][d];
+                });
+            });
+
+            /* Flywire history: daily average per currency and amount */
+            const acc = {};
+            parseCsv(fwCsv).forEach(r => {
+                const rate = Number(r.effective_rate);
+                const day = String(r.timestamp || "").slice(0, 10);
+                if (!Number.isFinite(rate) || rate <= 0 || !day) return;
+                const key = `${r.currency}|${r.amount}`;
+                const m = acc[key] || (acc[key] = {});
+                const a = m[day] || (m[day] = { sum: 0, n: 0 });
+                a.sum += rate; a.n += 1;
+            });
+            const fwDaily = {};
+            Object.keys(acc).forEach(k => {
+                fwDaily[k] = {};
+                Object.keys(acc[k]).forEach(d => fwDaily[k][d] = acc[k][d].sum / acc[k][d].n);
+            });
+
+            ovState = { latest, flywire, bankDaily, fwDaily };
+            const lu = document.getElementById("fxLastUpdated");
+            if (lu && lu.textContent.trim() === "—") lu.textContent = formatFxDateTime(latest.updated_at);
+            status.textContent = "● Data loaded";
+            status.style.color = "var(--green)";
+            const sel = document.getElementById("ovChartCur");
+            sel.innerHTML = OV_CUR.map(c => `<option value="${c}">${OV_FLAG[c]} ${c}</option>`).join("");
+            renderOverview();
+        } catch (e) {
+            console.error(e);
+            status.textContent = "● Data unavailable";
+            status.style.color = "var(--red)";
+            document.getElementById("ovTableBody").innerHTML = '<tr><td colspan="8" class="fx-empty">Could not load the rate files. Refresh the page; if it persists, check the data workflows.</td></tr>';
+        } finally { ovLoading = null; }
+    })();
+}
+
+function ovSeries(cur, amount, rangeDays) {
+    const bank = ovState.bankDaily[cur] || {};
+    const fw = ovState.fwDaily[`${cur}|${amount}`] || {};
+    let dates = Object.keys(fw).filter(d => bank[d] !== undefined).sort();
+    if (rangeDays > 0 && dates.length) {
+        const last = new Date(dates[dates.length - 1] + "T00:00:00");
+        const cutoff = new Date(last.getTime() - rangeDays * 864e5).toISOString().slice(0, 10);
+        dates = dates.filter(d => d >= cutoff);
+    }
+    return dates.map(d => ({ date: d, fw: fw[d], best: bank[d], gap: (fw[d] / bank[d] - 1) * 100 }));
+}
+
+function ovAgo(series, days) {
+    if (!series.length) return null;
+    const last = series[series.length - 1];
+    const cutoff = new Date(new Date(last.date + "T00:00:00").getTime() - days * 864e5).toISOString().slice(0, 10);
+    const hit = series.find(p => p.date >= cutoff);
+    return hit && hit !== last ? hit : null;
+}
+
+function ovSparkline(values, w = 110, h = 30) {
+    if (values.length < 2) return '<span class="hint">—</span>';
+    const min = Math.min(...values), max = Math.max(...values), span = (max - min) || 1;
+    const pts = values.map((v, i) => `${(i / (values.length - 1) * (w - 4) + 2).toFixed(1)},${(h - 3 - (v - min) / span * (h - 6)).toFixed(1)}`).join(" ");
+    const [lx, ly] = pts.split(" ").pop().split(",");
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="#0a6fd6" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="2.6" fill="#0a6fd6"/></svg>`;
+}
+
+function ovSelectCurrency(cur) {
+    ovSelected = cur;
+    renderOverview();
+}
+
+function ovPct(v, d = 2) { return Number.isFinite(v) ? `${v >= 0 ? "+" : ""}${fxNumber(v, d)}%` : "—"; }
+
+function renderOverview() {
+    if (!ovState) return;
+    const amount = Number(document.getElementById("ovAmount").value);
+    const range = Number(document.getElementById("ovRange").value);
+    const { latest, flywire } = ovState;
+    const isCurrent = r => pfDisplayStatus(r) === "Current";
+
+    const rows = OV_CUR.map(cur => {
+        const q = flywire.quotes?.[cur]?.[String(amount)];
+        const fw = q ? Number(q.effective_rate) : NaN;
+        const all = (latest.rates || []).filter(r => r.currency === cur && Number.isFinite(Number(r.bank_rate)));
+        const fresh = all.filter(isCurrent);
+        const pool = fresh.length ? fresh : all;
+        pool.sort((a, b) => Number(a.bank_rate) - Number(b.bank_rate));
+        const best = pool[0];
+        const bestRate = best ? Number(best.bank_rate) : NaN;
+        const gapPct = (Number.isFinite(fw) && Number.isFinite(bestRate)) ? (fw / bestRate - 1) * 100 : NaN;
+        const extra = (Number.isFinite(fw) && Number.isFinite(bestRate)) ? amount * (fw - bestRate) : NaN;
+        const cheaper = Number.isFinite(fw) ? pool.filter(r => Number(r.bank_rate) < fw).length : null;
+        const series = ovSeries(cur, amount, range);
+        const past = ovAgo(ovSeries(cur, amount, 0), 30);
+        const change = past && Number.isFinite(gapPct) ? gapPct - past.gap : NaN;
+        return { cur, fw, best, bestRate, gapPct, extra, cheaper, total: pool.length, series, change, q };
+    });
+
+    const withGap = rows.filter(r => Number.isFinite(r.gapPct));
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+
+    /* headline cards */
+    if (withGap.length) {
+        const avg = withGap.reduce((a, r) => a + r.gapPct, 0) / withGap.length;
+        const widest = withGap.reduce((a, r) => r.gapPct > a.gapPct ? r : a);
+        const narrow = withGap.reduce((a, r) => r.gapPct < a.gapPct ? r : a);
+        set("ovAvgGap", ovPct(avg));
+        set("ovAvgNote", `across ${withGap.length} currencies; narrowest is ${narrow.cur} (${ovPct(narrow.gapPct)})`);
+        set("ovWidest", `${widest.cur} ${ovPct(widest.gapPct)}`);
+        set("ovWidestNote", `${fxINR(widest.extra)} extra on ${amount.toLocaleString("en-IN")} ${widest.cur}`);
+    } else { ["ovAvgGap", "ovWidest"].forEach(id => set(id, "—")); }
+    const usd = rows.find(r => r.cur === "USD");
+    set("ovExtraUsd", usd && Number.isFinite(usd.extra) ? fxINR(usd.extra) : "—");
+    set("ovExtraNote", `on ${amount.toLocaleString("en-IN")} USD, Flywire vs ${usd?.best ? usd.best.bank : "cheapest bank"}`);
+
+    const freshCount = (latest.rates || []).filter(isCurrent).length;
+    const totalCount = (latest.rates || []).length;
+    const fwTimes = OV_CUR.map(c => new Date(flywire.quotes?.[c]?.[String(amount)]?.timestamp || 0).getTime()).filter(t => t > 0);
+    const oldest = fwTimes.length ? Math.min(...fwTimes) : null;
+    const ageH = oldest ? (Date.now() - oldest) / 36e5 : null;
+    const fwOk = ageH !== null && ageH <= 3;
+    set("ovHealth", `${fwOk ? "Up to date" : ageH === null ? "No Flywire data" : "Needs a look"}`);
+    document.getElementById("ovHealth").style.color = fwOk && freshCount === totalCount ? "var(--green)" : "#a05a00";
+    set("ovHealthNote", `Flywire quotes ${ageH === null ? "missing" : ageH < 1 ? "under an hour old" : Math.round(ageH) + " hours old"} · bank rates ${freshCount}/${totalCount} from today`);
+
+    /* table */
+    document.getElementById("ovTableBody").innerHTML = rows.map(r => {
+        const gapCls = !Number.isFinite(r.gapPct) ? "" : r.gapPct <= 1 ? "fx-diff-good" : r.gapPct <= 2.5 ? "fx-diff-mid" : "fx-diff-bad";
+        const chgCls = !Number.isFinite(r.change) ? "" : r.change < -0.05 ? "fx-diff-good" : r.change > 0.05 ? "fx-diff-bad" : "";
+        const chg = Number.isFinite(r.change) ? `${r.change > 0 ? "+" : ""}${fxNumber(r.change, 2)} pts` : "—";
+        return `<tr tabindex="0" data-cur="${r.cur}" class="${r.cur === ovSelected ? "ov-selected" : ""}" onclick="ovSelectCurrency('${r.cur}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ovSelectCurrency('${r.cur}')}">
+            <td><span class="ov-cur">${OV_FLAG[r.cur]} ${r.cur}</span></td>
+            <td><span class="fx-rate">${Number.isFinite(r.fw) ? "₹" + fxNumber(r.fw, 4) : "—"}</span></td>
+            <td>${r.best ? `<span class="fx-bank-name">${r.best.bank}</span><span class="ov-sub">₹${fxNumber(r.bestRate, 4)}</span>` : "—"}</td>
+            <td class="${gapCls}">${ovPct(r.gapPct)}</td>
+            <td>${Number.isFinite(r.extra) ? fxINR(r.extra) : "—"}</td>
+            <td>${r.cheaper === null ? "—" : `${r.cheaper} of ${r.total}`}</td>
+            <td class="${chgCls}">${chg}</td>
+            <td>${ovSparkline(r.series.map(p => p.gap))}</td>
+        </tr>`;
+    }).join("");
+
+    /* summary text for sharing */
+    const lines = [`Flywire vs cheapest bank, ${amount.toLocaleString("en-IN")} per currency (${formatFxDateTime(latest.updated_at)})`];
+    rows.forEach(r => { if (Number.isFinite(r.gapPct)) lines.push(`${r.cur}: Flywire ₹${fxNumber(r.fw, 4)} vs ${r.best.bank} ₹${fxNumber(r.bestRate, 4)} → ${ovPct(r.gapPct)}, ${fxINR(r.extra)} extra`); });
+    if (withGap.length) lines.push(`Average gap: ${ovPct(withGap.reduce((a, r) => a + r.gapPct, 0) / withGap.length)}`);
+    ovSummaryText = lines.join("\n");
+
+    /* detail charts */
+    const sel = document.getElementById("ovChartCur");
+    if (sel) sel.value = ovSelected;
+    const cur = rows.find(r => r.cur === ovSelected) || rows[0];
+    set("ovChartTitle", `${cur.cur} trend, ${amount.toLocaleString("en-IN")} ${cur.cur}`);
+    set("ovChartHint", cur.series.length ? `${cur.series.length} days of data, ${cur.series[0].date} to ${cur.series[cur.series.length - 1].date}.` : "No overlapping Flywire and bank data for this period.");
+    ovLineChart("ovChartRates", cur.series, [
+        { key: "fw", name: "Flywire", color: "#0a6fd6" },
+        { key: "best", name: "Cheapest bank", color: "#0a8a4f" }
+    ], v => "₹" + fxNumber(v, 2));
+    ovLineChart("ovChartGap", cur.series, [{ key: "gap", name: "Gap", color: "#a56a00" }], v => ovPct(v));
+    const foot = document.getElementById("ovFooter");
+    if (foot) foot.textContent = "Updated " + formatFxDateTime(latest.updated_at);
+}
+
+async function copyOverviewSummary() {
+    const btn = document.getElementById("ovCopyBtn");
+    if (!ovSummaryText) return;
+    try { await navigator.clipboard.writeText(ovSummaryText); btn.textContent = "✓ Copied"; }
+    catch (e) { window.prompt("Copy this summary:", ovSummaryText); }
+    setTimeout(() => { btn.textContent = "⧉ Copy summary"; }, 1800);
+}
+
+/* Small dependency-free SVG line chart with hover read-out. */
+function ovLineChart(id, series, lines, fmt) {
+    const host = document.getElementById(id);
+    if (!host) return;
+    if (series.length < 2) { host.innerHTML = '<div class="ov-empty">Not enough days of data to draw a trend yet.</div>'; return; }
+    const W = 1000, H = host.clientHeight || 260, L = 64, R = 14, T = 12, B = 28;
+    const vals = series.flatMap(p => lines.map(l => p[l.key]));
+    let min = Math.min(...vals), max = Math.max(...vals);
+    const pad = (max - min) * 0.12 || Math.abs(max) * 0.02 || 1;
+    min -= pad; max += pad;
+    const x = i => L + i / (series.length - 1) * (W - L - R);
+    const y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+    const ticks = [0, 1, 2, 3].map(i => min + (max - min) * i / 3);
+    const dateLbl = d => new Date(d + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+    const idxs = [0, Math.floor((series.length - 1) / 2), series.length - 1];
+    let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">`;
+    ticks.forEach(t => svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#e8eef4" stroke-width="1"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="#5f7389">${fmt(t)}</text>`);
+    if (min < 0 && max > 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="#b8c7d6" stroke-dasharray="4 4"/>`;
+    idxs.forEach((i, k) => svg += `<text x="${x(i)}" y="${H - 6}" text-anchor="${k === 0 ? "start" : k === 2 ? "end" : "middle"}" font-size="12" fill="#5f7389">${dateLbl(series[i].date)}</text>`);
+    lines.forEach(l => svg += `<polyline fill="none" stroke="${l.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" points="${series.map((p, i) => `${x(i).toFixed(1)},${y(p[l.key]).toFixed(1)}`).join(" ")}"/>`);
+    svg += `<line id="${id}Cur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#8aa0b6" stroke-width="1" style="display:none"/></svg><div class="ov-tip" id="${id}Tip"></div>`;
+    host.innerHTML = svg;
+    const tip = document.getElementById(id + "Tip"), cursor = document.getElementById(id + "Cur"), el = host.querySelector("svg");
+    host.onmousemove = ev => {
+        const r = el.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width * W;
+        const i = Math.max(0, Math.min(series.length - 1, Math.round((px - L) / (W - L - R) * (series.length - 1))));
+        const p = series[i];
+        cursor.setAttribute("x1", x(i)); cursor.setAttribute("x2", x(i)); cursor.style.display = "";
+        tip.innerHTML = `<b>${dateLbl(p.date)}</b><br>` + lines.map(l => `${l.name}: ${fmt(p[l.key])}`).join("<br>");
+        tip.style.display = "block";
+        tip.style.left = (x(i) / W * r.width) + "px";
+        tip.style.top = (y(p[lines[0].key]) / H * r.height) + "px";
+    };
+    host.onmouseleave = () => { tip.style.display = "none"; cursor.style.display = "none"; };
+}
+
+function getInitialTool() {
+    const hash = String(window.location.hash || "").toLowerCase();
+
+    if (hash === "#overview") return "overview";
+    if (hash === "#fx") return "fx";
+    if (hash === "#flywire-vs-market" || hash === "#fvm") return "fvm";
+    if (hash === "#tcs") return "tcs";
+
+    try {
+        const saved = localStorage.getItem("projectFlyActiveTool");
+        if (saved === "overview" || saved === "fx" || saved === "fvm" || saved === "tcs") return saved;
+    } catch (error) {}
+
+    return "overview";
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+    showTool(getInitialTool(), { skipHash: false });
+
+    const fvmFooter = document.getElementById("fvmFooterTime");
+    if (fvmFooter) {
+        fvmFooter.textContent = new Date().toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        }) + " IST";
+    }
+});
+
+window.addEventListener("hashchange", function () {
+    const hash = String(window.location.hash || "").toLowerCase();
+
+    if (hash === "#overview") showTool("overview", { skipHash: true });
+    if (hash === "#fx") showTool("fx", { skipHash: true });
+    if (hash === "#flywire-vs-market" || hash === "#fvm") showTool("fvm", { skipHash: true });
+    if (hash === "#tcs") showTool("tcs", { skipHash: true });
+});
+
+window.addEventListener("DOMContentLoaded",()=>{const a=document.getElementById("fxAmount");if(a)a.value="10,000";const s=document.getElementById("fxLastUpdated"),t=document.getElementById("pfUpdated");if(s&&t){const f=()=>t.textContent=s.textContent||"—";new MutationObserver(f).observe(s,{childList:true,subtree:true});f();}});
+
+/* Fill the sidebar "Last Data Update" on every page, not only after the FX page loads. */
+window.addEventListener("DOMContentLoaded", () => {
+    fetch("data/latest.json?ts=" + Date.now(), { cache: "no-store" })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+            const el = document.getElementById("fxLastUpdated");
+            if (d && d.updated_at && el && el.textContent.trim() === "—") el.textContent = formatFxDateTime(d.updated_at);
+        })
+        .catch(() => {});
+});
+</script>
+<script id="pf-gate">
+/* =========================================
+   ACCESS GATE (vault)
+   The dashboard (its layout and its code) is stored ENCRYPTED in VAULT.
+   A valid name is the key that opens it; nothing is remembered between
+   visits. Hiding this screen in developer tools reveals nothing, because
+   the dashboard is not in the page until it has been decrypted.
+   The data files are separate and are not protected by this.
+========================================= */
+(function () {
+    const VAULT = /*PF_VAULT*/null;
+    const form = document.getElementById("pfGateForm");
+    const input = document.getElementById("pfGateName");
+    const btn = document.getElementById("pfGateBtn");
+    const err = document.getElementById("pfGateError");
+    const root = document.getElementById("pfRoot");
+    const enc = new TextEncoder();
+    let misses = 0;
+
+    const normalise = v => String(v || "").trim().toLowerCase().replace(/\s+/g, " ");
+    const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+    /* Returns {html, js} for a valid name, otherwise null. */
+    async function openVault(name) {
+        const material = await crypto.subtle.importKey("raw", enc.encode(name), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+            { name: "PBKDF2", salt: b64(VAULT.salt), iterations: VAULT.iter, hash: "SHA-256" },
+            material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        for (const wrap of VAULT.wraps) {
+            try {
+                const raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(wrap.iv) }, key, b64(wrap.ct));
+                const contentKey = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+                const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(VAULT.iv) }, contentKey, b64(VAULT.ct));
+                return JSON.parse(new TextDecoder().decode(plain));
+            } catch (e) { /* not this entry */ }
+        }
+        return null;
+    }
+
+    function unlock(app) {
+        root.innerHTML = app.html;
+        const script = document.createElement("script");
+        script.textContent = app.js;
+        document.body.appendChild(script);
+        document.documentElement.classList.remove("pf-locked");
+        input.value = "";
+        /* the page finished loading before the app existed, so start it now */
+        window.dispatchEvent(new Event("DOMContentLoaded"));
+    }
+
+    form.addEventListener("submit", async ev => {
+        ev.preventDefault();
+        err.textContent = "";
+        const name = normalise(input.value);
+        if (!name) { err.textContent = "Enter your name to continue."; return; }
+        if (!(window.crypto && crypto.subtle)) {
+            err.textContent = "This page must be opened over https to check names.";
+            return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Checking...";
+        let app = null;
+        try { app = await openVault(name); } catch (e) { app = null; }
+        btn.textContent = "Continue";
+        if (app) { unlock(app); btn.disabled = false; return; }
+        misses += 1;
+        err.textContent = "That name isn't on the list.";
+        input.select();
+        if (misses >= 5) {
+            let wait = 30;
+            err.textContent = `Too many tries. Try again in ${wait}s.`;
+            const t = setInterval(() => {
+                wait -= 1;
+                if (wait <= 0) { clearInterval(t); misses = 0; btn.disabled = false; err.textContent = ""; }
+                else err.textContent = `Too many tries. Try again in ${wait}s.`;
+            }, 1000);
+        } else { btn.disabled = false; }
+    });
+
+    input.focus();
+})();
+</script>
+
+
+</body>
+
+</html>

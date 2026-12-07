@@ -1,0 +1,44 @@
+name: Build Locked Site
+
+# Rebuilds the encrypted index.html from index.src.html and the ALLOWED_NAMES secret.
+# Run it manually after changing the names, or it runs when index.src.html changes.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.src.html
+      - scripts/build_site.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install cryptography
+      - name: Build
+        env:
+          ALLOWED_NAMES: ${{ secrets.ALLOWED_NAMES }}
+        run: python scripts/build_site.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet && exit 0
+          git commit -m "Rebuild locked site"
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 3
+          done
+          exit 1
