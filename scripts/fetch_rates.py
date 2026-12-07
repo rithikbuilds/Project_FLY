@@ -509,6 +509,14 @@ def save_latest(
                     "source_timestamp"
                 ),
 
+            "is_fallback":
+                bool(
+                    market_result.get(
+                        "is_fallback",
+                        False
+                    )
+                ),
+
             "fetched_at":
                 market_result.get(
                     "fetched_at"

@@ -1,5 +1,6 @@
+import time
 import requests
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 
@@ -21,7 +22,16 @@ CURRENCIES = [
 ]
 
 
-# Primary source
+# Intraday source (preferred): Yahoo Finance spot quotes, e.g. USDINR=X.
+# These move during the day, unlike the daily reference feed below.
+INTRADAY_HOSTS = [
+    "https://query1.finance.yahoo.com",
+    "https://query2.finance.yahoo.com",
+]
+INTRADAY_PATH = "/v8/finance/chart/{pair}?interval=5m&range=1d"
+INTRADAY_LABEL = "Yahoo Finance spot (intraday)"
+
+# Daily reference feed (fallback only: updated once a day)
 PRIMARY_URL = (
     "https://open.er-api.com/v6/latest/USD"
 )
@@ -51,6 +61,91 @@ HEADERS = {
 
 def now_ist():
     return datetime.now(IST)
+
+
+# ==========================================================
+# INTRADAY SOURCE
+# YAHOO FINANCE SPOT QUOTES
+# ==========================================================
+
+def parse_intraday_payload(payload):
+    """Return (price, unix_time) from one Yahoo chart response.
+
+    Raises RuntimeError if the payload has no usable positive price.
+    """
+
+    try:
+        meta = payload["chart"]["result"][0]["meta"]
+        price = float(meta["regularMarketPrice"])
+        stamp = meta.get("regularMarketTime")
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        raise RuntimeError(
+            "Unexpected intraday response shape: " + repr(error)
+        )
+
+    if price <= 0:
+        raise RuntimeError("Intraday price was not positive.")
+
+    return price, (int(stamp) if stamp else None)
+
+
+def fetch_one_intraday(currency):
+    pair = currency + "INR=X"
+    last_error = None
+
+    for host in INTRADAY_HOSTS:
+        url = host + INTRADAY_PATH.format(pair=pair)
+
+        try:
+            response = requests.get(url, headers=HEADERS, timeout=20)
+            response.raise_for_status()
+            return parse_intraday_payload(response.json())
+        except Exception as error:
+            last_error = error
+
+    raise RuntimeError(f"{pair}: {last_error}")
+
+
+def fetch_intraday():
+
+    print()
+    print("Market Agent: trying intraday source (Yahoo Finance)")
+
+    result = {}
+    stamps = []
+
+    for currency in CURRENCIES:
+        price, stamp = fetch_one_intraday(currency)
+        result[currency] = price
+
+        if stamp:
+            stamps.append(stamp)
+
+        time.sleep(0.3)
+
+    # Every currency must come from the same intraday source: mixing
+    # live and daily numbers in one table would be misleading.
+    if len(result) != len(CURRENCIES):
+        raise RuntimeError("Intraday source did not return every currency.")
+
+    # The reference time is that of the OLDEST quote, so the page never
+    # claims to be fresher than its stalest number.
+    oldest = min(stamps) if stamps else None
+    source_timestamp = (
+        datetime.fromtimestamp(oldest, timezone.utc)
+        .astimezone(IST)
+        .isoformat()
+        if oldest else None
+    )
+
+    return {
+        "is_fallback": False,
+        "source": INTRADAY_LABEL,
+        "source_url": "https://finance.yahoo.com/markets/currencies/",
+        "source_timestamp": source_timestamp,
+        "fetched_at": now_ist().isoformat(),
+        "rates": result,
+    }
 
 
 # ==========================================================
@@ -174,8 +269,10 @@ def fetch_primary():
 
 
     return {
+        "is_fallback": True,
+
         "source":
-            "Open Exchange Rates Reference",
+            "Open Exchange Rates (daily fallback)",
 
         "source_url":
             PRIMARY_URL,
@@ -266,8 +363,10 @@ def fetch_fallback():
 
 
     return {
+        "is_fallback": True,
+
         "source":
-            "Frankfurter Reference Rate",
+            "Frankfurter (daily fallback)",
 
         "source_url":
             FALLBACK_URL,
@@ -383,39 +482,35 @@ def collect():
     )
 
 
-    try:
+    result = None
 
+    for name, fetcher in (
+        ("intraday", fetch_intraday),
+        ("daily primary", fetch_primary),
+        ("daily fallback", fetch_fallback),
+    ):
+        try:
+            candidate = fetcher()
+            candidate["rates"] = validate_rates(candidate["rates"])
 
-        result = (
-            fetch_primary()
-        )
+            if len(candidate["rates"]) != len(CURRENCIES) and name == "intraday":
+                raise RuntimeError(
+                    "Intraday source gave invalid/missing currencies."
+                )
 
+            if not candidate["rates"]:
+                raise RuntimeError("No valid rates returned.")
 
-        print(
-            "Primary market source worked."
-        )
+            result = candidate
+            print(f"Market source used: {name} -> {candidate['source']}")
+            break
 
+        except Exception as error:
+            print(f"Market source '{name}' failed: {error}")
 
-    except Exception as error:
-
-
-        print(
-            "Primary market source failed:"
-        )
-
-
-        print(
-            str(error)
-        )
-
-
-        result = (
-            fetch_fallback()
-        )
-
-
-        print(
-            "Fallback market source worked."
+    if result is None:
+        raise RuntimeError(
+            "Market Agent: every market-rate source failed."
         )
 
 

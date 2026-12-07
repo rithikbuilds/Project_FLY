@@ -3119,7 +3119,7 @@ SBI TCS Estimation Tool
                     <tr>
                         <th class="currency-col">Currency</th>
                         <th class="amount-col">Amount</th>
-                        <th class="market-col">Live Market<br>Rate</th>
+                        <th class="market-col">Market<br>Reference</th>
                         <th class="rate-col">Flywire<br>Rate / Markup</th>
                         <th class="rate-col">Punjab National Bank<br>Rate / Markup</th>
                         <th class="rate-col">Union Bank of India<br>Rate / Markup</th>
@@ -3150,6 +3150,7 @@ SBI TCS Estimation Tool
             Bank rates are outward remittance / TT selling rates from the existing Project FLY bank-rate feed.
             Market rate is a reference rate and is not an executable customer rate. Final transaction pricing,
             taxes and charges may differ.
+            <div id="fvmMarketSource" style="margin-top:6px"></div>
         </div>
     </section>
 
@@ -4539,6 +4540,28 @@ async function loadFxRates() {
     }
 }
 
+/* Describes where the market reference came from and how fresh it is. */
+function marketRefInfo(data) {
+    const ref = data && data.market_reference;
+    if (!ref) return { text: "Market reference unavailable.", warn: true };
+    const source = ref.source || "reference feed";
+    const fallback = ref.is_fallback === true || /fallback/i.test(source);
+    let when = "";
+    let ageHours = null;
+    if (ref.source_timestamp) {
+        const d = new Date(ref.source_timestamp);
+        if (!Number.isNaN(d.getTime())) {
+            when = " as of " + formatFxDateTime(d.toISOString());
+            ageHours = (Date.now() - d.getTime()) / 36e5;
+        }
+    }
+    const old = ageHours !== null && ageHours > 6;
+    let text = `${source}${when}`;
+    if (fallback) text += ". Live source was unavailable, so this is a once-a-day figure and may be hours out of date";
+    else if (old) text += ". This quote is more than 6 hours old (markets may be closed)";
+    return { text, warn: fallback || old };
+}
+
 /* Flywire quote for the selected currency/amount (exact tracked amount, else nearest). */
 function fxFlywireFor(currency, amount) {
     const quotes = fxFlywireData && fxFlywireData.quotes && fxFlywireData.quotes[currency];
@@ -4600,9 +4623,12 @@ function renderFxComparison() {
     const marketRate = Number(fxLatestData.market_reference?.rates?.[currency]);
     const mNote = document.getElementById("fxMarketNote");
     if (mNote) {
+        const info = marketRefInfo(fxLatestData);
         mNote.textContent = Number.isFinite(marketRate)
-            ? `Mid-market reference for ${currency}: ₹${fxNumber(marketRate, 4)} (${fxLatestData.market_reference?.source || "reference feed"}, daily feed, for context only; not a rate any bank offers).`
+            ? `Mid-market reference for ${currency}: ₹${fxNumber(marketRate, 4)} (${info.text}). For context only; not a rate any bank offers.`
             : "";
+        mNote.style.color = info.warn ? "#a05a00" : "";
+        mNote.style.fontWeight = info.warn ? "650" : "";
     }
 
     const alertBox = document.getElementById("fxAlert");
@@ -5104,6 +5130,14 @@ async function loadFvmData(force = false) {
 
 function renderFvmTable() {
     if (!fvmBankData || !fvmFlywireData) return;
+
+    const srcEl = document.getElementById("fvmMarketSource");
+    if (srcEl) {
+        const info = marketRefInfo(fvmBankData);
+        srcEl.textContent = "Market rate source: " + info.text + ".";
+        srcEl.style.color = info.warn ? "#a05a00" : "";
+        srcEl.style.fontWeight = info.warn ? "650" : "";
+    }
 
     const selectedCurrency = document.getElementById("fvmCurrency").value;
     const selectedAmount = document.getElementById("fvmAmount").value;
