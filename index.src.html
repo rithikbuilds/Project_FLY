@@ -2252,6 +2252,20 @@ html:not(.pf-locked) #pfGate{display:none}
 #pfGate button:hover{background:#0a4aab}
 #pfGate button:disabled{opacity:.6;cursor:not-allowed}
 #pfGate .gate-error{min-height:20px;margin-top:10px;font-size:13px;color:#cf3427}
+
+/* ---------- mobile tab bar: switch between the four tools on phones ---------- */
+.pf-tabbar{display:none}
+@media (max-width:720px){
+  .sidebar{display:none !important}
+  .pf-tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:#0b1b2e;border-top:1px solid #12263b;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .pf-tab{appearance:none;border:0;background:transparent;color:#9fb3c8;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 2px;border-radius:10px;font:600 10.5px/1.15 inherit;font-family:inherit;text-align:center;cursor:pointer}
+  .pf-tab i{font-style:normal;font-size:18px;line-height:1}
+  .pf-tab.active{background:#16345a;color:#fff}
+  .pf-tab:focus-visible{outline:2px solid #5aa2ff;outline-offset:1px}
+  .main{padding-bottom:92px !important}
+}
 </style>
 
 
@@ -3529,6 +3543,12 @@ SBI TCS Estimation Tool
 
 
 </div>
+<nav class="pf-tabbar" id="pfTabbar" aria-label="Tools">
+<button class="pf-tab" data-tool="overview" onclick="showTool('overview')"><i>◧</i>Overview</button>
+<button class="pf-tab" data-tool="fx" onclick="showTool('fx')"><i>⇄</i>FX rates</button>
+<button class="pf-tab" data-tool="fvm" onclick="showTool('fvm')"><i>⚖</i>vs Market</button>
+<button class="pf-tab" data-tool="tcs" onclick="showTool('tcs')"><i>%</i>TCS</button>
+</nav>
 <!-- PF-APP-END -->
 <div id="pfRoot"></div>
 
@@ -6000,6 +6020,19 @@ window.addEventListener("DOMContentLoaded", () => {
         })
         .catch(() => {});
 });
+
+/* keep the mobile tab bar in step with the page that is showing */
+(function(){
+    const original = showTool;
+    window.showTool = function(tool, options){
+        const r = original.apply(this, arguments);
+        const active = ["overview","fx","fvm","tcs"].find(t => document.getElementById({overview:"overviewPage",fx:"fxPage",fvm:"fvmPage",tcs:"tcsPage"}[t])?.classList.contains("active"));
+        document.querySelectorAll(".pf-tab").forEach(b => b.classList.toggle("active", b.dataset.tool === active));
+        if (options && options.skipScroll) return r;
+        window.scrollTo(0, 0);
+        return r;
+    };
+})();
 </script>
 <script id="pf-gate">
 /* =========================================
