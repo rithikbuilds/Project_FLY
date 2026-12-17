@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T18:05:16.844161+05:30",
+  "updated_at": "2026-12-17T19:05:28.987982+05:30",
   "source": "pay.flywire.com",
   "payment_route": "India -> Full Loan Financing -> Bank -> SBI -> Offline bank transfer",
   "institution": "Harvard University",
@@ -14,11 +14,11 @@
   "quotes": {
     "USD": {
       "5000": {
-        "timestamp": "2026-12-17T18:00:54.448592+05:30",
+        "timestamp": "2026-12-17T19:01:02.324948+05:30",
         "currency": "USD",
         "amount": 5000,
-        "inr_quote": 471075.0,
-        "effective_rate": 94.215,
+        "inr_quote": 472110.0,
+        "effective_rate": 94.422,
         "institution_country": "United States",
         "institution": "Harvard University",
         "payment_country": "India",
@@ -30,26 +30,10 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:01:19.812668+05:30",
+        "timestamp": "2026-12-17T19:01:28.550886+05:30",
         "currency": "USD",
         "amount": 10000,
-        "inr_quote": 941186.0,
-        "effective_rate": 94.1186,
-        "institution_country": "United States",
-        "institution": "Harvard University",
-        "payment_country": "India",
-        "funding_type": "Full Loan Financing",
-        "loan_provider_type": "Bank",
-        "loan_provider": "SBI",
-        "payment_method": "Offline bank transfer",
-        "source_url": "https://pay.flywire.com/",
-        "status": "current"
-      },
-      "15000": {
-        "timestamp": "2026-12-17T18:01:44.610898+05:30",
-        "currency": "USD",
-        "amount": 15000,
-        "inr_quote": 1414883.0,
+        "inr_quote": 943255.0,
         "effective_rate": 94.3255,
         "institution_country": "United States",
         "institution": "Harvard University",
@@ -61,8 +45,24 @@
         "source_url": "https://pay.flywire.com/",
         "status": "current"
       },
+      "15000": {
+        "timestamp": "2026-12-17T19:01:54.269439+05:30",
+        "currency": "USD",
+        "amount": 15000,
+        "inr_quote": 1415036.0,
+        "effective_rate": 94.3357,
+        "institution_country": "United States",
+        "institution": "Harvard University",
+        "payment_country": "India",
+        "funding_type": "Full Loan Financing",
+        "loan_provider_type": "Bank",
+        "loan_provider": "SBI",
+        "payment_method": "Offline bank transfer",
+        "source_url": "https://pay.flywire.com/",
+        "status": "current"
+      },
       "20000": {
-        "timestamp": "2026-12-17T18:02:09.331962+05:30",
+        "timestamp": "2026-12-17T19:02:18.925293+05:30",
         "currency": "USD",
         "amount": 20000,
         "inr_quote": 1880450.0,
@@ -78,11 +78,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:02:33.994207+05:30",
+        "timestamp": "2026-12-17T19:02:43.119220+05:30",
         "currency": "USD",
         "amount": 25000,
-        "inr_quote": 2355730.0,
-        "effective_rate": 94.2292,
+        "inr_quote": 2355986.0,
+        "effective_rate": 94.2394,
         "institution_country": "United States",
         "institution": "Harvard University",
         "payment_country": "India",
@@ -94,11 +94,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:02:57.424572+05:30",
+        "timestamp": "2026-12-17T19:03:07.504563+05:30",
         "currency": "USD",
         "amount": 30000,
-        "inr_quote": 2825434.0,
-        "effective_rate": 94.1811,
+        "inr_quote": 2825740.0,
+        "effective_rate": 94.1913,
         "institution_country": "United States",
         "institution": "Harvard University",
         "payment_country": "India",
@@ -112,11 +112,11 @@
     },
     "GBP": {
       "5000": {
-        "timestamp": "2026-12-17T18:00:54.448588+05:30",
+        "timestamp": "2026-12-17T19:01:02.325005+05:30",
         "currency": "GBP",
         "amount": 5000,
-        "inr_quote": 600122.0,
-        "effective_rate": 120.0244,
+        "inr_quote": 601582.0,
+        "effective_rate": 120.3164,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -128,11 +128,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:01:19.528949+05:30",
+        "timestamp": "2026-12-17T19:01:28.380766+05:30",
         "currency": "GBP",
         "amount": 10000,
-        "inr_quote": 1199398.0,
-        "effective_rate": 119.9398,
+        "inr_quote": 1201749.0,
+        "effective_rate": 120.1749,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -144,11 +144,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:01:43.778288+05:30",
+        "timestamp": "2026-12-17T19:01:54.196268+05:30",
         "currency": "GBP",
         "amount": 15000,
-        "inr_quote": 1798321.0,
-        "effective_rate": 119.8881,
+        "inr_quote": 1802905.0,
+        "effective_rate": 120.1937,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -160,11 +160,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:02:07.957608+05:30",
+        "timestamp": "2026-12-17T19:02:19.238569+05:30",
         "currency": "GBP",
         "amount": 20000,
-        "inr_quote": 2394571.0,
-        "effective_rate": 119.7285,
+        "inr_quote": 2399453.0,
+        "effective_rate": 119.9727,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -176,11 +176,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:02:32.588092+05:30",
+        "timestamp": "2026-12-17T19:02:44.338597+05:30",
         "currency": "GBP",
         "amount": 25000,
-        "inr_quote": 2989469.0,
-        "effective_rate": 119.5788,
+        "inr_quote": 2996268.0,
+        "effective_rate": 119.8507,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -192,11 +192,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:02:56.951778+05:30",
+        "timestamp": "2026-12-17T19:03:09.358987+05:30",
         "currency": "GBP",
         "amount": 30000,
-        "inr_quote": 3588206.0,
-        "effective_rate": 119.6069,
+        "inr_quote": 3595522.0,
+        "effective_rate": 119.8507,
         "institution_country": "United Kingdom",
         "institution": "Imperial College",
         "payment_country": "India",
@@ -210,11 +210,11 @@
     },
     "CAD": {
       "5000": {
-        "timestamp": "2026-12-17T18:00:54.451244+05:30",
+        "timestamp": "2026-12-17T19:01:02.325081+05:30",
         "currency": "CAD",
         "amount": 5000,
-        "inr_quote": 327044.0,
-        "effective_rate": 65.4088,
+        "inr_quote": 327293.0,
+        "effective_rate": 65.4586,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -226,11 +226,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:01:20.220257+05:30",
+        "timestamp": "2026-12-17T19:01:27.958268+05:30",
         "currency": "CAD",
         "amount": 10000,
-        "inr_quote": 651463.0,
-        "effective_rate": 65.1463,
+        "inr_quote": 651914.0,
+        "effective_rate": 65.1914,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -242,11 +242,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:01:44.872418+05:30",
+        "timestamp": "2026-12-17T19:01:53.207210+05:30",
         "currency": "CAD",
         "amount": 15000,
-        "inr_quote": 976199.0,
-        "effective_rate": 65.0799,
+        "inr_quote": 976672.0,
+        "effective_rate": 65.1115,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -258,11 +258,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:02:09.322378+05:30",
+        "timestamp": "2026-12-17T19:02:17.927976+05:30",
         "currency": "CAD",
         "amount": 20000,
-        "inr_quote": 1301598.0,
-        "effective_rate": 65.0799,
+        "inr_quote": 1302229.0,
+        "effective_rate": 65.1115,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -274,11 +274,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:02:34.138364+05:30",
+        "timestamp": "2026-12-17T19:02:42.260354+05:30",
         "currency": "CAD",
         "amount": 25000,
-        "inr_quote": 1626885.0,
-        "effective_rate": 65.0754,
+        "inr_quote": 1627786.0,
+        "effective_rate": 65.1114,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -290,11 +290,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:02:58.127818+05:30",
+        "timestamp": "2026-12-17T19:03:33.966485+05:30",
         "currency": "CAD",
         "amount": 30000,
-        "inr_quote": 1949418.0,
-        "effective_rate": 64.9806,
+        "inr_quote": 1950362.0,
+        "effective_rate": 65.0121,
         "institution_country": "Canada",
         "institution": "Algoma University",
         "payment_country": "India",
@@ -308,11 +308,11 @@
     },
     "EUR": {
       "5000": {
-        "timestamp": "2026-12-17T18:00:54.454140+05:30",
+        "timestamp": "2026-12-17T19:01:02.327133+05:30",
         "currency": "EUR",
         "amount": 5000,
-        "inr_quote": 503683.0,
-        "effective_rate": 100.7366,
+        "inr_quote": 504225.0,
+        "effective_rate": 100.845,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -324,11 +324,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:01:19.048453+05:30",
+        "timestamp": "2026-12-17T19:01:27.625130+05:30",
         "currency": "EUR",
         "amount": 10000,
-        "inr_quote": 1006292.0,
-        "effective_rate": 100.6292,
+        "inr_quote": 1007421.0,
+        "effective_rate": 100.7421,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -340,11 +340,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:01:43.007111+05:30",
+        "timestamp": "2026-12-17T19:01:52.202978+05:30",
         "currency": "EUR",
         "amount": 15000,
-        "inr_quote": 1509509.0,
-        "effective_rate": 100.6339,
+        "inr_quote": 1510990.0,
+        "effective_rate": 100.7327,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -356,11 +356,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:02:07.109692+05:30",
+        "timestamp": "2026-12-17T19:02:16.721684+05:30",
         "currency": "EUR",
         "amount": 20000,
-        "inr_quote": 2009795.0,
-        "effective_rate": 100.4898,
+        "inr_quote": 2011955.0,
+        "effective_rate": 100.5978,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -372,11 +372,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:02:31.174302+05:30",
+        "timestamp": "2026-12-17T19:02:41.051545+05:30",
         "currency": "EUR",
         "amount": 25000,
-        "inr_quote": 2511891.0,
-        "effective_rate": 100.4756,
+        "inr_quote": 2514474.0,
+        "effective_rate": 100.579,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -388,11 +388,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:02:54.602762+05:30",
+        "timestamp": "2026-12-17T19:03:05.219639+05:30",
         "currency": "EUR",
         "amount": 30000,
-        "inr_quote": 3014270.0,
-        "effective_rate": 100.4757,
+        "inr_quote": 3016664.0,
+        "effective_rate": 100.5555,
         "institution_country": "Germany",
         "institution": "Constructor University Bremen gGmbH",
         "payment_country": "India",
@@ -406,11 +406,11 @@
     },
     "AUD": {
       "5000": {
-        "timestamp": "2026-12-17T18:03:18.496200+05:30",
+        "timestamp": "2026-12-17T19:03:28.639870+05:30",
         "currency": "AUD",
         "amount": 5000,
-        "inr_quote": 303571.0,
-        "effective_rate": 60.7142,
+        "inr_quote": 303996.0,
+        "effective_rate": 60.7992,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -422,11 +422,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:03:41.972468+05:30",
+        "timestamp": "2026-12-17T19:03:51.950555+05:30",
         "currency": "AUD",
         "amount": 10000,
-        "inr_quote": 604618.0,
-        "effective_rate": 60.4618,
+        "inr_quote": 605511.0,
+        "effective_rate": 60.5511,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -438,11 +438,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:04:04.848816+05:30",
+        "timestamp": "2026-12-17T19:04:14.966607+05:30",
         "currency": "AUD",
         "amount": 15000,
-        "inr_quote": 906996.0,
-        "effective_rate": 60.4664,
+        "inr_quote": 908267.0,
+        "effective_rate": 60.5511,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -454,11 +454,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:04:27.801228+05:30",
+        "timestamp": "2026-12-17T19:04:37.850856+05:30",
         "currency": "AUD",
         "amount": 20000,
-        "inr_quote": 1208003.0,
-        "effective_rate": 60.4001,
+        "inr_quote": 1209601.0,
+        "effective_rate": 60.48,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -470,11 +470,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:04:50.801612+05:30",
+        "timestamp": "2026-12-17T19:05:01.158666+05:30",
         "currency": "AUD",
         "amount": 25000,
-        "inr_quote": 1510120.0,
-        "effective_rate": 60.4048,
+        "inr_quote": 1512236.0,
+        "effective_rate": 60.4894,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -486,11 +486,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:05:13.642148+05:30",
+        "timestamp": "2026-12-17T19:05:24.110777+05:30",
         "currency": "AUD",
         "amount": 30000,
-        "inr_quote": 1812144.0,
-        "effective_rate": 60.4048,
+        "inr_quote": 1814401.0,
+        "effective_rate": 60.48,
         "institution_country": "Australia",
         "institution": "Melbourne Business School",
         "payment_country": "India",
@@ -504,11 +504,11 @@
     },
     "NZD": {
       "5000": {
-        "timestamp": "2026-12-17T18:03:20.256408+05:30",
+        "timestamp": "2026-12-17T19:03:31.075015+05:30",
         "currency": "NZD",
         "amount": 5000,
-        "inr_quote": 252514.0,
-        "effective_rate": 50.5028,
+        "inr_quote": 252918.0,
+        "effective_rate": 50.5836,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -520,11 +520,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:03:43.456599+05:30",
+        "timestamp": "2026-12-17T19:03:55.277190+05:30",
         "currency": "NZD",
         "amount": 10000,
-        "inr_quote": 501165.0,
-        "effective_rate": 50.1165,
+        "inr_quote": 501965.0,
+        "effective_rate": 50.1965,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -536,11 +536,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:04:06.264735+05:30",
+        "timestamp": "2026-12-17T19:04:18.085141+05:30",
         "currency": "NZD",
         "amount": 15000,
-        "inr_quote": 751748.0,
-        "effective_rate": 50.1165,
+        "inr_quote": 752948.0,
+        "effective_rate": 50.1965,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -552,11 +552,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:04:29.204435+05:30",
+        "timestamp": "2026-12-17T19:04:40.837448+05:30",
         "currency": "NZD",
         "amount": 20000,
-        "inr_quote": 1001309.0,
-        "effective_rate": 50.0654,
+        "inr_quote": 1002907.0,
+        "effective_rate": 50.1454,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -568,11 +568,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:04:52.144494+05:30",
+        "timestamp": "2026-12-17T19:05:03.538523+05:30",
         "currency": "NZD",
         "amount": 25000,
-        "inr_quote": 1251636.0,
-        "effective_rate": 50.0654,
+        "inr_quote": 1253634.0,
+        "effective_rate": 50.1454,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -584,11 +584,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:05:15.138488+05:30",
+        "timestamp": "2026-12-17T19:05:26.413473+05:30",
         "currency": "NZD",
         "amount": 30000,
-        "inr_quote": 1501963.0,
-        "effective_rate": 50.0654,
+        "inr_quote": 1504361.0,
+        "effective_rate": 50.1454,
         "institution_country": "New Zealand",
         "institution": "University of Waikato",
         "payment_country": "India",
@@ -602,11 +602,11 @@
     },
     "SGD": {
       "5000": {
-        "timestamp": "2026-12-17T18:03:20.940248+05:30",
+        "timestamp": "2026-12-17T19:03:33.312541+05:30",
         "currency": "SGD",
         "amount": 5000,
-        "inr_quote": 362850.0,
-        "effective_rate": 72.57,
+        "inr_quote": 363017.0,
+        "effective_rate": 72.6034,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
@@ -618,11 +618,11 @@
         "status": "current"
       },
       "10000": {
-        "timestamp": "2026-12-17T18:03:44.662871+05:30",
+        "timestamp": "2026-12-17T19:03:56.779744+05:30",
         "currency": "SGD",
         "amount": 10000,
-        "inr_quote": 722739.0,
-        "effective_rate": 72.2739,
+        "inr_quote": 723072.0,
+        "effective_rate": 72.3072,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
@@ -634,11 +634,11 @@
         "status": "current"
       },
       "15000": {
-        "timestamp": "2026-12-17T18:04:07.809709+05:30",
+        "timestamp": "2026-12-17T19:04:19.789294+05:30",
         "currency": "SGD",
         "amount": 15000,
-        "inr_quote": 1083004.0,
-        "effective_rate": 72.2003,
+        "inr_quote": 1083420.0,
+        "effective_rate": 72.228,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
@@ -650,11 +650,11 @@
         "status": "current"
       },
       "20000": {
-        "timestamp": "2026-12-17T18:04:30.792577+05:30",
+        "timestamp": "2026-12-17T19:04:42.634435+05:30",
         "currency": "SGD",
         "amount": 20000,
-        "inr_quote": 1444006.0,
-        "effective_rate": 72.2003,
+        "inr_quote": 1444670.0,
+        "effective_rate": 72.2335,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
@@ -666,11 +666,11 @@
         "status": "current"
       },
       "25000": {
-        "timestamp": "2026-12-17T18:04:53.846156+05:30",
+        "timestamp": "2026-12-17T19:05:06.066625+05:30",
         "currency": "SGD",
         "amount": 25000,
-        "inr_quote": 1805007.0,
-        "effective_rate": 72.2003,
+        "inr_quote": 1805837.0,
+        "effective_rate": 72.2335,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
@@ -682,11 +682,11 @@
         "status": "current"
       },
       "30000": {
-        "timestamp": "2026-12-17T18:05:16.844161+05:30",
+        "timestamp": "2026-12-17T19:05:28.987982+05:30",
         "currency": "SGD",
         "amount": 30000,
-        "inr_quote": 2162621.0,
-        "effective_rate": 72.0874,
+        "inr_quote": 2163698.0,
+        "effective_rate": 72.1233,
         "institution_country": "Singapore",
         "institution": "Curtin Singapore",
         "payment_country": "India",
