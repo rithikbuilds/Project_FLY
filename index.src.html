@@ -2266,6 +2266,14 @@ html:not(.pf-locked) #pfGate{display:none}
   .pf-tab:focus-visible{outline:2px solid #5aa2ff;outline-offset:1px}
   .main{padding-bottom:92px !important}
 }
+
+/* ---------- copy-number buttons (Flywire vs Market) ---------- */
+.fvm-rate-main,.fvm-market-rate,.fvm-amount{white-space:nowrap !important}
+.fvm-copy{appearance:none;border:0;background:transparent;color:#8ea0b4;cursor:pointer;font:inherit;font-size:12px;line-height:1;
+  padding:1px 2px;margin-left:2px;border-radius:5px;vertical-align:baseline;font-size:11px;opacity:.55;transition:opacity .12s,background .12s,color .12s}
+.fvm-copy:hover,.fvm-copy:focus-visible{opacity:1;background:#e8eef6;color:#0b5bd3;outline:none}
+.fvm-copy.done{opacity:1;color:#0a8f4d;background:#e3f6ec}
+@media (hover:none){.fvm-copy{opacity:.8;padding:4px 6px}}
 </style>
 
 
@@ -5395,6 +5403,13 @@ function fvmFormatRate(value) {
     });
 }
 
+function fvmCopyBtn(value, digits) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return "";
+    const raw = digits == null ? String(n) : n.toFixed(digits);
+    return `<button type="button" class="fvm-copy" data-copy="${raw}" title="Copy ${raw}" aria-label="Copy ${raw}">⧉</button>`;
+}
+
 function fvmFormatAmount(value) {
     const n = Number(value);
     if (!Number.isFinite(n)) return "—";
@@ -5479,7 +5494,7 @@ function fvmCell(rate, market, isFlywire, isBest) {
 
     return `
         <td class="${classes}">
-            <span class="fvm-rate-main">${fvmFormatRate(rate)}</span>
+            <span class="fvm-rate-main">${fvmFormatRate(rate)}${fvmCopyBtn(rate, 4)}</span>
             ${fvmMarkupHtml(rate, market)}
             ${isBest ? '<span class="fvm-best-tag">Best</span>' : ""}
         </td>
@@ -5610,10 +5625,10 @@ function renderFvmTable() {
                         </span>
                     </td>
 
-                    <td class="fvm-amount">${fvmFormatAmount(amount)}</td>
+                    <td class="fvm-amount">${fvmFormatAmount(amount)}${fvmCopyBtn(amount)}</td>
 
                     <td class="fvm-market-cell">
-                        <span class="fvm-market-rate">${fvmFormatRate(market)}</span>
+                        <span class="fvm-market-rate">${fvmFormatRate(market)}${fvmCopyBtn(market, 4)}</span>
                     </td>
 
                     ${fvmCell(flywire, market, true, isBest(flywire))}
@@ -6033,6 +6048,26 @@ window.addEventListener("DOMContentLoaded", () => {
         return r;
     };
 })();
+
+/* copy a single number (no ₹, no %, no commas) from the Flywire vs Market table */
+document.addEventListener("click", async ev => {
+    const btn = ev.target.closest(".fvm-copy");
+    if (!btn) return;
+    ev.preventDefault();
+    const text = btn.dataset.copy;
+    try {
+        await navigator.clipboard.writeText(text);
+    } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch (e2) {}
+        ta.remove();
+    }
+    btn.classList.add("done");
+    btn.textContent = "✓";
+    setTimeout(() => { btn.classList.remove("done"); btn.textContent = "⧉"; }, 1100);
+});
 </script>
 <script id="pf-gate">
 /* =========================================
