@@ -1,21 +1,21 @@
 {
-  "updated_at": "2027-01-01T09:33:02.566638+05:30",
+  "updated_at": "2027-01-01T10:03:00.900239+05:30",
   "rate_type": "TT Selling / Outward Remittance",
   "market_reference": {
     "source": "Yahoo Finance spot (intraday)",
     "source_url": "https://finance.yahoo.com/markets/currencies/",
     "source_timestamp": "2026-12-31T21:10:41+05:30",
     "is_fallback": false,
-    "fetched_at": "2027-01-01T09:33:02.565815+05:30",
+    "fetched_at": "2027-01-01T10:03:00.899676+05:30",
     "rates": {
-      "USD": 93.51,
-      "CAD": 64.616,
-      "AUD": 60.5664,
-      "GBP": 118.4959,
-      "EUR": 98.5969,
-      "SGD": 71.691,
+      "USD": 93.54,
+      "CAD": 64.631,
+      "AUD": 60.5794,
+      "GBP": 118.5339,
+      "EUR": 98.6286,
+      "SGD": 71.708,
       "AED": 25.429,
-      "NZD": 49.715
+      "NZD": 49.727
     }
   },
   "rates": [
@@ -26,8 +26,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 93.205,
-      "market_rate": 93.51,
-      "markup_percent": -0.3262,
+      "market_rate": 93.54,
+      "markup_percent": -0.3581,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -36,7 +36,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -45,8 +45,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 93.34,
-      "market_rate": 93.51,
-      "markup_percent": -0.1818,
+      "market_rate": 93.54,
+      "markup_percent": -0.2138,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -55,26 +55,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 93.84,
-      "market_rate": 93.51,
-      "markup_percent": 0.3529,
+      "bank_rate": 93.68,
+      "market_rate": 93.54,
+      "markup_percent": 0.1497,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385527+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166187+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -83,8 +83,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 93.92,
-      "market_rate": 93.51,
-      "markup_percent": 0.4385,
+      "market_rate": 93.54,
+      "markup_percent": 0.4062,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -93,7 +93,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -102,8 +102,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 93.95,
-      "market_rate": 93.51,
-      "markup_percent": 0.4705,
+      "market_rate": 93.54,
+      "markup_percent": 0.4383,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -112,26 +112,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:46",
       "bank": "ICICI Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 95.0,
-      "market_rate": 93.51,
-      "markup_percent": 1.5934,
+      "market_rate": 93.54,
+      "markup_percent": 1.5608,
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.552328+05:30",
+      "fetched_at": "2027-01-01T10:01:46.986895+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -140,8 +140,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 95.17,
-      "market_rate": 93.51,
-      "markup_percent": 1.7752,
+      "market_rate": 93.54,
+      "markup_percent": 1.7426,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -150,26 +150,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:46:44",
+      "date": "2027-01-01",
+      "time": "10:01:50",
       "bank": "HDFC Bank",
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 95.26,
-      "market_rate": 93.51,
-      "markup_percent": 1.8715,
+      "bank_rate": 95.27,
+      "market_rate": 93.54,
+      "markup_percent": 1.8495,
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.256038+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.891546+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -178,8 +178,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 95.34,
-      "market_rate": 93.51,
-      "markup_percent": 1.957,
+      "market_rate": 93.54,
+      "markup_percent": 1.9243,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -188,7 +188,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -197,8 +197,8 @@
       "currency": "USD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 95.47,
-      "market_rate": 93.51,
-      "markup_percent": 2.096,
+      "market_rate": 93.54,
+      "markup_percent": 2.0633,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -207,26 +207,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 65.09,
-      "market_rate": 64.616,
-      "markup_percent": 0.7336,
+      "bank_rate": 64.82,
+      "market_rate": 64.631,
+      "markup_percent": 0.2924,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385601+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166278+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -235,8 +235,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 65.1825,
-      "market_rate": 64.616,
-      "markup_percent": 0.8767,
+      "market_rate": 64.631,
+      "markup_percent": 0.8533,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -245,7 +245,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -254,8 +254,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 65.28,
-      "market_rate": 64.616,
-      "markup_percent": 1.0276,
+      "market_rate": 64.631,
+      "markup_percent": 1.0042,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -264,7 +264,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -273,8 +273,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 65.41,
-      "market_rate": 64.616,
-      "markup_percent": 1.2288,
+      "market_rate": 64.631,
+      "markup_percent": 1.2053,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -283,7 +283,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -292,8 +292,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 65.59,
-      "market_rate": 64.616,
-      "markup_percent": 1.5074,
+      "market_rate": 64.631,
+      "markup_percent": 1.4838,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -302,7 +302,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -311,8 +311,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 66.04,
-      "market_rate": 64.616,
-      "markup_percent": 2.2038,
+      "market_rate": 64.631,
+      "markup_percent": 2.1801,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -321,7 +321,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -330,8 +330,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 66.27,
-      "market_rate": 64.616,
-      "markup_percent": 2.5597,
+      "market_rate": 64.631,
+      "markup_percent": 2.5359,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -340,45 +340,45 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:47",
       "bank": "ICICI Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 66.39,
-      "market_rate": 64.616,
-      "markup_percent": 2.7455,
+      "market_rate": 64.631,
+      "markup_percent": 2.7216,
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.578580+05:30",
+      "fetched_at": "2027-01-01T10:01:47.009111+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:46:44",
+      "date": "2027-01-01",
+      "time": "10:01:50",
       "bank": "HDFC Bank",
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 66.75,
-      "market_rate": 64.616,
-      "markup_percent": 3.3026,
+      "bank_rate": 66.57,
+      "market_rate": 64.631,
+      "markup_percent": 3.0001,
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.256336+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.891932+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -387,8 +387,8 @@
       "currency": "CAD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 66.99,
-      "market_rate": 64.616,
-      "markup_percent": 3.674,
+      "market_rate": 64.631,
+      "markup_percent": 3.65,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -397,26 +397,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 60.94,
-      "market_rate": 60.5664,
-      "markup_percent": 0.6168,
+      "bank_rate": 60.68,
+      "market_rate": 60.5794,
+      "markup_percent": 0.1661,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385661+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166358+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -425,8 +425,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 61.13,
-      "market_rate": 60.5664,
-      "markup_percent": 0.9305,
+      "market_rate": 60.5794,
+      "markup_percent": 0.9089,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -435,7 +435,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -444,8 +444,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 61.135,
-      "market_rate": 60.5664,
-      "markup_percent": 0.9388,
+      "market_rate": 60.5794,
+      "markup_percent": 0.9171,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -454,7 +454,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -463,8 +463,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 61.25,
-      "market_rate": 60.5664,
-      "markup_percent": 1.1287,
+      "market_rate": 60.5794,
+      "markup_percent": 1.107,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -473,7 +473,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -482,8 +482,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 61.8,
-      "market_rate": 60.5664,
-      "markup_percent": 2.0368,
+      "market_rate": 60.5794,
+      "markup_percent": 2.0149,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -492,7 +492,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -501,8 +501,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 62.07,
-      "market_rate": 60.5664,
-      "markup_percent": 2.4826,
+      "market_rate": 60.5794,
+      "markup_percent": 2.4606,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -511,7 +511,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -520,8 +520,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 62.43,
-      "market_rate": 60.5664,
-      "markup_percent": 3.077,
+      "market_rate": 60.5794,
+      "markup_percent": 3.0548,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -530,7 +530,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -539,8 +539,8 @@
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 62.66,
-      "market_rate": 60.5664,
-      "markup_percent": 3.4567,
+      "market_rate": 60.5794,
+      "markup_percent": 3.4345,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -549,64 +549,64 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:47",
       "bank": "ICICI Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 62.81,
-      "market_rate": 60.5664,
-      "markup_percent": 3.7044,
+      "market_rate": 60.5794,
+      "markup_percent": 3.6821,
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.604162+05:30",
+      "fetched_at": "2027-01-01T10:01:47.031062+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:46:44",
+      "date": "2027-01-01",
+      "time": "10:01:50",
       "bank": "HDFC Bank",
       "currency": "AUD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 62.92,
-      "market_rate": 60.5664,
-      "markup_percent": 3.886,
+      "bank_rate": 62.84,
+      "market_rate": 60.5794,
+      "markup_percent": 3.7316,
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.256613+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.892279+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 119.17,
-      "market_rate": 118.4959,
-      "markup_percent": 0.5689,
+      "bank_rate": 118.71,
+      "market_rate": 118.5339,
+      "markup_percent": 0.1486,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385718+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166433+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -615,8 +615,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 119.39,
-      "market_rate": 118.4959,
-      "markup_percent": 0.7545,
+      "market_rate": 118.5339,
+      "markup_percent": 0.7222,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -625,7 +625,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -634,8 +634,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 119.5625,
-      "market_rate": 118.4959,
-      "markup_percent": 0.9001,
+      "market_rate": 118.5339,
+      "markup_percent": 0.8678,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -644,7 +644,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -653,8 +653,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 119.58,
-      "market_rate": 118.4959,
-      "markup_percent": 0.9149,
+      "market_rate": 118.5339,
+      "markup_percent": 0.8825,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -663,7 +663,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -672,8 +672,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 120.4,
-      "market_rate": 118.4959,
-      "markup_percent": 1.6069,
+      "market_rate": 118.5339,
+      "markup_percent": 1.5743,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -682,7 +682,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -691,8 +691,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 121.0,
-      "market_rate": 118.4959,
-      "markup_percent": 2.1132,
+      "market_rate": 118.5339,
+      "markup_percent": 2.0805,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -701,26 +701,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:47",
       "bank": "ICICI Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 121.75,
-      "market_rate": 118.4959,
-      "markup_percent": 2.7462,
+      "market_rate": 118.5339,
+      "markup_percent": 2.7132,
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.629749+05:30",
+      "fetched_at": "2027-01-01T10:01:47.052962+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -729,8 +729,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 121.84,
-      "market_rate": 118.4959,
-      "markup_percent": 2.8221,
+      "market_rate": 118.5339,
+      "markup_percent": 2.7892,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -739,26 +739,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:46:44",
+      "date": "2027-01-01",
+      "time": "10:01:50",
       "bank": "HDFC Bank",
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 122.26,
-      "market_rate": 118.4959,
-      "markup_percent": 3.1766,
+      "bank_rate": 121.92,
+      "market_rate": 118.5339,
+      "markup_percent": 2.8567,
       "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.256919+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.892679+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -767,8 +767,8 @@
       "currency": "GBP",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 122.73,
-      "market_rate": 118.4959,
-      "markup_percent": 3.5732,
+      "market_rate": 118.5339,
+      "markup_percent": 3.54,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -777,26 +777,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 99.42,
-      "market_rate": 98.5969,
-      "markup_percent": 0.8348,
+      "bank_rate": 98.77,
+      "market_rate": 98.6286,
+      "markup_percent": 0.1434,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385773+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166502+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -805,8 +805,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 99.8925,
-      "market_rate": 98.5969,
-      "markup_percent": 1.314,
+      "market_rate": 98.6286,
+      "markup_percent": 1.2815,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -815,7 +815,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -824,8 +824,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 99.97,
-      "market_rate": 98.5969,
-      "markup_percent": 1.3926,
+      "market_rate": 98.6286,
+      "markup_percent": 1.3601,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -834,7 +834,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -843,8 +843,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 100.03,
-      "market_rate": 98.5969,
-      "markup_percent": 1.4535,
+      "market_rate": 98.6286,
+      "markup_percent": 1.4209,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -853,7 +853,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -862,8 +862,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 100.5,
-      "market_rate": 98.5969,
-      "markup_percent": 1.9302,
+      "market_rate": 98.6286,
+      "markup_percent": 1.8974,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -872,26 +872,45 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
-      "bank": "ICICI Bank",
+      "time": "10:01:50",
+      "bank": "HDFC Bank",
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 100.84,
-      "market_rate": 98.5969,
-      "markup_percent": 2.275,
-      "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
+      "bank_rate": 100.78,
+      "market_rate": 98.6286,
+      "markup_percent": 2.1813,
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2027-01-01",
-      "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.655105+05:30",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.893012+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:01:47",
+      "bank": "ICICI Bank",
+      "currency": "EUR",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 100.84,
+      "market_rate": 98.6286,
+      "markup_percent": 2.2421,
+      "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
+      "source_date": "2027-01-01",
+      "source_time": "09:16:43 AM",
+      "fetched_at": "2027-01-01T10:01:47.074867+05:30",
+      "status": "current",
+      "market_source": "Yahoo Finance spot (intraday)",
+      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
+      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -900,8 +919,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 101.05,
-      "market_rate": 98.5969,
-      "markup_percent": 2.488,
+      "market_rate": 98.6286,
+      "markup_percent": 2.4551,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -910,26 +929,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "16:46:44",
-      "bank": "HDFC Bank",
-      "currency": "EUR",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 101.29,
-      "market_rate": 98.5969,
-      "markup_percent": 2.7314,
-      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.257183+05:30",
-      "status": "stale",
-      "market_source": "Yahoo Finance spot (intraday)",
-      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
-      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -938,8 +938,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 102.12,
-      "market_rate": 98.5969,
-      "markup_percent": 3.5732,
+      "market_rate": 98.6286,
+      "markup_percent": 3.5399,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -948,7 +948,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -957,8 +957,8 @@
       "currency": "EUR",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 102.26,
-      "market_rate": 98.5969,
-      "markup_percent": 3.7152,
+      "market_rate": 98.6286,
+      "markup_percent": 3.6819,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -967,26 +967,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 72.11,
-      "market_rate": 71.691,
-      "markup_percent": 0.5845,
+      "bank_rate": 71.84,
+      "market_rate": 71.708,
+      "markup_percent": 0.1841,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385829+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166575+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -995,8 +995,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 72.21,
-      "market_rate": 71.691,
-      "markup_percent": 0.7239,
+      "market_rate": 71.708,
+      "markup_percent": 0.7001,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -1005,7 +1005,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -1014,8 +1014,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 72.2275,
-      "market_rate": 71.691,
-      "markup_percent": 0.7484,
+      "market_rate": 71.708,
+      "markup_percent": 0.7245,
       "source_url": "https://www.canarabank.bank.in/pages/forex-card-rates",
       "source_date": "2026-12-24",
       "source_time": null,
@@ -1024,7 +1024,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1033,8 +1033,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 72.45,
-      "market_rate": 71.691,
-      "markup_percent": 1.0587,
+      "market_rate": 71.708,
+      "markup_percent": 1.0348,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -1043,7 +1043,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1052,8 +1052,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 72.69,
-      "market_rate": 71.691,
-      "markup_percent": 1.3935,
+      "market_rate": 71.708,
+      "markup_percent": 1.3694,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -1062,45 +1062,45 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "16:46:44",
-      "bank": "HDFC Bank",
-      "currency": "SGD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 73.13,
-      "market_rate": 71.691,
-      "markup_percent": 2.0072,
-      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.257463+05:30",
-      "status": "stale",
-      "market_source": "Yahoo Finance spot (intraday)",
-      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
-      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
-      "bank": "ICICI Bank",
+      "time": "10:01:50",
+      "bank": "HDFC Bank",
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 73.14,
-      "market_rate": 71.691,
-      "markup_percent": 2.0212,
-      "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
+      "bank_rate": 73.08,
+      "market_rate": 71.708,
+      "markup_percent": 1.9133,
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
       "source_date": "2027-01-01",
-      "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.680291+05:30",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.893371+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:01:47",
+      "bank": "ICICI Bank",
+      "currency": "SGD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 73.14,
+      "market_rate": 71.708,
+      "markup_percent": 1.997,
+      "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
+      "source_date": "2027-01-01",
+      "source_time": "09:16:43 AM",
+      "fetched_at": "2027-01-01T10:01:47.096504+05:30",
+      "status": "current",
+      "market_source": "Yahoo Finance spot (intraday)",
+      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
+      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -1109,8 +1109,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 73.22,
-      "market_rate": 71.691,
-      "markup_percent": 2.1328,
+      "market_rate": 71.708,
+      "markup_percent": 2.1086,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -1119,7 +1119,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1128,8 +1128,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 73.23,
-      "market_rate": 71.691,
-      "markup_percent": 2.1467,
+      "market_rate": 71.708,
+      "markup_percent": 2.1225,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -1138,7 +1138,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1147,8 +1147,8 @@
       "currency": "SGD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 73.64,
-      "market_rate": 71.691,
-      "markup_percent": 2.7186,
+      "market_rate": 71.708,
+      "markup_percent": 2.6943,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -1157,7 +1157,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:02:54",
+      "bank": "Union Bank of India",
+      "currency": "AED",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 25.51,
+      "market_rate": 25.429,
+      "markup_percent": 0.3185,
+      "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166641+05:30",
+      "status": "current",
+      "market_source": "Yahoo Finance spot (intraday)",
+      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
+      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -1176,7 +1195,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -1195,26 +1214,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "16:47:50",
-      "bank": "Union Bank of India",
-      "currency": "AED",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 25.55,
-      "market_rate": 25.429,
-      "markup_percent": 0.4758,
-      "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385880+05:30",
-      "status": "stale",
-      "market_source": "Yahoo Finance spot (intraday)",
-      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
-      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1233,7 +1233,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1252,7 +1252,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1271,11 +1271,11 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:47",
       "bank": "ICICI Bank",
       "currency": "AED",
       "rate_type": "TT Selling / Outward Remittance",
@@ -1285,31 +1285,12 @@
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.708081+05:30",
+      "fetched_at": "2027-01-01T10:01:47.118202+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "16:46:44",
-      "bank": "HDFC Bank",
-      "currency": "AED",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 26.27,
-      "market_rate": 25.429,
-      "markup_percent": 3.3072,
-      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.257751+05:30",
-      "status": "stale",
-      "market_source": "Yahoo Finance spot (intraday)",
-      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
-      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -1328,7 +1309,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:01:50",
+      "bank": "HDFC Bank",
+      "currency": "AED",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 26.28,
+      "market_rate": 25.429,
+      "markup_percent": 3.3466,
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.893751+05:30",
+      "status": "current",
+      "market_source": "Yahoo Finance spot (intraday)",
+      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
+      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1347,26 +1347,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
-      "date": "2026-12-31",
-      "time": "16:47:50",
+      "date": "2027-01-01",
+      "time": "10:02:54",
       "bank": "Union Bank of India",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 50.19,
-      "market_rate": 49.715,
-      "markup_percent": 0.9554,
+      "bank_rate": 49.87,
+      "market_rate": 49.727,
+      "markup_percent": 0.2876,
       "source_url": "https://www.unionbankofindia.bank.in/pdf/foreign-exchange-card-rates-applicable-to-various-forex-transactions.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "09:14:13",
-      "fetched_at": "2026-12-31T16:47:50.385933+05:30",
-      "status": "stale",
+      "source_date": "2027-01-01",
+      "source_time": "09:15:26",
+      "fetched_at": "2027-01-01T10:02:54.166709+05:30",
+      "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1375,8 +1375,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 50.28,
-      "market_rate": 49.715,
-      "markup_percent": 1.1365,
+      "market_rate": 49.727,
+      "markup_percent": 1.1121,
       "source_url": "https://bankofbaroda.bank.in/business-banking/treasury/forex-card-rates",
       "source_date": "2026-12-31",
       "source_time": "03:00 PM",
@@ -1385,7 +1385,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-24",
@@ -1394,8 +1394,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 50.53,
-      "market_rate": 49.715,
-      "markup_percent": 1.6393,
+      "market_rate": 49.727,
+      "markup_percent": 1.6148,
       "source_url": "https://www.pnb.bank.in/downloadprocess.aspx?fid=A+rrvZeJc+PIaxfEqVTIQQ%3D%3D",
       "source_date": "2026-12-24",
       "source_time": "04:00PM",
@@ -1404,7 +1404,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1413,8 +1413,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 51.0,
-      "market_rate": 49.715,
-      "markup_percent": 2.5847,
+      "market_rate": 49.727,
+      "markup_percent": 2.56,
       "source_url": "https://sbi.co.in/documents/16012/1400784/FOREX_CARD_RATES.pdf",
       "source_date": "2026-12-31",
       "source_time": "3:28 PM",
@@ -1423,7 +1423,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1432,8 +1432,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 51.17,
-      "market_rate": 49.715,
-      "markup_percent": 2.9267,
+      "market_rate": 49.727,
+      "markup_percent": 2.9018,
       "source_url": "https://forms.deutsche.bank.in/DBForms/private/ViewRates",
       "source_date": "2026-12-31",
       "source_time": null,
@@ -1442,26 +1442,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2027-01-01",
-      "time": "09:31:51",
+      "time": "10:01:47",
       "bank": "ICICI Bank",
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 51.32,
-      "market_rate": 49.715,
-      "markup_percent": 3.2284,
+      "market_rate": 49.727,
+      "markup_percent": 3.2035,
       "source_url": "https://www.icici.bank.in/corporate/global-markets/forex/forex-card-rate",
       "source_date": "2027-01-01",
       "source_time": "09:16:43 AM",
-      "fetched_at": "2027-01-01T09:31:51.736569+05:30",
+      "fetched_at": "2027-01-01T10:01:47.139875+05:30",
       "status": "current",
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-31",
@@ -1470,8 +1470,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 51.34,
-      "market_rate": 49.715,
-      "markup_percent": 3.2686,
+      "market_rate": 49.727,
+      "markup_percent": 3.2437,
       "source_url": "https://www.indusind.bank.in/in/en/personal/rates.html",
       "source_date": "2026-12-31",
       "source_time": "09:42:04",
@@ -1480,7 +1480,26 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:01:50",
+      "bank": "HDFC Bank",
+      "currency": "NZD",
+      "rate_type": "TT Selling / Outward Remittance",
+      "bank_rate": 51.86,
+      "market_rate": 49.727,
+      "markup_percent": 4.2894,
+      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
+      "source_date": "2027-01-01",
+      "source_time": "09:23:25 AM",
+      "fetched_at": "2027-01-01T10:01:50.894098+05:30",
+      "status": "current",
+      "market_source": "Yahoo Finance spot (intraday)",
+      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
+      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     },
     {
       "date": "2026-12-28",
@@ -1489,8 +1508,8 @@
       "currency": "NZD",
       "rate_type": "TT Selling / Outward Remittance",
       "bank_rate": 51.95,
-      "market_rate": 49.715,
-      "markup_percent": 4.4956,
+      "market_rate": 49.727,
+      "markup_percent": 4.4704,
       "source_url": "https://application.axis.bank.in/webforms/corporatecardrate/index.aspx",
       "source_date": "2026-12-28",
       "source_time": "02:01 PM",
@@ -1499,26 +1518,7 @@
       "market_source": "Yahoo Finance spot (intraday)",
       "market_source_url": "https://finance.yahoo.com/markets/currencies/",
       "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
-    },
-    {
-      "date": "2026-12-31",
-      "time": "16:46:44",
-      "bank": "HDFC Bank",
-      "currency": "NZD",
-      "rate_type": "TT Selling / Outward Remittance",
-      "bank_rate": 52.02,
-      "market_rate": 49.715,
-      "markup_percent": 4.6364,
-      "source_url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/interest-rates/hdfc-bank-treasury-forex-card-rates.pdf",
-      "source_date": "2026-12-31",
-      "source_time": "03:05:09 PM",
-      "fetched_at": "2026-12-31T16:46:44.258029+05:30",
-      "status": "stale",
-      "market_source": "Yahoo Finance spot (intraday)",
-      "market_source_url": "https://finance.yahoo.com/markets/currencies/",
-      "market_source_timestamp": "2026-12-31T21:10:41+05:30",
-      "market_fetched_at": "2027-01-01T09:33:02.565815+05:30"
+      "market_fetched_at": "2027-01-01T10:03:00.899676+05:30"
     }
   ]
 }
